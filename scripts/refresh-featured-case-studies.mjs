@@ -9,7 +9,7 @@ const db = createClient({ url, authToken });
 const now = new Date().toISOString();
 const projects = [
   {
-    title: "Pugindo Web App", titleEn: "Pugindo Web App", slug: "pugindo-web-app", thumbnail: "/case-studies/pugindo-web-app.webp", gallery: ["/case-studies/pugindo-web-app.webp"],
+    title: "Pugindo Web App", titleEn: "Pugindo Web App", slug: "pugindo-web-app", thumbnail: "/case-studies/pugindo-web-app.png", gallery: ["/case-studies/pugindo-web-app.png"],
     category: "Web · Quality Assurance", categoryEn: "Web · Quality Assurance",
     summary: "Quality assurance untuk aplikasi web Pugindo, dari analisis kebutuhan hingga verifikasi perbaikan, dengan pengujian eksploratori dan otomasi Playwright POM yang dapat digunakan kembali.",
     summaryEn: "Quality assurance for Pugindo’s web application, from requirement analysis to verified fixes, combining exploratory testing with reusable Playwright POM automation.",

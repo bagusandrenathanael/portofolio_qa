@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Language } from "../lib/i18n";
 import { t } from "../lib/i18n";
+import { Send } from "lucide-react";
 
 export default function ContactForm({ language }: { language: Language }) {
   const [state, setState] = useState("");
@@ -20,5 +21,5 @@ export default function ContactForm({ language }: { language: Language }) {
     } catch (error) { setState(error instanceof Error ? error.message : "Message could not be sent. Please try again."); }
     finally { setSending(false); }
   }
-  return <form className="contact-form" onSubmit={submit}><h3>{t(language, "contactFormHeading")}</h3><p>{t(language, "contactFormDescription")}</p><label htmlFor="contact-name">{t(language, "yourName")}</label><input id="contact-name" name="name" autoComplete="name" required maxLength={120} /><label htmlFor="contact-email">{t(language, "yourEmail")}</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={320} /><label htmlFor="contact-message">{t(language, "yourMessage")}</label><textarea id="contact-message" name="message" rows={4} required maxLength={4000} /><label className="contact-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label><button className="button" type="submit" disabled={sending}>{sending ? "Sending…" : `${t(language, "sendMessage")} ↗`}</button>{state && <p role="status" className="contact-form-status">{state}</p>}</form>;
+  return <form className="contact-form" onSubmit={submit}><h3>{t(language, "contactFormHeading")}</h3><p>{t(language, "contactFormDescription")}</p><label htmlFor="contact-name">{t(language, "yourName")}</label><input id="contact-name" name="name" autoComplete="name" required maxLength={120} /><label htmlFor="contact-email">{t(language, "yourEmail")}</label><input id="contact-email" name="email" type="email" autoComplete="email" required maxLength={320} /><label htmlFor="contact-message">{t(language, "yourMessage")}</label><textarea id="contact-message" name="message" rows={4} required maxLength={4000} /><label className="contact-honeypot" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label><button className="button inline-flex items-center justify-center gap-2" type="submit" disabled={sending}>{sending ? "Sending…" : <>{t(language, "sendMessage")} <Send size={14} aria-hidden="true" /></>}</button>{state && <p role="status" className="contact-form-status">{state}</p>}</form>;
 }

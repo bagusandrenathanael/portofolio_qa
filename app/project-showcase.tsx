@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { type Language, t } from "../lib/i18n";
 import type { PortfolioContent } from "../lib/portfolio-content";
+import { ArrowRight, CheckCircle2, Database, ExternalLink, Gauge, GitBranch, Globe, Network, Smartphone, Workflow } from "lucide-react";
 
 type Project = PortfolioContent["projects"][number] & { slug?: string; thumbnail?: string; gallery?: string[]; demoUrl?: string; repoUrl?: string; featured?: boolean; skillNames?: string[] };
 type Filter = "all" | "web" | "mobile" | "api" | "automation" | "performance" | "dataQuality";
@@ -55,13 +56,15 @@ export default function ProjectShowcase({ projects, language }: { projects: Proj
     {visibleProjects.length ? <div className="case-grid">
       {visibleProjects.map((project, index) => {
         const screenshot = safeProjectImage(project.thumbnail);
-        return <article className="case" key={project.title}>
+        const cat = project.category.toLowerCase();
+        const CategoryIcon = cat.includes("mobile") ? Smartphone : cat.includes("api") ? Network : cat.includes("automation") ? Workflow : cat.includes("performance") ? Gauge : cat.includes("data") ? Database : Globe;
+        return <article className="case group" key={project.title}>
         <div className={`visual ${["checkout", "banking", "api"][index % 3]}${screenshot ? " has-screenshot" : ""}`}>
-          {screenshot && <img className="case-screenshot" src={screenshot} alt={`${project.title} application screenshot`} loading="lazy" />}
-          <span>{project.category.toUpperCase()}</span>
-          {!screenshot && <div className="case-art"><div className="case-art-mark" aria-hidden="true">{project.category.toLowerCase().includes("mobile") ? "▯" : project.category.toLowerCase().includes("bank") ? "◈" : "✓"}</div><b>{project.title}</b><small>{project.tools.slice(0, 2).join(" · ")}</small><i><span aria-hidden="true">✓</span> {t(language, "qualityChecked")}</i></div>}
+          {screenshot && <img className="case-screenshot group-hover:scale-105 transition-transform duration-300" src={screenshot} alt={`${project.title} application screenshot`} loading="lazy" />}
+          <span className="flex items-center gap-1.5"><CategoryIcon size={12} strokeWidth={2.2} />{project.category.toUpperCase()}</span>
+          {!screenshot && <div className="case-art"><div className="case-art-mark" aria-hidden="true"><CategoryIcon size={18} strokeWidth={2} /></div><b>{project.title}</b><small>{project.tools.slice(0, 2).join(" · ")}</small><i><CheckCircle2 size={12} strokeWidth={2.4} aria-hidden="true" /> {t(language, "qualityChecked")}</i></div>}
         </div>
-        <div className="case-body"><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{[...new Set([...project.tools, ...(project.skillNames ?? [])])].slice(0, 6).map((tool) => <i key={tool}>{tool}</i>)}</div><div className="project-actions"><a className="text-link" href={`#case-${projects.indexOf(project)}`}>{t(language, "readCase")} →</a>{safeProjectLink(project.demoUrl) && <a className="text-link" href={safeProjectLink(project.demoUrl)} target="_blank" rel="noreferrer">Demo ↗</a>}{safeProjectLink(project.repoUrl) && <a className="text-link" href={safeProjectLink(project.repoUrl)} target="_blank" rel="noreferrer">Repository ↗</a>}</div></div>
+        <div className="case-body"><h3>{project.title}</h3><p>{project.description}</p><div className="tags">{[...new Set([...project.tools, ...(project.skillNames ?? [])])].slice(0, 6).map((tool) => <i key={tool}>{tool}</i>)}</div><div className="project-actions"><a className="text-link inline-flex items-center gap-1" href={`#case-${projects.indexOf(project)}`}>{t(language, "readCase")} <ArrowRight size={13} aria-hidden="true" /></a>{safeProjectLink(project.demoUrl) && <a className="text-link inline-flex items-center gap-1" href={safeProjectLink(project.demoUrl)} target="_blank" rel="noreferrer">Demo <ExternalLink size={13} aria-hidden="true" /></a>}{safeProjectLink(project.repoUrl) && <a className="text-link inline-flex items-center gap-1" href={safeProjectLink(project.repoUrl)} target="_blank" rel="noreferrer">Repository <GitBranch size={13} aria-hidden="true" /></a>}</div></div>
       </article>;
       })}
     </div> : <p className="qa-public-empty">{t(language, "noProjectsInCategory")}</p>}

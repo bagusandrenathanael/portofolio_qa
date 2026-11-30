@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowRight, Clock3, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, Calendar, Clock3, Search, SlidersHorizontal } from "lucide-react";
 
 type BlogPost = {
   title: string;
@@ -60,7 +60,7 @@ export default function BlogShowcase({ posts, language, author, avatar }: { post
       <div className="post-card-content">
         <div className="article-card-meta"><span className="article-category">{post.category}</span><span><Clock3 size={13}/>{post.readTime}</span></div>
         <h3>{post.title}</h3><p className="article-excerpt">{post.description}</p>
-        <div className="article-card-footer"><div className="article-author"><img src={avatar} alt=""/><span><b>{author}</b><time>{dateLabel(post.date)}</time></span></div>
+        <div className="article-card-footer"><div className="article-author"><img src={avatar} alt=""/><span><b>{author}</b><time className="inline-flex items-center gap-1"><Calendar size={11} aria-hidden="true" />{dateLabel(post.date)}</time></span></div>
           {post.body ? <details className="post-details"><summary>{isId ? "Baca Artikel" : "Read Article"}<ArrowRight size={15}/></summary><div className="post-article-body">{renderArticle(post.body)}</div></details> : <span className="article-read-label">{isId ? "Segera hadir" : "Coming soon"}</span>}
         </div>
       </div>

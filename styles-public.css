@@ -1330,7 +1330,459 @@ h1, h2, h3, h4, .metrics > div > b, .qa-performance-metrics b { font-family: var
 .case-grid .project-actions .text-link { color: #1458ee; font-size: 11px; font-weight: 700; }
 .case-details { scroll-margin-top: 88px; }
 .case-detail { scroll-margin-top: 90px; }
-@media (max-width: 1050px) { .case-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; } .case-grid .visual { height: clamp(165px,22vw,205px); } }
-@media (max-width: 680px) { .project-filters { gap: 7px; margin: 10px 0 14px; } .project-filters .chip { min-height: 34px; padding-inline: 12px; font-size: 10px; } .case-grid { grid-template-columns: minmax(0,1fr); gap: 13px; } .case-grid .visual { height: clamp(180px,54vw,245px); } .case-grid .case-body { padding: 15px; } .case-grid .case h3 { font-size: 17px; } .case-grid .case p { font-size: 12px; -webkit-line-clamp: 5; } .case-grid .tags i { font-size: 10px; } }
+/* Dark Mode & Premium Design System Enhancement (Linear/Vercel/Raycast standard) */
+html.dark, body.dark, [data-theme="dark"] {
+  --bg: #0b0d12;
+  --surface: #181b24;
+  --soft: #1f2430;
+  --ink: #f8fafc;
+  --muted: #94a3b8;
+  --line: #262c3a;
+  --blue: #3b82f6;
+  --primary: #3b82f6;
+  --green: #34d399;
+}
+
+html.dark body, body.dark {
+  background-color: #0b0d12;
+  color: #f8fafc;
+}
+
+/* Dark Mode Typography */
+html.dark h1, body.dark h1,
+html.dark h2, body.dark h2,
+html.dark h3, body.dark h3,
+html.dark h4, body.dark h4,
+html.dark b, body.dark b,
+html.dark strong, body.dark strong {
+  color: #f8fafc;
+}
+
+html.dark .muted, body.dark .muted,
+html.dark .hero-copy > .muted, body.dark .hero-copy > .muted,
+html.dark .section-title .muted, body.dark .section-title .muted {
+  color: #94a3b8;
+}
+
+/* Dark Mode Navigation & Header */
+html.dark .header, body.dark .header {
+  background: rgba(11, 13, 18, 0.88);
+  border-bottom: 1px solid #262c3a;
+}
+html.dark nav a, body.dark nav a {
+  color: #94a3b8;
+}
+html.dark nav a:hover, body.dark nav a:hover,
+html.dark nav a.active, body.dark nav a.active {
+  color: #60a5fa;
+}
+
+/* Dark Mode Metrics Card */
+html.dark .metrics, body.dark .metrics {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .metrics > div, body.dark .metrics > div {
+  border-right-color: #262c3a;
+}
+html.dark .metrics > div > b, body.dark .metrics > div > b {
+  color: #f8fafc;
+}
+html.dark .metrics > div > small, body.dark .metrics > div > small {
+  color: #94a3b8;
+}
+html.dark .metric-icon, body.dark .metric-icon {
+  color: #3b82f6;
+}
+
+/* Dark Mode Project Cards */
+html.dark .project-filters .chip, body.dark .project-filters .chip {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #94a3b8;
+}
+html.dark .project-filters .chip:hover, body.dark .project-filters .chip:hover {
+  border-color: #3b82f6;
+  color: #f8fafc;
+}
+html.dark .project-filters .chip.selected, body.dark .project-filters .chip.selected {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+html.dark .case-grid > .case, body.dark .case-grid > .case {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+html.dark .case-grid > .case:hover, body.dark .case-grid > .case:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px -2px rgba(37, 99, 235, 0.25);
+}
+html.dark .case-grid .case h3, body.dark .case-grid .case h3 {
+  color: #f8fafc;
+}
+html.dark .case-grid .case p, body.dark .case-grid .case p {
+  color: #94a3b8;
+}
+html.dark .case-grid .tags i, body.dark .case-grid .tags i {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #93c5fd;
+}
+html.dark .case-grid .project-actions .text-link, body.dark .case-grid .project-actions .text-link {
+  color: #60a5fa;
+}
+html.dark .case-detail, body.dark .case-detail {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+
+/* Dark Mode Skills Section */
+html.dark .skill-filters button, body.dark .skill-filters button {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #94a3b8;
+}
+html.dark .skill-filters button:hover, body.dark .skill-filters button:hover {
+  border-color: #3b82f6;
+  color: #f8fafc;
+}
+html.dark .skill-filters button.active, body.dark .skill-filters button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+}
+html.dark .skill-search, body.dark .skill-search {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+html.dark .skill-search input, body.dark .skill-search input {
+  color: #f8fafc;
+}
+html.dark .skill-search button, body.dark .skill-search button {
+  background: #1f2430;
+  color: #94a3b8;
+}
+html.dark .featured-skill, body.dark .featured-skill {
+  background: #181b24;
+  border-color: #262c3a;
+}
+html.dark .featured-skill-icon, body.dark .featured-skill-icon {
+  background: #1f2430;
+  border-color: #262c3a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+html.dark .featured-skill-copy h3, body.dark .featured-skill-copy h3 {
+  color: #f8fafc;
+}
+html.dark .featured-skill-copy p, body.dark .featured-skill-copy p {
+  color: #94a3b8;
+}
+html.dark .skill-tag-row span, body.dark .skill-tag-row span {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #93c5fd;
+}
+html.dark .featured-skill-arrow, body.dark .featured-skill-arrow {
+  background: #1f2430;
+  color: #60a5fa;
+}
+html.dark .skill-group-card, body.dark .skill-group-card {
+  background: #181b24;
+  border-color: #262c3a;
+}
+html.dark .skill-group-card h3, body.dark .skill-group-card h3 {
+  color: #f8fafc;
+}
+html.dark .skill-group-card h3 span, body.dark .skill-group-card h3 span,
+html.dark .skill-group-card header small, body.dark .skill-group-card header small {
+  color: #64748b;
+}
+html.dark .skill-group-card header button, body.dark .skill-group-card header button {
+  color: #60a5fa;
+}
+html.dark .skill-group-card li, body.dark .skill-group-card li {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #cbd5e1;
+}
+html.dark .skill-group-card li:hover, body.dark .skill-group-card li:hover {
+  background: #262c3a;
+  border-color: #3b82f6;
+  color: #f8fafc;
+}
+html.dark .group-tool-icon, body.dark .group-tool-icon {
+  background: #262c3a;
+}
+
+/* Dark Mode Experience & Career */
+html.dark .timeline article, body.dark .timeline article {
+  background: #181b24;
+  border-color: #262c3a;
+  border-left-color: #3b82f6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .timeline article:hover, body.dark .timeline article:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+html.dark .timeline time, body.dark .timeline time {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #60a5fa;
+}
+html.dark .timeline b, body.dark .timeline b {
+  color: #f8fafc;
+}
+html.dark .timeline b small, body.dark .timeline b small,
+html.dark .timeline article p, body.dark .timeline article p {
+  color: #94a3b8;
+}
+html.dark .experience-tags span, body.dark .experience-tags span {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #93c5fd;
+}
+html.dark .experience-relations, body.dark .experience-relations {
+  border-top-color: #262c3a;
+  color: #94a3b8 !important;
+}
+html.dark .experience-logo-wrap, body.dark .experience-logo-wrap {
+  background: #1f2430;
+  border-color: #262c3a;
+}
+html.dark .cv, body.dark .cv {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .cv-download, body.dark .cv-download {
+  border-top-color: #262c3a;
+}
+
+/* Dark Mode Education */
+html.dark .education-list article, body.dark .education-list article {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .education-logo, body.dark .education-logo {
+  background: #1f2430;
+  border-color: #262c3a;
+}
+html.dark .education-list .education-copy > b, body.dark .education-list .education-copy > b {
+  color: #f8fafc;
+}
+html.dark .education-institution, body.dark .education-institution {
+  color: #94a3b8;
+}
+html.dark .education-meta span, body.dark .education-meta span {
+  background: #1f2430;
+  color: #94a3b8;
+}
+html.dark .education-list .education-description, body.dark .education-list .education-description {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #cbd5e1;
+}
+
+/* Dark Mode Credentials & Certifications */
+html.dark .credential-filters button, body.dark .credential-filters button {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #94a3b8;
+}
+html.dark .credential-filters button.active, body.dark .credential-filters button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+html.dark .credential-grid article, body.dark .credential-grid article {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .credential-grid article:hover, body.dark .credential-grid article:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+html.dark .credential-grid article > i, body.dark .credential-grid article > i {
+  background: #1f2430;
+  border-color: #262c3a;
+}
+html.dark .credential-grid b, body.dark .credential-grid b {
+  color: #f8fafc;
+}
+html.dark .credential-grid small, body.dark .credential-grid small {
+  color: #94a3b8;
+}
+html.dark .credential-grid article > a, body.dark .credential-grid article > a {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #60a5fa;
+}
+
+/* Dark Mode QA Lab */
+html.dark .lab-toolbar .lab-filters button, body.dark .lab-toolbar .lab-filters button {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #94a3b8;
+}
+html.dark .lab-toolbar .lab-filters button.active, body.dark .lab-toolbar .lab-filters button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+html.dark .lab-search, body.dark .lab-search {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+html.dark .lab-search input, body.dark .lab-search input {
+  color: #f8fafc;
+}
+html.dark .lab-demo-card, body.dark .lab-demo-card {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .lab-demo-card:hover, body.dark .lab-demo-card:hover {
+  border-color: #3b82f6;
+}
+html.dark .lab-card-title h3, body.dark .lab-card-title h3 {
+  color: #f8fafc;
+}
+html.dark .lab-card-title p, body.dark .lab-card-title p {
+  color: #94a3b8;
+}
+html.dark .lab-tags span, body.dark .lab-tags span {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #93c5fd;
+}
+html.dark .lab-card-actions button, body.dark .lab-card-actions button,
+html.dark .lab-card-actions a, body.dark .lab-card-actions a {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+html.dark .lab-card-actions button:hover, body.dark .lab-card-actions button:hover,
+html.dark .lab-card-actions a:hover, body.dark .lab-card-actions a:hover {
+  background: #262c3a;
+  border-color: #3b82f6;
+  color: #60a5fa;
+}
+
+/* Dark Mode Articles & Notes */
+html.dark .article-filters button, body.dark .article-filters button {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #94a3b8;
+}
+html.dark .article-filters button.active, body.dark .article-filters button.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+html.dark .article-search, body.dark .article-search,
+html.dark .article-sort select, body.dark .article-sort select {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+html.dark .article-search input, body.dark .article-search input {
+  color: #f8fafc;
+}
+html.dark .article-card, body.dark .article-card {
+  background: #181b24;
+  border-color: #262c3a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+html.dark .article-card:hover, body.dark .article-card:hover {
+  border-color: #3b82f6;
+}
+html.dark .article-card h3, body.dark .article-card h3 {
+  color: #f8fafc;
+}
+html.dark .article-excerpt, body.dark .article-excerpt {
+  color: #94a3b8;
+}
+html.dark .article-category, body.dark .article-category {
+  background: #1f2430;
+  color: #93c5fd;
+  border-color: #262c3a;
+}
+html.dark .article-author time, body.dark .article-author time {
+  color: #64748b;
+}
+
+/* Dark Mode QA Showcase & Evidence */
+html.dark .public-qa-card, body.dark .public-qa-card,
+html.dark .public-qa-table, body.dark .public-qa-table,
+html.dark .public-evidence-card, body.dark .public-evidence-card,
+html.dark .testimonial-card, body.dark .testimonial-card {
+  background: #181b24;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+html.dark .public-evidence-card figcaption, body.dark .public-evidence-card figcaption {
+  background: #1f2430;
+  color: #94a3b8;
+}
+
+/* Dark Mode Footer & Mobile Bar */
+html.dark .footer, body.dark .footer {
+  border-top-color: #262c3a;
+  color: #94a3b8;
+}
+html.dark .mobile-tab-bar, body.dark .mobile-tab-bar {
+  background: rgba(24, 27, 36, 0.92);
+  border-top-color: #262c3a;
+}
+
+/* Dark Mode Contact Form */
+html.dark .contact, body.dark .contact {
+  background: #151822;
+  border: 1px solid #262c3a;
+}
+html.dark .contact form, body.dark .contact form {
+  border-color: #262c3a;
+  background: #181b24;
+}
+html.dark .contact input, body.dark .contact input,
+html.dark .contact textarea, body.dark .contact textarea {
+  background: #1f2430;
+  border-color: #262c3a;
+  color: #f8fafc;
+}
+html.dark .contact input:focus, body.dark .contact input:focus,
+html.dark .contact textarea:focus, body.dark .contact textarea:focus {
+  border-color: #3b82f6;
+  outline: none;
+}
+html.dark .contact label, body.dark .contact label {
+  color: #cbd5e1;
+}
+
+/* Linear-style smooth card elevation and border transition */
+.case-grid > .case,
+.skill-group-card,
+.featured-skill,
+.timeline article,
+.education-list article,
+.credential-grid article,
+.lab-demo-card,
+.article-card {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 
 

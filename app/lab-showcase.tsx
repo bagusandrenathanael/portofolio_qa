@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Activity, Check, Clipboard, Database, GitBranch, Network, Search, Smartphone, Workflow, type LucideIcon } from "lucide-react";
+import { Check, Clipboard, Database, Gauge, GitBranch, Network, Search, Smartphone, Workflow, type LucideIcon } from "lucide-react";
 import LabCodeEditor from "./lab-code-editor";
 
 type Lab = { title: string; description: string; tool: string; example: string; url: string };
@@ -11,7 +11,7 @@ const categories: Category[] = [
   { label: "Web Automation", match: /playwright|selenium|web|pom/i, icon: Workflow, tone: "green" },
   { label: "API Testing", match: /postman|api|rest/i, icon: Network, tone: "orange" },
   { label: "Data Validation", match: /sql|etl|data/i, icon: Database, tone: "purple" },
-  { label: "Performance Testing", match: /jmeter|performance|load/i, icon: Activity, tone: "violet" },
+  { label: "Performance Testing", match: /jmeter|performance|load/i, icon: Gauge, tone: "violet" },
   { label: "Mobile Automation", match: /appium|mobile|android|ios/i, icon: Smartphone, tone: "green" },
   { label: "CI/CD", match: /jenkins|github actions|ci\/cd|pipeline/i, icon: GitBranch, tone: "blue" },
   { label: "Tools & Utilities", match: /.*/, icon: Clipboard, tone: "blue" },

@@ -1,6 +1,7 @@
 import type { Language } from "../lib/i18n";
 import { t } from "../lib/i18n";
 import type { PublicQaRecord } from "../lib/public-showcase";
+import { Bot, Bug, ClipboardCheck, ExternalLink, Gauge, GitBranch, Network } from "lucide-react";
 
 const sectionMeta = {
   "test-case": { id: "test-cases", eyebrow: "qaRecordsEyebrow", title: "testShowcaseTitle", description: "testShowcaseDescription", index: "03 — TEST COVERAGE" },
@@ -54,7 +55,7 @@ export default function PublicQaShowcase({ language, records }: { language: Lang
 
     {bugs.length > 0 && <section className="section wrap qa-public-section" id={sectionMeta["bug-report"].id}>
       <Heading language={language} section={sectionMeta["bug-report"]} />
-      <div className="qa-public-bug-grid">{bugs.map((record) => <article className="qa-public-bug" key={record.id}><div className="qa-bug-art"><span>{t(language, "bugReportLabel")}</span><i aria-hidden="true">!</i><small>{record.project || "QA Project"}</small></div><div className="qa-public-bug-body"><div className="qa-public-badges"><span className={`qa-public-priority ${record.details.severity?.toLowerCase() || record.priority.toLowerCase()}`}>{record.details.severity || record.priority}</span><span className="qa-public-status">{record.status}</span></div><h3>{record.title}</h3><p>{record.details.environment || t(language, "bugEnvironmentPrivate")}</p></div></article>)}</div>
+      <div className="qa-public-bug-grid">{bugs.map((record) => <article className="qa-public-bug" key={record.id}><div className="qa-bug-art"><span>{t(language, "bugReportLabel")}</span><i aria-hidden="true"><Bug size={20} /></i><small>{record.project || "QA Project"}</small></div><div className="qa-public-bug-body"><div className="qa-public-badges"><span className={`qa-public-priority ${record.details.severity?.toLowerCase() || record.priority.toLowerCase()}`}>{record.details.severity || record.priority}</span><span className="qa-public-status">{record.status}</span></div><h3>{record.title}</h3><p>{record.details.environment || t(language, "bugEnvironmentPrivate")}</p></div></article>)}</div>
     </section>}
 
     {apiTests.length > 0 && <section className="section wrap qa-public-section" id={sectionMeta["api-test"].id}>
@@ -64,12 +65,12 @@ export default function PublicQaShowcase({ language, records }: { language: Lang
 
     {automation.length > 0 && <section className="section wrap qa-public-section" id={sectionMeta.automation.id}>
       <Heading language={language} section={sectionMeta.automation} />
-      <div className="qa-public-automation-grid">{automation.map((record) => { const repository = safeRepository(record.details.repository); return <article className="qa-public-automation" key={record.id}><div><span className="qa-automation-mark" aria-hidden="true">&lt;/&gt;</span><div><small>{record.details.framework || t(language, "automationFramework")}</small><h3>{record.title}</h3></div></div><p>{record.project || t(language, "automationSuite")}</p><footer><span className={`qa-public-status ${/pass|publish|resolved|closed/i.test(record.status) ? "is-good" : ""}`}>{record.status}</span>{repository && <a href={repository} target="_blank" rel="noreferrer">{t(language, "viewRepository")} ↗</a>}</footer></article>; })}</div>
+      <div className="qa-public-automation-grid">{automation.map((record) => { const repository = safeRepository(record.details.repository); return <article className="qa-public-automation" key={record.id}><div><span className="qa-automation-mark" aria-hidden="true"><Bot size={20} /></span><div><small>{record.details.framework || t(language, "automationFramework")}</small><h3>{record.title}</h3></div></div><p>{record.project || t(language, "automationSuite")}</p><footer><span className={`qa-public-status ${/pass|publish|resolved|closed/i.test(record.status) ? "is-good" : ""}`}>{record.status}</span>{repository && <a href={repository} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1"><GitBranch size={13} />{t(language, "viewRepository")} <ExternalLink size={12} /></a>}</footer></article>; })}</div>
     </section>}
 
     {performance.length > 0 && <section className="section wrap qa-public-section" id={sectionMeta.performance.id}>
       <Heading language={language} section={sectionMeta.performance} />
-      <div className="qa-public-performance-grid">{performance.map((record) => <article className="qa-public-performance" key={record.id}><div className="qa-performance-title"><div><small>{record.details.scenario || t(language, "performanceScenario")}</small><h3>{record.title}</h3></div><span className={`qa-public-status ${/pass|publish|resolved|closed/i.test(record.status) ? "is-good" : /fail/i.test(record.status) ? "is-alert" : ""}`}>{record.status}</span></div><div className="qa-performance-metrics"><div><small>{t(language, "virtualUsersLabel")}</small><b>{valueLabel(record.details.virtualUsers)}</b></div><div><small>{t(language, "responseTimeLabel")}</small><b>{valueLabel(record.details.responseTime, " ms")}</b></div><div><small>{t(language, "throughputLabel")}</small><b>{valueLabel(record.details.throughput, " req/min")}</b></div><div><small>{t(language, "errorRateLabel")}</small><b>{valueLabel(record.details.errorRate, "%")}</b></div></div></article>)}</div>
+      <div className="qa-public-performance-grid">{performance.map((record) => <article className="qa-public-performance" key={record.id}><div className="qa-performance-title"><div><small className="flex items-center gap-1"><Gauge size={13} />{record.details.scenario || t(language, "performanceScenario")}</small><h3>{record.title}</h3></div><span className={`qa-public-status ${/pass|publish|resolved|closed/i.test(record.status) ? "is-good" : /fail/i.test(record.status) ? "is-alert" : ""}`}>{record.status}</span></div><div className="qa-performance-metrics"><div><small>{t(language, "virtualUsersLabel")}</small><b>{valueLabel(record.details.virtualUsers)}</b></div><div><small>{t(language, "responseTimeLabel")}</small><b>{valueLabel(record.details.responseTime, " ms")}</b></div><div><small>{t(language, "throughputLabel")}</small><b>{valueLabel(record.details.throughput, " req/min")}</b></div><div><small>{t(language, "errorRateLabel")}</small><b>{valueLabel(record.details.errorRate, "%")}</b></div></div></article>)}</div>
     </section>}
   </>;
 }

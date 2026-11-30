@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ExternalLink } from "lucide-react";
+import { Award, ExternalLink, Calendar, Building2 } from "lucide-react";
 
 export type Credential = { title: string; issuer: string; year: string; url: string; logo?: string };
 
@@ -30,9 +30,16 @@ export default function CredentialsShowcase({ items, language }: { items: Creden
       const category = categoryFor(item);
       const logo = item.logo || (/linkedin/i.test(item.issuer) ? "/issuer-linkedin-learning.svg" : /cisco/i.test(item.issuer) ? "/issuer-cisco.svg" : /british council|etsr/i.test(item.issuer) ? "/issuer-british-council.svg" : "");
       return <article key={`${item.title}-${item.issuer}`}>
-        <i className={logo ? "has-issuer-logo" : "issuer-fallback"}>{logo ? <img src={logo} alt={`${item.issuer || "Course provider"} logo`} loading="lazy"/> : <span>{item.issuer.slice(0, 2).toUpperCase() || "QA"}</span>}</i>
-        <div className="credential-info"><b>{item.title}</b><small>{item.issuer}{item.year ? ` · ${item.year}` : ""}</small><span className="credential-category">{labelFor(category)}</span></div>
-        {item.url && <a href={item.url} aria-label={`${isId ? "Lihat kredensial" : "View credential"}: ${item.title}`} target="_blank" rel="noreferrer"><ExternalLink size={16}/></a>}
+        <i className={logo ? "has-issuer-logo" : "issuer-fallback"}>{logo ? <img src={logo} alt={`${item.issuer || "Course provider"} logo`} loading="lazy"/> : <Award size={22} className="text-blue-500" aria-hidden="true" />}</i>
+        <div className="credential-info">
+          <b>{item.title}</b>
+          <small className="flex items-center gap-2">
+            <span>{item.issuer}</span>
+            {item.year && <span className="opacity-75">· {item.year}</span>}
+          </small>
+          <span className="credential-category">{labelFor(category)}</span>
+        </div>
+        {item.url && <a href={item.url} aria-label={`${isId ? "Lihat kredensial" : "View credential"}: ${item.title}`} target="_blank" rel="noreferrer"><ExternalLink size={15}/></a>}
       </article>;
     })}</div>
   </div>;

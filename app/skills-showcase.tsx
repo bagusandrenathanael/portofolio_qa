@@ -1,20 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Activity, ArrowRight, ClipboardCheck, Database, FlaskConical, Search, Workflow, Wrench } from "lucide-react";
+import { ArrowRight, Bot, ClipboardCheck, Code2, Database, Network, Search, Wrench, type LucideIcon } from "lucide-react";
 import ToolIcon from "./tool-icon";
 import SkillFilterLink from "./skill-filter-link";
 
 type SkillGroup = { title: string; items: string[] };
-type Section = { id: string; title: string; icon: typeof ClipboardCheck; match: RegExp };
+type Section = { id: string; title: string; icon: LucideIcon; match: RegExp };
 
 const sections: Section[] = [
   { id: "testing", title: "Testing & QA", icon: ClipboardCheck, match: /manual|functional|regression|smoke|sanity|uat|sit|black box|test planning|test case|exploratory|quality assurance/i },
-  { id: "automation", title: "Test Automation", icon: Workflow, match: /automation|playwright|selenium|katalon|cucumber|appium|jenkins/i },
-  { id: "api", title: "API & Performance", icon: Activity, match: /postman|bruno|jmeter|api testing|\bk6\b/i },
+  { id: "automation", title: "Test Automation", icon: Bot, match: /automation|playwright|selenium|katalon|cucumber|appium|jenkins/i },
+  { id: "api", title: "API & Performance", icon: Network, match: /postman|bruno|jmeter|api testing|\bk6\b/i },
   { id: "database", title: "Database & Data Quality", icon: Database, match: /sql|data validation|etl|oracle exadata|datastage|kafka|spark/i },
   { id: "tools", title: "Tools & Platforms", icon: Wrench, match: /jira|clickup|redmine|jam\.dev|chrome devtools|jboss|git|github|browserstack|microsoft office|google workspace/i },
-  { id: "methods", title: "Methodologies & Development", icon: FlaskConical, match: /agile|scrum|sdlc|stlc|java|javascript|groovy|shell scripting|business analysis|problem solving|analytical|attention to detail|teamwork|communication/i },
+  { id: "methods", title: "Methodologies & Development", icon: Code2, match: /agile|scrum|sdlc|stlc|java|javascript|groovy|shell scripting|business analysis|problem solving|analytical|attention to detail|teamwork|communication/i },
 ];
 
 const featured = [

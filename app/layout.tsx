@@ -33,12 +33,23 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const savedLanguage = (await cookies()).get("site-language")?.value;
+  const cookieStore = await cookies();
+  const savedLanguage = cookieStore.get("site-language")?.value;
+  const savedTheme = cookieStore.get("site-theme-mode")?.value;
   const content = await getPortfolioContent();
   const language = isLanguage(savedLanguage) ? savedLanguage : "en";
   const htmlLanguage = languages.find((item) => item.code === language)?.html ?? "en";
+  const isDark = savedTheme === "dark";
+
   return (
-    <html lang={htmlLanguage} style={{ "--site-theme": content.siteSettings.themeColor } as React.CSSProperties}>
+    <html lang={htmlLanguage} className={isDark ? "dark" : ""} style={{ "--site-theme": content.siteSettings.themeColor } as React.CSSProperties} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');var d=document.documentElement;if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){d.classList.add('dark');}else{d.classList.remove('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

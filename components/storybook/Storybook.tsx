@@ -521,13 +521,6 @@ export default function Storybook({
               >
                 Kembali ke Beranda
               </button>
-              <button
-                type="button"
-                onClick={() => handleSelectPage(sectionPages.contact)}
-                className="rounded-full bg-[#00FFFF] px-3 py-1 font-sans text-xs font-bold text-[#171717] transition-transform hover:-translate-y-0.5"
-              >
-                Hubungi Saya
-              </button>
             </div>
           </div>
         </footer>

@@ -18,66 +18,69 @@ export interface ChapterMusicTrack {
   src: string;
 }
 
+export const PORTFOLIO_BGM_SRC = "/audio/bgm/storybook-theme.mp3";
+
 /**
- * Konfigurasi musik instrumental berbasis chapter (100% file audio lokal MP3 royalty-free).
- * Setiap chapter memiliki karakter ambient instrumental tersendiri untuk fokus membaca.
+ * Konfigurasi musik latar buku portofolio.
+ * Menggunakan file MP3 utama pilihan pemilik (`public/audio/bgm/storybook-theme.mp3`)
+ * secara konsisten dan berkesinambungan di seluruh chapter tanpa terputus saat ganti halaman.
  */
 export const CHAPTER_MUSIC_MAP: Record<ChapterMusicKey, ChapterMusicTrack> = {
   opening: {
     id: "opening",
     chapterLabel: "Opening",
-    title: "Calm Cinematic Piano",
-    mood: "Cinematic Study Piano",
-    src: "/audio/bgm/01-opening-calm-cinematic-piano.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   about: {
     id: "about",
     chapterLabel: "About Me",
-    title: "Soft Lofi Piano",
-    mood: "Warm Lofi Study",
-    src: "/audio/bgm/02-about-soft-lofi-piano.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   education: {
     id: "education",
     chapterLabel: "Education",
-    title: "Warm Acoustic Piano",
-    mood: "Acoustic Focus",
-    src: "/audio/bgm/03-education-warm-acoustic-piano.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   skills: {
     id: "skills",
     chapterLabel: "Hard Skills",
-    title: "Minimal Ambient Electronic",
-    mood: "Minimal Ambient",
-    src: "/audio/bgm/04-skills-minimal-ambient-electronic.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   experience: {
     id: "experience",
     chapterLabel: "Experience",
-    title: "Cinematic Inspirational",
-    mood: "Inspirational Piano",
-    src: "/audio/bgm/05-experience-cinematic-inspirational.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   projects: {
     id: "projects",
     chapterLabel: "Projects",
-    title: "Focus Lofi Instrumental",
-    mood: "Deep Focus Lofi",
-    src: "/audio/bgm/06-projects-focus-lofi-instrumental.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   certificates: {
     id: "certificates",
     chapterLabel: "Certificates",
-    title: "Soft Classical Piano",
-    mood: "Classical Instrumental",
-    src: "/audio/bgm/07-certificates-soft-classical-piano.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
   contact: {
     id: "contact",
     chapterLabel: "Contact",
-    title: "Peaceful Ambient Piano",
-    mood: "Peaceful Outro",
-    src: "/audio/bgm/08-contact-peaceful-ambient-piano.mp3",
+    title: "The Journey — Main Theme",
+    mood: "Storybook BGM",
+    src: PORTFOLIO_BGM_SRC,
   },
 };
 
@@ -90,10 +93,8 @@ export function resolveMusicKeyForChapter(chapter?: Chapter): ChapterMusicKey {
   if (chapter.type === "certifications") return "certificates";
   if (chapter.type === "contact" || chapter.type === "epilogue") return "contact";
 
-  // Bab 01 is Education / Academic Foundation
   if (chapter.chapterNumber === "BAB 01") return "education";
 
-  // Bab 06 & Project Showcases
   if (
     chapter.chapterNumber.startsWith("BAB 06") ||
     chapter.type === "project-showcase" ||
@@ -103,6 +104,5 @@ export function resolveMusicKeyForChapter(chapter?: Chapter): ChapterMusicKey {
     return "projects";
   }
 
-  // Bab 02–05 Experience Chapters
   return "experience";
 }

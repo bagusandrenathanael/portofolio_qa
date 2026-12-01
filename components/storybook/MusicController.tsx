@@ -21,7 +21,7 @@ const SERVER_SNAPSHOT: AudioManagerState = {
   isPaused: false,
   isStopped: true,
   isMuted: false,
-  volume: 0.65,
+  volume: 0.7,
   awaitingUnlock: false,
   hasUserActivated: false,
   isTransitioning: false,
@@ -96,7 +96,7 @@ export default function MusicController({
           <button
             type="button"
             data-testid="bgm-play-btn"
-            onClick={() => void audioManager.togglePlay()}
+            onClick={() => audioManager.togglePlay()}
             aria-label={playButtonLabel}
             aria-pressed={audioState.isPlaying}
             className="btn-3d-primary h-8 shrink-0 rounded-full px-3 font-sans text-[11px] font-bold"

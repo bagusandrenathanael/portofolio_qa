@@ -16,29 +16,19 @@ export interface AudioManagerState {
 type Listener = () => void;
 
 const VOLUME_STORAGE_KEY = "storybook-bgm-volume";
-const FADE_OUT_MS = 380;
-const FADE_IN_MS = 480;
-const FADE_STEP_MS = 30;
 
 /**
- * Single Global Audio Manager for Chapter-Based Background Music.
- * - Attempts automatic playback on initial page load.
- * - If browser autoplay policy defers unmuted audio until first gesture, attaches a clean
- *   one-time first-interaction unlock listener so the very first click/tap/key starts audio.
- * - Supports Pause/Resume (keeps currentTime) AND Stop (resets to 0:00).
- * - Strictly respects Pause, Stop, and Mute across all chapter switches.
- * - Crossfades smoothly between chapters with zero simultaneous tracks.
+ * Single Global Audio Manager with one persistent HTMLAudioElement.
+ * - Calls `audio.play()` synchronously inside user gestures so Chrome ALWAYS outputs real sound.
+ * - Never leaves `audio.volume` stuck at 0.
+ * - Attempts automatic playback on load and falls back cleanly to first-interaction unlock
+ *   if Chrome's autoplay policy defers audio prior to the first click/tap/key.
+ * - Supports Pause/Resume (keeps exact timestamp) and Stop (resets to 0:00).
+ * - Keeps music playing continuously across chapters when sharing the same audio file.
  */
 class StorybookAudioManager {
-  private activeAudio: HTMLAudioElement | null = null;
-  private outgoingAudio: HTMLAudioElement | null = null;
-  private preloadedUrls = new Set<string>();
-  private preloadEl: HTMLAudioElement | null = null;
-
-  private activeFadeTimer: number | null = null;
-  private outgoingFadeTimer: number | null = null;
-  private activeErrorHandler: (() => void) | null = null;
-
+  private audio: HTMLAudioElement | null = null;
+  private currentSrc = "";
   private unlockListenerAttached = false;
   private autoplayInitialized = false;
   private userExplicitlyStopped = false;
@@ -50,7 +40,7 @@ class StorybookAudioManager {
     isPaused: false,
     isStopped: true,
     isMuted: false,
-    volume: 0.65,
+    volume: 0.7,
     awaitingUnlock: false,
     hasUserActivated: false,
     isTransitioning: false,
@@ -63,7 +53,7 @@ class StorybookAudioManager {
         const saved = window.localStorage.getItem(VOLUME_STORAGE_KEY);
         if (saved !== null) {
           const parsed = Number(saved);
-          if (Number.isFinite(parsed) && parsed >= 0 && parsed <= 1) {
+          if (Number.isFinite(parsed) && parsed > 0.05 && parsed <= 1) {
             this.state = { ...this.state, volume: parsed };
           }
         }
@@ -89,36 +79,51 @@ class StorybookAudioManager {
     this.listeners.forEach((listener) => listener());
   }
 
-  private clearActiveFade() {
-    if (this.activeFadeTimer !== null && typeof window !== "undefined") {
-      window.clearInterval(this.activeFadeTimer);
-      this.activeFadeTimer = null;
-    }
-  }
+  private ensureAudio(src: string): HTMLAudioElement | null {
+    if (typeof window === "undefined") return null;
 
-  private clearOutgoingFade() {
-    if (this.outgoingFadeTimer !== null && typeof window !== "undefined") {
-      window.clearInterval(this.outgoingFadeTimer);
-      this.outgoingFadeTimer = null;
-    }
-  }
+    if (!this.audio) {
+      const el = new Audio(src);
+      el.loop = true;
+      el.preload = "auto";
+      el.volume = this.state.volume;
+      el.muted = this.state.isMuted;
 
-  private disposeAudio(audio: HTMLAudioElement | null, errorHandler?: (() => void) | null) {
-    if (!audio) return;
-    if (errorHandler) {
-      audio.removeEventListener("error", errorHandler);
+      el.addEventListener("playing", () => {
+        this.emit({
+          isPlaying: true,
+          isPaused: false,
+          isStopped: false,
+          hasUserActivated: true,
+          awaitingUnlock: false,
+          error: null,
+        });
+      });
+
+      el.addEventListener("error", () => {
+        this.emit({
+          isPlaying: false,
+          isPaused: false,
+          isStopped: true,
+          error: `Audio "${this.state.currentTrack.title}" tidak dapat dimuat.`,
+        });
+      });
+
+      this.audio = el;
+      this.currentSrc = src;
+      return el;
     }
-    try {
-      audio.pause();
-      audio.src = "";
-      audio.load();
-    } catch {
-      // Ignore cleanup error
+
+    if (this.currentSrc !== src) {
+      this.audio.src = src;
+      this.currentSrc = src;
+      this.audio.load();
     }
+
+    return this.audio;
   }
 
   private handleFirstUserGesture = (event: Event) => {
-    // Do not auto-unlock if the user explicitly clicked Pause/Stop
     if (this.userExplicitlyStopped) {
       this.detachUnlockListeners();
       return;
@@ -129,13 +134,14 @@ class StorybookAudioManager {
       return;
     }
     this.detachUnlockListeners();
-    void this.play();
+    this.play();
   };
 
   private attachUnlockListeners() {
     if (typeof window === "undefined" || this.unlockListenerAttached) return;
     this.unlockListenerAttached = true;
     window.addEventListener("pointerdown", this.handleFirstUserGesture, { capture: true, passive: true });
+    window.addEventListener("click", this.handleFirstUserGesture, { capture: true, passive: true });
     window.addEventListener("keydown", this.handleFirstUserGesture, { capture: true, passive: true });
   }
 
@@ -143,163 +149,109 @@ class StorybookAudioManager {
     if (typeof window === "undefined" || !this.unlockListenerAttached) return;
     this.unlockListenerAttached = false;
     window.removeEventListener("pointerdown", this.handleFirstUserGesture, { capture: true });
+    window.removeEventListener("click", this.handleFirstUserGesture, { capture: true });
     window.removeEventListener("keydown", this.handleFirstUserGesture, { capture: true });
   }
 
   /**
    * Attempts automatic playback once on initial app mount.
-   * Falls back seamlessly to first-interaction auto-unlock if the browser blocks autoplay.
+   * If Chrome blocks unmuted autoplay before interaction, unlocks automatically on first click/tap/key.
    */
   public initAutoplay(): void {
     if (typeof window === "undefined" || this.autoplayInitialized || this.userExplicitlyStopped) {
       return;
     }
     this.autoplayInitialized = true;
-    void this.startTrack(this.state.currentTrack, false, true);
-  }
+    const el = this.ensureAudio(this.state.currentTrack.src);
+    if (!el) return;
 
-  private fadeVolume(
-    audio: HTMLAudioElement,
-    from: number,
-    to: number,
-    durationMs: number,
-    slot: "active" | "outgoing",
-    onComplete?: () => void,
-  ) {
-    if (typeof window === "undefined") {
-      audio.volume = Math.max(0, Math.min(1, to));
-      onComplete?.();
-      return;
-    }
+    el.volume = this.state.volume;
+    el.muted = this.state.isMuted;
 
-    if (slot === "active") this.clearActiveFade();
-    else this.clearOutgoingFade();
-
-    const steps = Math.max(1, Math.round(durationMs / FADE_STEP_MS));
-    let currentStep = 0;
-    audio.volume = Math.max(0, Math.min(1, from));
-
-    const timer = window.setInterval(() => {
-      currentStep += 1;
-      const ratio = Math.min(1, currentStep / steps);
-      const nextVol = from + (to - from) * ratio;
-      audio.volume = Math.max(0, Math.min(1, nextVol));
-
-      if (ratio >= 1) {
-        if (slot === "active") this.clearActiveFade();
-        else this.clearOutgoingFade();
-        onComplete?.();
-      }
-    }, FADE_STEP_MS);
-
-    if (slot === "active") this.activeFadeTimer = timer;
-    else this.outgoingFadeTimer = timer;
-  }
-
-  private createTrackAudio(track: ChapterMusicTrack): HTMLAudioElement {
-    const audio = new Audio(track.src);
-    audio.loop = true;
-    audio.preload = "auto";
-    audio.muted = this.state.isMuted;
-    audio.volume = 0;
-
-    const handleError = () => {
-      this.emit({
-        isPlaying: false,
-        isPaused: false,
-        isStopped: true,
-        isTransitioning: false,
-        error: `Audio "${track.title}" tidak dapat dimuat.`,
-      });
-    };
-
-    audio.addEventListener("error", handleError);
-    this.activeErrorHandler = handleError;
-    return audio;
-  }
-
-  private stopOutgoingImmediately() {
-    this.clearOutgoingFade();
-    if (this.outgoingAudio) {
-      this.disposeAudio(this.outgoingAudio);
-      this.outgoingAudio = null;
+    const promise = el.play();
+    if (promise !== undefined) {
+      promise
+        .then(() => {
+          this.emit({
+            isPlaying: true,
+            isPaused: false,
+            isStopped: false,
+            hasUserActivated: true,
+            awaitingUnlock: false,
+            error: null,
+          });
+        })
+        .catch(() => {
+          if (!this.userExplicitlyStopped) {
+            this.emit({
+              isPlaying: false,
+              isPaused: false,
+              isStopped: true,
+              awaitingUnlock: true,
+              error: null,
+            });
+            this.attachUnlockListeners();
+          }
+        });
     }
   }
 
   /**
-   * Starts or resumes playback cleanly.
+   * Starts or resumes playback SYNCHRONOUSLY inside user gesture so Chrome always plays with sound.
    */
-  public async play(): Promise<void> {
-    if (typeof window === "undefined") return;
+  public play(): void {
+    const el = this.ensureAudio(this.state.currentTrack.src);
+    if (!el) return;
 
     this.userExplicitlyStopped = false;
     this.detachUnlockListeners();
-    this.emit({ hasUserActivated: true, awaitingUnlock: false, error: null });
 
-    // Resume existing paused track from the exact position if same chapter track
-    if (
-      this.activeAudio &&
-      !this.state.isStopped &&
-      this.activeAudio.src.includes(this.state.currentTrack.src)
-    ) {
-      try {
-        this.activeAudio.muted = this.state.isMuted;
-        await this.activeAudio.play();
-        this.emit({
-          isPlaying: true,
-          isPaused: false,
-          isStopped: false,
-          awaitingUnlock: false,
-          error: null,
+    const effectiveVolume = this.state.volume > 0 ? this.state.volume : 0.7;
+    el.volume = effectiveVolume;
+    el.muted = false;
+
+    const promise = el.play();
+    if (promise !== undefined) {
+      promise
+        .then(() => {
+          this.emit({
+            isPlaying: true,
+            isPaused: false,
+            isStopped: false,
+            isMuted: false,
+            volume: effectiveVolume,
+            hasUserActivated: true,
+            awaitingUnlock: false,
+            error: null,
+          });
+        })
+        .catch(() => {
+          this.emit({
+            isPlaying: false,
+            awaitingUnlock: true,
+            error: null,
+          });
+          this.attachUnlockListeners();
         });
-        this.fadeVolume(
-          this.activeAudio,
-          this.activeAudio.volume,
-          this.state.volume,
-          FADE_IN_MS,
-          "active",
-        );
-        return;
-      } catch {
-        this.emit({
-          isPlaying: false,
-          awaitingUnlock: true,
-          error: null,
-        });
-        this.attachUnlockListeners();
-        return;
-      }
     }
-
-    await this.startTrack(this.state.currentTrack, false, false);
   }
 
   /**
-   * Pauses playback at current position (can be resumed with Play/Resume).
+   * Pauses at current timestamp (can be resumed with Play/Resume).
    */
   public pause(): void {
     this.userExplicitlyStopped = true;
     this.detachUnlockListeners();
-    this.clearActiveFade();
-    this.stopOutgoingImmediately();
 
-    const audio = this.activeAudio;
+    if (this.audio && !this.audio.paused) {
+      this.audio.pause();
+    }
+
     this.emit({
       isPlaying: false,
-      isPaused: Boolean(audio),
-      isStopped: !audio,
+      isPaused: Boolean(this.audio),
+      isStopped: !this.audio,
       awaitingUnlock: false,
-      isTransitioning: false,
-    });
-
-    if (!audio || audio.paused) return;
-
-    this.fadeVolume(audio, audio.volume, 0, 200, "active", () => {
-      try {
-        audio.pause();
-      } catch {
-        // Ignore
-      }
     });
   }
 
@@ -309,17 +261,13 @@ class StorybookAudioManager {
   public stop(): void {
     this.userExplicitlyStopped = true;
     this.detachUnlockListeners();
-    this.clearActiveFade();
-    this.stopOutgoingImmediately();
 
-    const audio = this.activeAudio;
-    if (audio) {
+    if (this.audio) {
+      this.audio.pause();
       try {
-        audio.pause();
-        audio.currentTime = 0;
-        audio.volume = 0;
+        this.audio.currentTime = 0;
       } catch {
-        // Ignore
+        // Ignore if metadata not yet loaded
       }
     }
 
@@ -328,36 +276,33 @@ class StorybookAudioManager {
       isPaused: false,
       isStopped: true,
       awaitingUnlock: false,
-      isTransitioning: false,
       error: null,
     });
   }
 
-  public async togglePlay(): Promise<void> {
+  public togglePlay(): void {
     if (this.state.isPlaying) {
       this.pause();
     } else {
-      await this.play();
+      this.play();
     }
   }
 
   public toggleMute(): void {
     const nextMuted = !this.state.isMuted;
-    if (this.activeAudio) this.activeAudio.muted = nextMuted;
-    if (this.outgoingAudio) this.outgoingAudio.muted = nextMuted;
+    if (this.audio) {
+      this.audio.muted = nextMuted;
+    }
     this.emit({ isMuted: nextMuted });
   }
 
   public setVolume(nextVolume: number): void {
     const clamped = Math.max(0, Math.min(1, nextVolume));
-    this.clearActiveFade();
+    const nextMuted = clamped === 0 ? true : false;
 
-    const shouldUnmute = clamped > 0 && this.state.isMuted;
-    const nextMuted = clamped === 0 ? true : shouldUnmute ? false : this.state.isMuted;
-
-    if (this.activeAudio) {
-      this.activeAudio.volume = clamped;
-      this.activeAudio.muted = nextMuted;
+    if (this.audio) {
+      this.audio.volume = clamped;
+      this.audio.muted = nextMuted;
     }
 
     if (typeof window !== "undefined") {
@@ -372,152 +317,46 @@ class StorybookAudioManager {
   }
 
   /**
-   * Synchronizes active chapter track.
-   * - Same track key -> does NOT restart playback.
-   * - Different track key -> updates metadata; crossfades ONLY if currently playing.
-   * - Never overrides Pause, Stop, or Mute state.
+   * Updates active chapter indicator.
+   * When chapters share the same MP3 file, playback continues seamlessly without any interruption!
    */
-  public setChapter(musicKey: ChapterMusicKey, nextMusicKey?: ChapterMusicKey): void {
+  public setChapter(musicKey: ChapterMusicKey, _nextMusicKey?: ChapterMusicKey): void {
+    void _nextMusicKey;
     const targetTrack = CHAPTER_MUSIC_MAP[musicKey] || CHAPTER_MUSIC_MAP.opening;
-
-    if (nextMusicKey && nextMusicKey !== musicKey && this.state.hasUserActivated) {
-      this.preloadTrack(CHAPTER_MUSIC_MAP[nextMusicKey]);
-    }
-
     if (this.state.currentTrack.id === targetTrack.id) {
       return;
     }
 
-    if (!this.state.isPlaying) {
-      this.clearActiveFade();
-      this.stopOutgoingImmediately();
-      if (this.activeAudio) {
-        this.disposeAudio(this.activeAudio, this.activeErrorHandler);
-        this.activeAudio = null;
-        this.activeErrorHandler = null;
-      }
-      this.emit({
-        currentTrack: targetTrack,
-        isPaused: false,
-        isStopped: true,
-        error: null,
-      });
+    const sameFile = this.state.currentTrack.src === targetTrack.src;
+    this.emit({ currentTrack: targetTrack, error: null });
+
+    if (sameFile) {
+      // Keep playing (or stay paused/stopped) seamlessly with zero interruption!
       return;
     }
 
-    void this.startTrack(targetTrack, true, false);
-  }
-
-  private async startTrack(
-    track: ChapterMusicTrack,
-    crossfade: boolean,
-    isAutoAttempt: boolean,
-  ): Promise<void> {
-    if (typeof window === "undefined") return;
-
-    this.clearActiveFade();
-    this.stopOutgoingImmediately();
-
-    const previousAudio = this.activeAudio;
-    const previousErrorHandler = this.activeErrorHandler;
-    this.activeAudio = null;
-    this.activeErrorHandler = null;
-
-    if (previousAudio && crossfade && !previousAudio.paused) {
-      this.outgoingAudio = previousAudio;
-      if (previousErrorHandler) {
-        previousAudio.removeEventListener("error", previousErrorHandler);
+    // If distinct track file is configured in the future:
+    if (this.state.isPlaying) {
+      const el = this.ensureAudio(targetTrack.src);
+      if (el) {
+        el.volume = this.state.volume;
+        el.muted = this.state.isMuted;
+        void el.play().catch(() => {
+          this.emit({ isPlaying: false });
+        });
       }
-      this.fadeVolume(previousAudio, previousAudio.volume, 0, FADE_OUT_MS, "outgoing", () => {
-        if (this.outgoingAudio === previousAudio) {
-          this.disposeAudio(previousAudio);
-          this.outgoingAudio = null;
-        }
-      });
-    } else if (previousAudio) {
-      this.disposeAudio(previousAudio, previousErrorHandler);
-    }
-
-    const nextAudio = this.createTrackAudio(track);
-    this.activeAudio = nextAudio;
-    this.emit({
-      currentTrack: track,
-      isTransitioning: crossfade,
-      error: null,
-    });
-
-    try {
-      await nextAudio.play();
-      if (this.activeAudio !== nextAudio) {
-        this.disposeAudio(nextAudio);
-        return;
-      }
-      this.emit({
-        isPlaying: true,
-        isPaused: false,
-        isStopped: false,
-        hasUserActivated: true,
-        awaitingUnlock: false,
-        isTransitioning: false,
-        error: null,
-      });
-      this.fadeVolume(nextAudio, 0, this.state.volume, FADE_IN_MS, "active");
-    } catch {
-      if (this.activeAudio === nextAudio) {
-        if (isAutoAttempt && !this.userExplicitlyStopped) {
-          // Browser autoplay policy blocked unmuted audio before first gesture -> unlock automatically on first click/tap/key!
-          this.emit({
-            isPlaying: false,
-            isPaused: false,
-            isStopped: true,
-            awaitingUnlock: true,
-            isTransitioning: false,
-            error: null,
-          });
-          this.attachUnlockListeners();
-        } else {
-          this.emit({
-            isPlaying: false,
-            isTransitioning: false,
-            error: `Gagal memutar "${track.title}". Klik Play untuk mencoba lagi.`,
-          });
-        }
-      }
-    }
-  }
-
-  private preloadTrack(track?: ChapterMusicTrack) {
-    if (!track || typeof window === "undefined" || this.preloadedUrls.has(track.src)) {
-      return;
-    }
-    this.preloadedUrls.add(track.src);
-    try {
-      if (this.preloadEl) {
-        this.preloadEl.src = "";
-      }
-      const el = new Audio();
-      el.preload = "metadata";
-      el.src = track.src;
-      this.preloadEl = el;
-    } catch {
-      // Non-critical optimization
     }
   }
 
   public destroy(): void {
     this.detachUnlockListeners();
-    this.clearActiveFade();
-    this.stopOutgoingImmediately();
-    if (this.activeAudio) {
-      this.disposeAudio(this.activeAudio, this.activeErrorHandler);
-      this.activeAudio = null;
-      this.activeErrorHandler = null;
+    if (this.audio) {
+      this.audio.pause();
+      this.audio.src = "";
+      this.audio = null;
+      this.currentSrc = "";
     }
-    if (this.preloadEl) {
-      this.preloadEl.src = "";
-      this.preloadEl = null;
-    }
-    this.emit({ isPlaying: false, isPaused: false, isStopped: true, isTransitioning: false });
+    this.emit({ isPlaying: false, isPaused: false, isStopped: true });
   }
 }
 

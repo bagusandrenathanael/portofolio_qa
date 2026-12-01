@@ -24,11 +24,12 @@ const FlipBookCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="book-3d-shell cover-texture mx-auto flex h-[560px] w-full max-w-[780px] flex-col items-center justify-center rounded-r-xl border border-[#E5E7EB] p-8 text-center">
-        <p className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#2563EB]">
-          The Journey — White Elegant Editorial
+      <div className="book-3d-shell cover-texture mx-auto flex h-[560px] w-full max-w-[780px] flex-col items-center justify-center rounded-r-xl border border-[#EEEEEE] p-8 text-center">
+        <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
+          <span className="h-2 w-2 rounded-full bg-[#00FFFF]" />
+          The Journey — Pure White Editorial
         </p>
-        <p className="mt-2 font-serif text-2xl text-[#172033]">
+        <p className="mt-2 font-serif text-2xl font-semibold text-[#171717]">
           Membuka Buku Portofolio...
         </p>
       </div>
@@ -305,8 +306,8 @@ export default function Storybook({
       ref={containerRef}
       className={
         isFullscreen
-          ? "fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#FAFAFA] text-[#172033]"
-          : "flex min-h-screen flex-col bg-[#FAFAFA] text-[#172033]"
+          ? "fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#FFFFFF] text-[#171717]"
+          : "flex min-h-screen flex-col bg-[#FFFFFF] text-[#171717]"
       }
     >
       {/* Semantic SSR summary */}
@@ -320,21 +321,21 @@ export default function Storybook({
       </div>
 
       {/* Pure White Editorial Top Navigation Bar (z-40, never overlapped) */}
-      <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-[#EEEEEE] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <button
             type="button"
             onClick={() => handleSelectPage(sectionPages.hero)}
-            className="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
+            className="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#EFF6FF] text-[#173B70] transition-colors group-hover:bg-[#173B70] group-hover:text-white">
-              <BookOpen className="h-4 w-4" strokeWidth={1.8} />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EEEEEE] bg-[#171717] text-[#00FFFF] transition-all group-hover:bg-[#00FFFF] group-hover:text-[#171717]">
+              <BookOpen className="h-4 w-4" strokeWidth={1.9} />
             </span>
             <span className="flex flex-col leading-none">
-              <span className="font-serif text-base font-semibold tracking-tight text-[#172033]">
+              <span className="font-serif text-base font-semibold tracking-tight text-[#171717]">
                 {shortBrand}
               </span>
-              <span className="mt-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-[#64748B]">
+              <span className="mt-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#737373]">
                 The Journey
               </span>
             </span>
@@ -351,10 +352,10 @@ export default function Storybook({
                   onClick={() => handleSelectPage(item.page)}
                   aria-current={isActive ? "page" : undefined}
                   data-testid={`nav-${item.id}`}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
                     isActive
-                      ? "bg-[#EFF6FF] font-semibold text-[#173B70] shadow-[inset_0_0_0_1px_#BFDBFE]"
-                      : "text-[#64748B] hover:bg-[#FAFAFA] hover:text-[#172033]"
+                      ? "bg-[#00FFFF] text-[#171717] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
+                      : "text-[#525252] hover:bg-white hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
                   }`}
                 >
                   {item.label}
@@ -370,9 +371,9 @@ export default function Storybook({
               onClick={() => setChapterDrawerOpen(true)}
               aria-label="Buka daftar isi buku"
               data-testid="book-toc-btn"
-              className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-medium"
+              className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-semibold"
             >
-              <List className="h-3.5 w-3.5 shrink-0" />
+              <List className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
               <span className="hidden sm:inline">Daftar Isi</span>
             </button>
 
@@ -394,9 +395,9 @@ export default function Storybook({
                   ? "noreferrer"
                   : undefined
               }
-              className="btn-3d-primary hidden min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans text-xs font-medium sm:inline-flex"
+              className="btn-3d-primary hidden min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans text-xs font-bold sm:inline-flex"
             >
-              <Download className="h-3.5 w-3.5 shrink-0" />
+              <Download className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               <span>Unduh CV</span>
             </a>
 
@@ -415,7 +416,7 @@ export default function Storybook({
 
         {/* Mobile & Tablet Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 shadow-md lg:hidden">
+          <div className="border-t border-[#EEEEEE] bg-white px-4 py-4 shadow-md lg:hidden">
             <nav aria-label="Navigasi seluler" className="grid grid-cols-2 gap-2">
               {navSections.map((item) => {
                 const isActive = activeNavId === item.id;
@@ -427,10 +428,10 @@ export default function Storybook({
                       handleSelectPage(item.page);
                       setMobileMenuOpen(false);
                     }}
-                    className={`rounded-xl border px-3 py-2.5 text-left font-sans text-xs font-medium ${
+                    className={`rounded-xl border px-3 py-2.5 text-left font-sans text-xs font-semibold ${
                       isActive
-                        ? "border-[#2563EB] bg-[#EFF6FF] text-[#173B70]"
-                        : "border-[#E5E7EB] bg-white text-[#172033]"
+                        ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
+                        : "border-[#EEEEEE] bg-white text-[#171717] hover:border-[#00FFFF]"
                     }`}
                   >
                     {item.label}
@@ -441,9 +442,9 @@ export default function Storybook({
             <a
               href={profile.cvUrl}
               download={profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
-              className="btn-3d-primary mt-3 flex min-h-[42px] w-full rounded-full px-4 py-2.5 font-sans text-xs font-medium"
+              className="btn-3d-primary mt-3 flex min-h-[42px] w-full rounded-full px-4 py-2.5 font-sans text-xs font-bold"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5 text-[#171717]" />
               <span>Unduh CV</span>
             </a>
           </div>
@@ -501,25 +502,25 @@ export default function Storybook({
 
       {/* Pure White Editorial Footer */}
       {!isFullscreen && (
-        <footer className="relative z-20 border-t border-[#E5E7EB] bg-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-[11px] text-[#64748B] sm:px-6">
+        <footer className="relative z-20 border-t border-[#EEEEEE] bg-white">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-[#737373] sm:px-6">
             <p className="font-sans">
               © {new Date().getFullYear()}{" "}
-              <strong className="font-medium text-[#172033]">{profile.name}</strong> ·{" "}
-              <span className="font-serif italic">The Journey — Anime Manga Storybook Portfolio</span>
+              <strong className="font-semibold text-[#171717]">{profile.name}</strong> ·{" "}
+              <span className="font-serif italic text-[#525252]">The Journey — Anime Manga Storybook Portfolio</span>
             </p>
             <div className="flex items-center gap-4">
               <button
                 type="button"
                 onClick={() => handleSelectPage(sectionPages.hero)}
-                className="font-sans font-medium text-[#64748B] hover:text-[#173B70]"
+                className="font-sans font-medium text-[#525252] transition-colors hover:text-[#171717] hover:underline hover:decoration-[#00FFFF] hover:decoration-2 hover:underline-offset-4"
               >
                 Kembali ke Beranda
               </button>
               <button
                 type="button"
                 onClick={() => handleSelectPage(sectionPages.contact)}
-                className="font-sans font-medium text-[#173B70] hover:text-[#2563EB] hover:underline"
+                className="rounded-full bg-[#00FFFF] px-3 py-1 font-sans text-xs font-bold text-[#171717] transition-transform hover:-translate-y-0.5"
               >
                 Hubungi Saya
               </button>

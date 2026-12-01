@@ -26,58 +26,61 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
         totalPages={totalPages}
         density="soft"
       >
-        <div className="grid min-w-0 items-center gap-4 lg:grid-cols-12">
-          {/* Left: Hero Copy + Anime Hero Character + 3D CTAs */}
-          <div className="flex min-w-0 flex-col gap-3.5 lg:col-span-7">
+        <div className="grid min-w-0 items-center gap-3.5 lg:grid-cols-12">
+          {/* Left: Hero Copy + Anime Hero Character + 3D Cyan CTAs */}
+          <div className="flex min-w-0 flex-col gap-2.5 lg:col-span-7">
             <div>
-              <div className="mb-2.5 inline-flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-3 py-1 font-sans text-[11px] font-semibold text-[#173B70]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+              <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                <span className="font-manga inline-flex items-center rounded-md border border-[#EEEEEE] bg-[#00FFFF] px-2.5 py-0.5 text-sm tracking-[0.08em] text-[#171717]">
+                  MY JOURNEY!
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#EEEEEE] bg-white px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#171717]">
+                  <span className="h-2 w-2 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
                   {profile.professionalTitle}
                 </span>
                 {profile.location && (
-                  <span className="inline-flex items-center gap-1 font-sans text-[11px] text-[#64748B]">
-                    <MapPin className="h-3 w-3 text-[#2563EB]" />
+                  <span className="inline-flex items-center gap-1 font-sans text-[11px] text-[#737373]">
+                    <MapPin className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
                     {profile.location}
                   </span>
                 )}
               </div>
 
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#64748B]">
+              <p className="font-serif text-sm font-semibold tracking-wide text-[#525252]">
                 {profile.name}
               </p>
 
-              <h1 className="mt-1 font-serif text-xl font-medium leading-[1.18] tracking-tight text-[#172033] sm:text-2xl lg:text-[1.75rem]">
+              <h1 className="mt-0.5 font-serif text-[24px] font-semibold leading-[1.15] tracking-tight text-[#171717] sm:text-[28px] lg:text-[29px]">
                 {profile.headline}
               </h1>
 
-              {/* Balanced Manga Editorial Companion Card (01_hero_character.png) */}
-              <div className="card-3d mt-3 flex flex-col items-center gap-3 p-3 sm:flex-row sm:items-center">
-                <div className="h-24 w-28 shrink-0 overflow-hidden bg-white sm:h-28 sm:w-28">
+              {/* Pure White Manga Editorial Companion Card (01_hero_character.png) */}
+              <div className="card-3d mt-2.5 flex flex-col items-center gap-2.5 p-2.5 sm:flex-row sm:items-center">
+                <div className="h-20 w-24 shrink-0 overflow-hidden bg-white sm:h-24 sm:w-24">
                   <img
                     src={profile.heroCharacterImage}
                     alt={`Ilustrasi karakter anime ${profile.name}`}
                     className="h-full w-full object-contain object-bottom"
                   />
                 </div>
-                <div className="min-w-0 flex-1 sm:border-l sm:border-[#E5E7EB] sm:pl-3">
-                  <span className="inline-block rounded-full bg-[#EFF6FF] px-2.5 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#173B70]">
+                <div className="min-w-0 flex-1 sm:border-l sm:border-[#EEEEEE] sm:pl-3">
+                  <span className="font-chapter inline-block rounded-full bg-[#00FFFF] px-2.5 py-0.5 text-[10px] uppercase text-[#171717]">
                     Prolog Karier
                   </span>
-                  <p className="mt-1.5 font-serif text-xs italic leading-relaxed text-[#172033] sm:text-[13px]">
+                  <p className="mt-1 font-serif text-[13px] italic leading-snug text-[#171717]">
                     “Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.”
                   </p>
-                  <p className="mt-1 font-sans text-xs leading-relaxed text-[#64748B]">
+                  <p className="font-body mt-0.5 text-[13px] leading-snug text-[#525252]">
                     {profile.introduction}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Tactile 3D CTA Buttons */}
+            {/* Tactile 3D Neon Cyan & White CTA Buttons */}
             <div
               data-no-flip="true"
-              className="flex flex-wrap items-center gap-2.5 pt-0.5"
+              className="flex flex-wrap items-center gap-2.5 pb-1 pt-0.5"
               onMouseDown={(e) => e.stopPropagation()}
               onPointerDown={(e) => e.stopPropagation()}
               onTouchStart={(e) => e.stopPropagation()}
@@ -89,11 +92,11 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                   e.stopPropagation();
                   onExploreJourney();
                 }}
-                className="btn-3d-primary min-h-[42px] rounded-full px-5 py-2.5 font-sans text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                className="btn-3d-primary min-h-[42px] rounded-full px-5 py-2.5 font-sans text-xs font-bold"
               >
-                <BookOpen className="h-3.5 w-3.5 shrink-0" />
+                <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
                 <span>Jelajahi Perjalanan Saya</span>
-                <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               </button>
 
               <a
@@ -109,9 +112,9 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                     ? "noreferrer"
                     : undefined
                 }
-                className="btn-3d-secondary min-h-[42px] rounded-full px-4 py-2.5 font-sans text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+                className="btn-3d-secondary min-h-[42px] rounded-full px-4 py-2.5 font-sans text-xs font-semibold"
               >
-                <Download className="h-3.5 w-3.5 shrink-0" />
+                <Download className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
                 <span>Unduh CV</span>
               </a>
             </div>
@@ -128,18 +131,18 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
             <div className="hero-city hero-id-card-stage card-3d overflow-hidden bg-white">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-45"
+                className="pointer-events-none absolute inset-0 opacity-60"
                 style={{
                   backgroundImage:
-                    "linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px)",
+                    "linear-gradient(#EEEEEE 1px, transparent 1px), linear-gradient(90deg, #EEEEEE 1px, transparent 1px)",
                   backgroundSize: "24px 24px",
                 }}
               />
-              <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-white/90 px-2.5 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-[#173B70] backdrop-blur-xs">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+              <div className="pointer-events-none absolute left-2.5 top-2.5 z-10 flex items-center gap-1.5 rounded-full border border-[#EEEEEE] bg-white/95 px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.12em] text-[#171717]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
                 <span>ID Card 3D</span>
               </div>
-              <div className="pointer-events-none absolute right-2.5 top-2.5 z-10 rounded-full bg-white/85 px-2 py-0.5 font-serif text-[10px] italic text-[#64748B]">
+              <div className="pointer-events-none absolute right-2.5 top-2.5 z-10 rounded-full bg-white/90 px-2 py-0.5 font-serif text-[10px] italic text-[#737373]">
                 The Journey
               </div>
 

@@ -32,16 +32,18 @@ export default function ProjectImageViewer({
       role="dialog"
       aria-modal="true"
       aria-label={image.alt}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#172033]/75 p-4 backdrop-blur-sm sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#171717]/75 p-4 backdrop-blur-sm sm:p-8"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white shadow-2xl"
+        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#EEEEEE] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-white px-5 py-3.5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#173B70]">
-            <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
+        <div className="flex items-center justify-between border-b border-[#EEEEEE] bg-white px-5 py-3.5">
+          <div className="flex items-center gap-2 font-sans text-xs font-semibold text-[#171717]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#00FFFF]">
+              <ShieldCheck className="h-3.5 w-3.5" />
+            </span>
             <span>Dokumentasi Visual Disanitasi</span>
           </div>
           <button
@@ -54,17 +56,17 @@ export default function ProjectImageViewer({
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#FAFAFA] p-4 sm:p-6">
+        <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-white p-4 sm:p-6">
           <img
             src={image.src}
             alt={image.alt}
-            className="max-h-[68vh] w-auto rounded-lg border border-[#E5E7EB] bg-white object-contain shadow-xs"
+            className="max-h-[68vh] w-auto rounded-lg border border-[#EEEEEE] bg-white object-contain shadow-xs"
           />
         </div>
 
         {image.caption && (
-          <div className="border-t border-[#E5E7EB] bg-white px-5 py-3.5">
-            <p className="font-serif text-sm italic text-[#172033]">
+          <div className="border-t border-[#EEEEEE] bg-white px-5 py-3.5">
+            <p className="font-comic text-sm font-bold italic text-[#171717]">
               {image.caption}
             </p>
           </div>

@@ -18,8 +18,8 @@ const heightClasses = {
 };
 
 /**
- * Pure White Japanese Manga Editorial 3D panel for transparent anime PNG illustrations.
- * Preserves aspect ratio (object-contain), prevents face cropping, and blends cleanly on white.
+ * Pure White × Neon Cyan Japanese Manga Editorial 3D panel for transparent anime PNG illustrations.
+ * Preserves aspect ratio (object-contain), prevents face cropping, and uses Comic Neue for speech & captions.
  */
 export default function MangaCharacterPanel({
   src,
@@ -33,17 +33,17 @@ export default function MangaCharacterPanel({
     <figure className={`card-3d relative overflow-hidden px-3 pb-2 pt-2.5 ${className}`}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l border-t border-[#173B70]/25"
+        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-[#00FFFF]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b border-r border-[#173B70]/25"
+        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#00FFFF]"
       />
 
       {speech && (
         <div className="mb-1.5 flex justify-center">
-          <span className="inline-block rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2.5 py-0.5 font-sans text-[10px] font-semibold text-[#173B70]">
-            {speech}
+          <span className="font-comic relative inline-block rounded-full border border-[#EEEEEE] bg-[#00FFFF] px-3 py-0.5 text-xs font-bold tracking-wide text-[#171717] shadow-xs">
+            “{speech}”
           </span>
         </div>
       )}
@@ -58,7 +58,7 @@ export default function MangaCharacterPanel({
       </div>
 
       {caption && (
-        <figcaption className="mt-1.5 border-t border-[#E5E7EB] pt-1 text-center font-sans text-[10px] font-medium text-[#64748B]">
+        <figcaption className="font-comic mt-1.5 border-t border-[#EEEEEE] pt-1 text-center text-xs font-bold text-[#525252]">
           {caption}
         </figcaption>
       )}

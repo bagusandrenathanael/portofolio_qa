@@ -36,10 +36,10 @@ export default function ProjectGallery({
               onPreview(img);
             }}
             aria-label={`Perbesar gambar: ${img.alt}`}
-            className="relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+            className="relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
           >
             <div
-              className={`relative w-full overflow-hidden bg-[#FAFAFA] ${
+              className={`relative w-full overflow-hidden bg-white ${
                 compact ? "aspect-[16/9]" : "aspect-[16/10]"
               }`}
             >
@@ -49,14 +49,14 @@ export default function ProjectGallery({
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              <span className="btn-3d-secondary absolute bottom-2.5 right-2.5 rounded-full px-3 py-1 font-sans text-[11px] font-semibold">
-                <Maximize2 className="h-3 w-3" />
+              <span className="btn-3d-primary absolute bottom-2.5 right-2.5 rounded-full px-3 py-1 font-sans text-[11px] font-bold">
+                <Maximize2 className="h-3 w-3 text-[#171717]" />
                 <span>Perbesar</span>
               </span>
             </div>
           </button>
           {img.caption && (
-            <figcaption className="border-t border-[#E5E7EB] bg-white px-3 py-2 font-sans text-[11px] leading-relaxed text-[#64748B]">
+            <figcaption className="font-comic border-t border-[#EEEEEE] bg-white px-3 py-2 text-xs font-bold leading-relaxed text-[#525252] sm:text-[13px]">
               {img.caption}
             </figcaption>
           )}

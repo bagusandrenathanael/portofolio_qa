@@ -20,26 +20,26 @@
 
 :root {
   --background: #FFFFFF;
-  --foreground: #172033;
+  --foreground: #171717;
   --paper: #FFFFFF;
-  --surface-secondary: #FAFAFA;
+  --surface-secondary: #FFFFFF;
   --card: #FFFFFF;
-  --card-foreground: #172033;
+  --card-foreground: #171717;
   --popover: #FFFFFF;
-  --popover-foreground: #172033;
-  --primary: #2563EB;
-  --primary-foreground: #FFFFFF;
-  --navy: #173B70;
-  --secondary: #EFF6FF;
-  --secondary-foreground: #172033;
-  --muted: #FAFAFA;
-  --muted-foreground: #64748B;
-  --accent: #EFF6FF;
-  --accent-foreground: #173B70;
+  --popover-foreground: #171717;
+  --primary: #00FFFF;
+  --primary-foreground: #171717;
+  --secondary: #FFFFFF;
+  --secondary-foreground: #171717;
+  --muted: #FFFFFF;
+  --muted-foreground: #525252;
+  --metadata-foreground: #737373;
+  --accent: #00FFFF;
+  --accent-foreground: #171717;
   --destructive: #DC2626;
-  --border: #E5E7EB;
-  --input: #E5E7EB;
-  --ring: #2563EB;
+  --border: #EEEEEE;
+  --input: #EEEEEE;
+  --ring: #00FFFF;
   --radius: 0.75rem;
 }
 
@@ -71,7 +71,30 @@
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), "Playfair Display", Georgia, Cambria, serif;
   --font-heading: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-manga: var(--font-bangers), "Bangers", Impact, "Arial Black", sans-serif;
+  --font-chapter: var(--font-bowlby), "Bowlby One SC", Impact, "Arial Black", sans-serif;
+  --font-body: var(--font-mplus), "M PLUS 1p", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-comic: var(--font-comic), "Comic Neue", "Plus Jakarta Sans", cursive, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Explicit typography utilities for Japanese Manga × Modern Editorial system */
+.font-manga {
+  font-family: var(--font-bangers), "Bangers", Impact, "Arial Black", sans-serif;
+  letter-spacing: 0.055em;
+}
+
+.font-chapter {
+  font-family: var(--font-bowlby), "Bowlby One SC", Impact, "Arial Black", sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.font-body {
+  font-family: var(--font-mplus), "M PLUS 1p", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+}
+
+.font-comic {
+  font-family: var(--font-comic), "Comic Neue", "Plus Jakarta Sans", cursive, sans-serif;
 }
 
 *,
@@ -83,109 +106,112 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
+  background-color: #FFFFFF;
 }
 
 body {
-  background-color: #FAFAFA;
-  color: #172033;
+  background-color: #FFFFFF;
+  color: #171717;
   font-family: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
 }
 
 /* ==========================================================================
-   REALISTIC 3D PHYSICAL BOOK SHELL (PURE WHITE ELEGANT EDITORIAL)
+   REALISTIC 3D PHYSICAL BOOK SHELL (PURE WHITE × NEON CYAN EDITORIAL)
    ========================================================================== */
 .book-3d-perspective {
-  perspective: 2200px;
+  perspective: 2400px;
 }
 
 .book-3d-shell {
   position: relative;
   border-radius: 4px 14px 14px 4px;
   background: #FFFFFF;
-  /* Realistic hardcover board lip + physical contact & ambient shadow */
+  /* Realistic hardcover board thickness + stacked white pages + clean studio shadow */
   box-shadow:
-    /* Right stacked page block thickness */
+    /* Right stacked pure-white paper block */
     3px 0 0 0 #FFFFFF,
-    4px 0 0 0 #E5E7EB,
-    7px 1px 0 0 #FAFAFA,
-    8px 1px 0 0 #E2E8F0,
+    4px 0 0 0 #EEEEEE,
+    7px 1px 0 0 #FFFFFF,
+    8px 1px 0 0 #E5E5E5,
     11px 2px 0 0 #FFFFFF,
-    12px 2px 0 0 #CBD5E1,
-    /* Bottom hardcover rim */
-    0 4px 0 0 #F8FAFC,
-    0 5px 0 0 #CBD5E1,
-    /* Soft realistic physical desk shadows */
-    0 24px 50px -14px rgba(23, 32, 51, 0.16),
-    0 12px 24px -10px rgba(23, 59, 112, 0.11),
-    -8px 10px 22px -10px rgba(23, 32, 51, 0.14);
+    12px 2px 0 0 #DCDCDC,
+    /* Bottom hardcover white rim */
+    0 4px 0 0 #FFFFFF,
+    0 5px 0 0 #E5E5E5,
+    /* Subtle natural physical studio shadows */
+    0 24px 48px -18px rgba(23, 23, 23, 0.14),
+    0 10px 22px -12px rgba(23, 23, 23, 0.08),
+    -8px 12px 24px -14px rgba(23, 23, 23, 0.14);
 }
 
-/* 3D Left Hardcover Book Spine */
+/* 3D Left Hardcover Book Spine — Pure Neon Cyan (#00FFFF) with realistic 3D cylinder highlight */
 .book-3d-spine {
   position: absolute;
   top: -1px;
   bottom: -5px;
-  left: -12px;
-  width: 14px;
+  left: -13px;
+  width: 15px;
   z-index: 15;
   border-radius: 6px 0 0 6px;
-  background: linear-gradient(
+  background-color: #00FFFF;
+  background-image: linear-gradient(
     90deg,
-    #0F2952 0%,
-    #173B70 38%,
-    #254F8F 58%,
-    #173B70 84%,
-    #0E2346 100%
+    rgba(23, 23, 23, 0.16) 0%,
+    rgba(255, 255, 255, 0.42) 34%,
+    rgba(0, 255, 255, 0) 56%,
+    rgba(23, 23, 23, 0.12) 92%,
+    rgba(23, 23, 23, 0.22) 100%
   );
+  border-left: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    inset 1px 0 2px rgba(255, 255, 255, 0.28),
-    -4px 6px 14px rgba(23, 32, 51, 0.22);
+    inset 1px 0 1px rgba(255, 255, 255, 0.65),
+    -4px 8px 16px -6px rgba(23, 23, 23, 0.18),
+    -2px 0 12px -2px rgba(0, 255, 255, 0.45);
   pointer-events: none;
 }
 
-/* Pure White Paper with Natural 3D Spine Curvature & Subtle Lighting */
+/* Pure White Paper Surface with Subtle 3D Spine Curvature */
 .paper-texture {
   background-color: #FFFFFF;
-  background-image:
-    linear-gradient(
-      90deg,
-      rgba(23, 32, 51, 0.08) 0%,
-      rgba(23, 32, 51, 0.025) 2.2%,
-      rgba(255, 255, 255, 0.96) 5.5%,
-      #FFFFFF 50%,
-      #FAFAFA 96.5%,
-      rgba(23, 32, 51, 0.045) 100%
-    );
+  background-image: linear-gradient(
+    90deg,
+    rgba(23, 23, 23, 0.065) 0%,
+    rgba(23, 23, 23, 0.018) 2%,
+    #FFFFFF 5.5%,
+    #FFFFFF 97%,
+    rgba(23, 23, 23, 0.03) 100%
+  );
   box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.95),
-    inset -1px 0 0 rgba(229, 231, 235, 0.85);
+    inset 1px 0 0 rgba(255, 255, 255, 1),
+    inset -1px 0 0 #EEEEEE;
 }
 
-/* Realistic Pure White Hardcover Surface with Gloss Sheen & Spine Crease */
+/* Realistic Pure White Hardcover Surface with Subtle Physical Board Highlight & Spine Crease */
 .cover-texture {
   background-color: #FFFFFF;
   background-image:
     linear-gradient(
-      125deg,
-      rgba(239, 246, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.95) 36%,
-      #FFFFFF 68%,
-      rgba(239, 246, 255, 0.35) 100%
+      90deg,
+      rgba(23, 23, 23, 0.08) 0%,
+      rgba(23, 23, 23, 0.025) 2.6%,
+      rgba(255, 255, 255, 0.96) 4.8%,
+      #FFFFFF 14%,
+      #FFFFFF 100%
     ),
     linear-gradient(
-      90deg,
-      rgba(23, 59, 112, 0.1) 0%,
-      rgba(23, 59, 112, 0.03) 3%,
-      rgba(255, 255, 255, 0.9) 5.5%,
-      transparent 16%
+      145deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 255, 255, 0) 45%,
+      rgba(23, 23, 23, 0.025) 100%
     );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset -2px 0 4px rgba(23, 32, 51, 0.04);
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 #EEEEEE,
+    inset -2px 0 4px rgba(23, 23, 23, 0.035);
 }
 
-/* Silk Navy Ribbon Bookmark (never covers text or buttons) */
+/* Minimalist Neon Cyan (#00FFFF) Silk Ribbon Bookmark (never covers text or buttons) */
 .book-ribbon-bookmark {
   position: absolute;
   top: -8px;
@@ -193,23 +219,23 @@ body {
   z-index: 20;
   width: 20px;
   height: 44px;
-  background: linear-gradient(180deg, #173B70 0%, #2563EB 100%);
+  background-color: #00FFFF;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-  box-shadow: 0 6px 14px rgba(23, 59, 112, 0.25);
+  filter: drop-shadow(0 5px 8px rgba(23, 23, 23, 0.16));
   pointer-events: none;
 }
 
 /* ==========================================================================
-   TACTILE 3D CARDS & 3D BUTTONS (PURE WHITE + NAVY/ROYAL BLUE ACCENTS)
+   MODERN EDITORIAL 3D CARDS & NEON CYAN BUTTONS (#FFFFFF + #00FFFF + #171717)
    ========================================================================== */
 .card-3d {
   background-color: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EEEEEE;
   border-radius: 14px;
   box-shadow:
-    0 1px 2px rgba(23, 32, 51, 0.04),
-    0 8px 20px -12px rgba(23, 59, 112, 0.14),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    0 1px 2px rgba(23, 23, 23, 0.04),
+    0 8px 18px -12px rgba(23, 23, 23, 0.1),
+    inset 0 1px 0 #FFFFFF;
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
               border-color 200ms ease;
@@ -217,11 +243,11 @@ body {
 
 .card-3d:hover {
   transform: translateY(-2px);
-  border-color: #BFDBFE;
+  border-color: #00FFFF;
   box-shadow:
-    0 2px 4px rgba(23, 32, 51, 0.05),
-    0 14px 28px -14px rgba(37, 99, 235, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 1);
+    0 2px 4px rgba(23, 23, 23, 0.05),
+    0 12px 24px -14px rgba(23, 23, 23, 0.12),
+    0 0 0 1px rgba(0, 255, 255, 0.35);
 }
 
 .btn-3d-primary {
@@ -229,36 +255,42 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 1px solid #173B70;
-  background: linear-gradient(180deg, #1E4B8E 0%, #173B70 100%);
-  color: #FFFFFF;
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  background-color: #00FFFF;
+  color: #171717;
   box-shadow:
-    0 2px 0 0 #0F2952,
-    0 8px 18px -8px rgba(23, 59, 112, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    0 2px 0 0 rgba(23, 23, 23, 0.16),
+    0 8px 16px -10px rgba(23, 23, 23, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease, border-color 150ms ease;
   cursor: pointer;
 }
 
 .btn-3d-primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
-  border-color: #1D4ED8;
+  background-color: #00FFFF;
+  border-color: #171717;
   transform: translateY(-1px);
   box-shadow:
-    0 3px 0 0 #1E3A8A,
-    0 12px 22px -8px rgba(37, 99, 235, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 3px 0 0 rgba(23, 23, 23, 0.22),
+    0 10px 20px -10px rgba(0, 255, 255, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .btn-3d-primary:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow:
-    0 1px 0 0 #0F2952,
-    0 4px 10px -6px rgba(23, 59, 112, 0.35);
+    0 1px 0 0 rgba(23, 23, 23, 0.2),
+    0 4px 8px -6px rgba(23, 23, 23, 0.16);
+}
+
+.btn-3d-primary:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 255, 0.65);
 }
 
 .btn-3d-primary:disabled {
-  opacity: 0.42;
+  opacity: 0.4;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -269,37 +301,43 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  border: 1px solid #E5E7EB;
-  background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
-  color: #172033;
+  border: 1px solid #EEEEEE;
+  background-color: #FFFFFF;
+  color: #171717;
   box-shadow:
-    0 2px 0 0 #E2E8F0,
-    0 6px 14px -8px rgba(23, 32, 51, 0.14),
+    0 2px 0 0 #E5E5E5,
+    0 5px 12px -8px rgba(23, 23, 23, 0.12),
     inset 0 1px 0 #FFFFFF;
-  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, color 150ms ease, background 150ms ease;
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
   cursor: pointer;
 }
 
 .btn-3d-secondary:hover:not(:disabled) {
-  border-color: #93C5FD;
-  background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
-  color: #173B70;
+  border-color: #00FFFF;
+  background-color: #FFFFFF;
+  color: #171717;
   transform: translateY(-1px);
   box-shadow:
-    0 3px 0 0 #BFDBFE,
-    0 10px 18px -8px rgba(37, 99, 235, 0.18),
+    0 3px 0 0 #00FFFF,
+    0 8px 16px -10px rgba(23, 23, 23, 0.14),
     inset 0 1px 0 #FFFFFF;
 }
 
 .btn-3d-secondary:active:not(:disabled) {
   transform: translateY(1px);
   box-shadow:
-    0 1px 0 0 #CBD5E1,
-    0 3px 8px -6px rgba(23, 32, 51, 0.12);
+    0 1px 0 0 #E5E5E5,
+    0 3px 6px -4px rgba(23, 23, 23, 0.12);
+}
+
+.btn-3d-secondary:focus-visible {
+  outline: 2px solid #171717;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(0, 255, 255, 0.55);
 }
 
 .btn-3d-secondary:disabled {
-  opacity: 0.42;
+  opacity: 0.4;
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
@@ -325,7 +363,7 @@ body {
 /* Custom subtle scrollbars inside book page content */
 .book-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #CBD5E1 transparent;
+  scrollbar-color: #E5E5E5 transparent;
 }
 .book-scroll::-webkit-scrollbar {
   width: 5px;
@@ -334,8 +372,11 @@ body {
   background: transparent;
 }
 .book-scroll::-webkit-scrollbar-thumb {
-  background-color: #CBD5E1;
+  background-color: #E5E5E5;
   border-radius: 999px;
+}
+.book-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #00FFFF;
 }
 
 /* Interactive 3D Profile ID Card inside Hero Book Page */
@@ -369,7 +410,7 @@ body {
   cursor: grabbing;
 }
 .hero-id-card-stage .profile-id-card-stage:focus-visible {
-  outline: 2px solid #2563EB;
+  outline: 2px solid #00FFFF;
   outline-offset: -8px;
   border-radius: 16px;
 }
@@ -395,25 +436,25 @@ body {
   margin: 0;
   padding: 6px 13px;
   transform: translateX(-50%);
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EEEEEE;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 8px 18px -8px rgba(23, 32, 51, 0.14);
+  box-shadow: 0 8px 18px -10px rgba(23, 23, 23, 0.14);
   text-align: center;
-  color: #64748B;
+  color: #525252;
   font-size: 10px;
   line-height: 1.3;
   pointer-events: none;
   backdrop-filter: blur(8px);
 }
 .hero-id-card-stage .profile-card-hint b {
-  color: #173B70;
+  color: #171717;
   font-size: 10px;
-  font-weight: 600;
+  font-weight: 700;
 }
 .hero-id-card-stage .profile-card-hint span {
   font-size: 9px;
-  color: #64748B;
+  color: #737373;
 }
 .hero-id-card-stage .profile-card-fallback canvas {
   display: none;
@@ -428,13 +469,13 @@ body {
   min-height: 270px;
   padding: 16px;
   background: #FFFFFF;
-  border: 1px solid #E5E7EB;
+  border: 1px solid #EEEEEE;
   border-radius: 14px;
-  box-shadow: 0 16px 36px -14px rgba(23, 32, 51, 0.16);
+  box-shadow: 0 16px 36px -14px rgba(23, 23, 23, 0.14);
 }
 .hero-id-card-stage .profile-card-fallback .profile-card-html::before {
   content: "MEMBER CARD";
-  color: #173B70;
+  color: #171717;
   font-family: var(--font-playfair), Georgia, serif;
   font-weight: 700;
   font-size: 15px;
@@ -446,7 +487,8 @@ body {
   height: 92px;
   overflow: hidden;
   border-radius: 10px;
-  background: #EFF6FF;
+  background: #FFFFFF;
+  border: 1px solid #EEEEEE;
 }
 .hero-id-card-stage .profile-card-fallback .profile-card-avatar img {
   width: 100%;
@@ -458,7 +500,12 @@ body {
   gap: 3px;
 }
 .hero-id-card-stage .profile-card-fallback .profile-card-html small {
-  color: #2563EB;
+  color: #171717;
+  background: #00FFFF;
+  display: inline-block;
+  width: max-content;
+  padding: 2px 6px;
+  border-radius: 999px;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -466,27 +513,27 @@ body {
 .hero-id-card-stage .profile-card-fallback .profile-card-html b {
   font-family: var(--font-playfair), Georgia, serif;
   font-size: 16px;
-  color: #172033;
+  color: #171717;
 }
 .hero-id-card-stage .profile-card-fallback .profile-card-html span {
   font-size: 11px;
-  color: #64748B;
+  color: #525252;
 }
 
 @media (max-width: 768px) {
   .book-3d-spine {
-    left: -8px;
-    width: 10px;
+    left: -9px;
+    width: 11px;
   }
   .book-3d-shell {
     box-shadow:
       2px 0 0 0 #FFFFFF,
-      3px 0 0 0 #E5E7EB,
-      5px 1px 0 0 #FAFAFA,
-      6px 1px 0 0 #CBD5E1,
-      0 3px 0 0 #F8FAFC,
-      0 4px 0 0 #CBD5E1,
-      0 18px 38px -12px rgba(23, 32, 51, 0.16);
+      3px 0 0 0 #EEEEEE,
+      5px 1px 0 0 #FFFFFF,
+      6px 1px 0 0 #E5E5E5,
+      0 3px 0 0 #FFFFFF,
+      0 4px 0 0 #E5E5E5,
+      0 18px 36px -14px rgba(23, 23, 23, 0.14);
   }
   .hero-id-card-stage {
     height: 275px;

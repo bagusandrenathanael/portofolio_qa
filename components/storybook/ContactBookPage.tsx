@@ -90,13 +90,14 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
           {/* Header + 08_contact.png */}
           <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
             <div className="min-w-0 sm:col-span-7">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+              <p className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
+                <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
                 Halaman Penutup — Kontak
               </p>
-              <h2 className="mt-1 font-serif text-xl font-medium leading-tight text-[#172033] sm:text-2xl">
+              <h2 className="mt-1 font-serif text-2xl font-semibold leading-tight text-[#171717] sm:text-[26px]">
                 Mari Berdiskusi Tentang Kualitas Produk
               </h2>
-              <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#64748B] sm:text-[13px]">
+              <p className="font-body mt-1.5 text-[13.5px] leading-relaxed text-[#525252] sm:text-[14.5px]">
                 Terbuka untuk peluang profesional, diskusi seputar Software Quality Assurance, Test Automation, maupun kolaborasi tim engineering.
               </p>
             </div>
@@ -111,18 +112,18 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
             </div>
           </div>
 
-          {/* 3D Professional Contact Cards */}
+          {/* 3D Pure White Professional Contact Cards */}
           <div className="grid gap-2.5 sm:grid-cols-3">
             <div className="card-3d flex items-center justify-between px-3.5 py-2.5">
               <a
                 href={`mailto:${profile.email}`}
-                className="min-w-0 flex-1 pr-2 hover:text-[#2563EB]"
+                className="min-w-0 flex-1 pr-2 hover:underline hover:decoration-[#00FFFF] hover:decoration-2"
               >
-                <p className="flex items-center gap-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#173B70]">
-                  <Mail className="h-3 w-3 text-[#2563EB]" />
+                <p className="flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]">
+                  <Mail className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
                   Email
                 </p>
-                <p className="mt-0.5 truncate font-sans text-xs text-[#64748B]">
+                <p className="mt-0.5 truncate font-sans text-xs text-[#525252]">
                   {profile.email}
                 </p>
               </a>
@@ -135,17 +136,17 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                 }}
                 aria-label={copied ? "Email tersalin" : "Salin alamat email"}
                 title={copied ? "Email tersalin" : "Salin email"}
-                className={`btn-3d-secondary h-8 shrink-0 rounded-lg font-sans text-[11px] font-semibold ${
-                  copied ? "border-emerald-200 bg-emerald-50 px-2 text-emerald-700" : "w-8 p-0"
+                className={`h-8 shrink-0 rounded-lg font-sans text-[11px] font-bold ${
+                  copied ? "btn-3d-primary px-2.5" : "btn-3d-secondary w-8 p-0"
                 }`}
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-emerald-600" />
+                    <Check className="h-3.5 w-3.5 text-[#171717]" />
                     <span>Tersalin</span>
                   </>
                 ) : (
-                  <Copy className="h-3.5 w-3.5" />
+                  <Copy className="h-3.5 w-3.5 text-[#171717]" />
                 )}
               </button>
             </div>
@@ -157,14 +158,14 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
               className="card-3d group flex items-center justify-between px-3.5 py-2.5"
             >
               <div>
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#173B70]">
+                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]">
                   LinkedIn
                 </p>
-                <p className="mt-0.5 font-sans text-xs text-[#64748B] group-hover:text-[#172033]">
+                <p className="mt-0.5 font-sans text-xs text-[#525252] group-hover:text-[#171717]">
                   Profil Profesional
                 </p>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#2563EB]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
             </a>
 
             <a
@@ -174,14 +175,14 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
               className="card-3d group flex items-center justify-between px-3.5 py-2.5"
             >
               <div>
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#173B70]">
+                <p className="font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]">
                   GitHub
                 </p>
-                <p className="mt-0.5 font-sans text-xs text-[#64748B] group-hover:text-[#172033]">
+                <p className="mt-0.5 font-sans text-xs text-[#525252] group-hover:text-[#171717]">
                   Repositori QA
                 </p>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#64748B] group-hover:text-[#2563EB]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
             </a>
           </div>
 
@@ -191,7 +192,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
               <div>
                 <label
                   htmlFor="book-contact-name"
-                  className="mb-1 block font-sans text-xs font-medium text-[#172033]"
+                  className="mb-1 block font-sans text-xs font-semibold text-[#171717]"
                 >
                   Nama Lengkap
                 </label>
@@ -203,14 +204,14 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                   maxLength={120}
                   autoComplete="name"
                   placeholder="Nama Anda"
-                  className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 font-sans text-xs text-[#172033] placeholder:text-[#64748B]/70 focus:border-[#2563EB] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#00FFFF] focus:outline-none focus:ring-2 focus:ring-[#00FFFF]/40"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="book-contact-email"
-                  className="mb-1 block font-sans text-xs font-medium text-[#172033]"
+                  className="mb-1 block font-sans text-xs font-semibold text-[#171717]"
                 >
                   Alamat Email
                 </label>
@@ -222,7 +223,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                   maxLength={320}
                   autoComplete="email"
                   placeholder="nama@perusahaan.com"
-                  className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 font-sans text-xs text-[#172033] placeholder:text-[#64748B]/70 focus:border-[#2563EB] focus:outline-none"
+                  className="w-full rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#00FFFF] focus:outline-none focus:ring-2 focus:ring-[#00FFFF]/40"
                 />
               </div>
             </div>
@@ -230,7 +231,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
             <div className="mt-3">
               <label
                 htmlFor="book-contact-message"
-                className="mb-1 block font-sans text-xs font-medium text-[#172033]"
+                className="mb-1 block font-sans text-xs font-semibold text-[#171717]"
               >
                 Pesan
               </label>
@@ -242,16 +243,16 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                 minLength={5}
                 maxLength={2000}
                 placeholder="Tuliskan pesan atau topik diskusi Anda..."
-                className="w-full resize-none rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 font-sans text-xs text-[#172033] placeholder:text-[#64748B]/70 focus:border-[#2563EB] focus:outline-none"
+                className="w-full resize-none rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#00FFFF] focus:outline-none focus:ring-2 focus:ring-[#00FFFF]/40"
               />
             </div>
 
             <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
               <button
                 type="submit"
-                className="btn-3d-primary min-h-[40px] rounded-full px-5 py-2 font-sans text-xs font-semibold"
+                className="btn-3d-primary min-h-[40px] rounded-full px-5 py-2 font-sans text-xs font-bold"
               >
-                <Send className="h-3.5 w-3.5" />
+                <Send className="h-3.5 w-3.5 text-[#171717]" />
                 <span>Kirim via Email</span>
               </button>
 
@@ -260,17 +261,22 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                 download={profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
                 className="btn-3d-secondary min-h-[40px] rounded-full px-4 py-2 font-sans text-xs font-semibold"
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
                 <span>Unduh CV</span>
               </a>
             </div>
 
             {sentHint && (
-              <p role="status" className="mt-2 font-sans text-xs font-medium text-emerald-700">
+              <p role="status" className="mt-2 font-sans text-xs font-semibold text-[#171717]">
                 {sentHint}
               </p>
             )}
           </form>
+
+          {/* Closing Manga Note in Comic Neue */}
+          <p className="font-comic text-center text-xs font-bold italic text-[#525252] sm:text-[13px]">
+            “Terima kasih telah membaca The Journey — sampai jumpa di kolaborasi berikutnya!”
+          </p>
         </div>
       </BookPage>
     );

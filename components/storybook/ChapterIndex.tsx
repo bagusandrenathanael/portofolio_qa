@@ -22,24 +22,26 @@ export default function ChapterIndex({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#172033]/40 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex justify-end bg-[#171717]/35 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Daftar Isi Buku Portofolio"
     >
       <div
-        className="flex h-full w-full max-w-sm flex-col border-l border-[#E5E7EB] bg-white shadow-2xl"
+        className="flex h-full w-full max-w-sm flex-col border-l border-[#EEEEEE] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-white px-5 py-4">
+        <div className="flex items-center justify-between border-b border-[#EEEEEE] bg-white px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <BookMarked className="h-4 w-4 text-[#173B70]" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EEEEEE] bg-[#171717] text-[#00FFFF]">
+              <BookMarked className="h-4 w-4" />
+            </span>
             <div>
-              <h3 className="font-serif text-base font-medium text-[#172033]">
+              <h3 className="font-serif text-base font-semibold text-[#171717]">
                 Daftar Isi Buku
               </h3>
-              <p className="font-sans text-[11px] text-[#64748B]">
+              <p className="font-sans text-[11px] text-[#737373]">
                 Pilih bagian atau bab untuk berpindah langsung
               </p>
             </div>
@@ -56,7 +58,7 @@ export default function ChapterIndex({
 
         <nav
           aria-label="Navigasi daftar isi buku"
-          className="book-scroll flex-1 overflow-y-auto bg-[#FAFAFA] p-4"
+          className="book-scroll flex-1 overflow-y-auto bg-white p-4"
         >
           <ul className="space-y-2">
             {entries.map((entry) => {
@@ -70,28 +72,38 @@ export default function ChapterIndex({
                       onClose();
                     }}
                     aria-current={isActive ? "step" : undefined}
-                    className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                    className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
                       isActive
-                        ? "border-[#2563EB] bg-[#EFF6FF] shadow-xs"
-                        : "border-[#E5E7EB] bg-white hover:border-[#93C5FD] hover:bg-[#EFF6FF]/50"
+                        ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717] shadow-xs"
+                        : "border-[#EEEEEE] bg-white hover:border-[#00FFFF]"
                     }`}
                   >
                     <div className="min-w-0">
                       <span
-                        className={`font-sans text-[10px] font-semibold uppercase tracking-[0.18em] ${
-                          isActive ? "text-[#2563EB]" : "text-[#173B70]"
+                        className={`font-chapter text-[10px] uppercase tracking-[0.08em] ${
+                          isActive ? "text-[#171717]" : "text-[#525252]"
                         }`}
                       >
                         {entry.chapterNumber}
                       </span>
-                      <p className="mt-0.5 font-serif text-sm font-medium text-[#172033]">
+                      <p className="mt-0.5 font-serif text-sm font-semibold text-[#171717]">
                         {entry.title}
                       </p>
-                      <p className="mt-0.5 truncate font-sans text-[11px] text-[#64748B]">
+                      <p
+                        className={`mt-0.5 truncate font-sans text-[11px] ${
+                          isActive ? "text-[#171717]/80" : "text-[#737373]"
+                        }`}
+                      >
                         {entry.period}
                       </p>
                     </div>
-                    <span className="shrink-0 rounded-full border border-[#E5E7EB] bg-white px-2.5 py-0.5 font-sans text-[10px] font-medium tabular-nums text-[#64748B]">
+                    <span
+                      className={`shrink-0 rounded-full border px-2.5 py-0.5 font-sans text-[10px] font-semibold tabular-nums ${
+                        isActive
+                          ? "border-[#171717]/20 bg-white text-[#171717]"
+                          : "border-[#EEEEEE] bg-white text-[#737373]"
+                      }`}
+                    >
                       Hal. {String(entry.startPage + 1).padStart(2, "0")}
                     </span>
                   </button>

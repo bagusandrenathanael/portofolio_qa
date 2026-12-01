@@ -51,36 +51,37 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
       <div
         ref={ref}
         data-density={density}
-        className="paper-texture relative h-full w-full overflow-hidden rounded-r-xl border border-[#E5E7EB] text-[#172033] select-none"
+        className="paper-texture relative h-full w-full overflow-hidden rounded-r-xl border border-[#EEEEEE] text-[#171717] select-none"
       >
         {/* Subtle left spine crease shadow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#172033]/[0.06] via-[#172033]/[0.015] to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 w-7 bg-gradient-to-r from-[#171717]/[0.055] via-[#171717]/[0.012] to-transparent"
         />
         {/* Subtle right page edge bevel */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-[#172033]/[0.03] to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 w-2 bg-gradient-to-l from-[#171717]/[0.025] to-transparent"
         />
 
         <div className="relative flex h-full w-full min-w-0 flex-col px-5 py-4 sm:px-8 sm:py-6">
-          {/* Editorial Page Header (pr-8 keeps safe clearance from the top-right silk bookmark!) */}
-          <header className="mb-3.5 flex shrink-0 items-center justify-between gap-2 border-b border-[#E5E7EB] pb-2.5 pr-8">
+          {/* Editorial Page Header (pr-8 keeps safe clearance from the top-right cyan silk bookmark) */}
+          <header className="mb-3.5 flex shrink-0 items-center justify-between gap-2 border-b border-[#EEEEEE] pb-2.5 pr-8">
             <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
-              <span className="shrink-0 font-sans text-[10px] font-bold uppercase tracking-[0.18em] text-[#173B70]">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+              <span className="font-chapter shrink-0 text-[11px] uppercase tracking-[0.08em] text-[#171717] sm:text-xs">
                 {chapterNumber}
               </span>
               {showSectionName && (
                 <>
-                  <span className="text-[#E5E7EB]">·</span>
-                  <span className="truncate font-sans text-[10px] font-medium uppercase tracking-[0.1em] text-[#64748B]">
+                  <span className="text-[#EEEEEE]">·</span>
+                  <span className="truncate font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-[#737373]">
                     {sectionName}
                   </span>
                 </>
               )}
             </div>
-            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2 py-0.5 font-sans text-[9px] font-semibold text-[#173B70] sm:px-2.5 sm:text-[10px]">
+            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#EEEEEE] bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] sm:text-[11px]">
               {period}
             </span>
           </header>
@@ -97,19 +98,19 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
           </div>
 
           {/* Editorial Page Footer */}
-          <footer className="mt-3.5 flex shrink-0 items-center justify-between gap-3 border-t border-[#E5E7EB] pt-2.5">
-            <div className="flex min-w-0 items-center gap-2 font-sans text-[11px] text-[#64748B]">
-              <span className="truncate font-semibold text-[#173B70]">
+          <footer className="mt-3.5 flex shrink-0 items-center justify-between gap-3 border-t border-[#EEEEEE] pt-2.5">
+            <div className="flex min-w-0 items-center gap-2 font-sans text-xs text-[#737373]">
+              <span className="font-serif truncate font-semibold text-[#171717]">
                 The Journey
               </span>
-              <span className="hidden text-[#E5E7EB] sm:inline">|</span>
+              <span className="hidden text-[#EEEEEE] sm:inline">|</span>
               <span className="hidden truncate sm:inline">{authorName}</span>
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <span className="hidden h-px w-8 bg-[#E5E7EB] sm:inline-block" />
-              <span className="font-sans text-[11px] font-medium tabular-nums text-[#64748B]">
-                Hal. <strong className="font-semibold text-[#172033]">{formattedPage}</strong> / {formattedTotal}
+              <span className="hidden h-0.5 w-7 rounded-full bg-[#00FFFF] sm:inline-block" />
+              <span className="font-sans text-xs font-medium tabular-nums text-[#737373]">
+                Hal. <strong className="font-semibold text-[#171717]">{formattedPage}</strong> / {formattedTotal}
               </span>
             </div>
           </footer>

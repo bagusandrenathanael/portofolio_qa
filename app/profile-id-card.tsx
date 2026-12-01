@@ -45,22 +45,22 @@ function drawTexture(
   ctx.beginPath();
   ctx.roundRect(inset, inset, width - inset * 2, height - inset * 2, 42);
   ctx.clip();
-  ctx.fillStyle = '#fbfaf6';
+  ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = '#294c8a';
+  ctx.fillStyle = '#00ffff';
   ctx.fillRect(0, 0, width, 26);
-  ctx.fillStyle = '#e9edf2';
+  ctx.fillStyle = '#eeeeee';
   for (let y = 45; y < height; y += 34) {
     ctx.fillRect(24, y, width - 48, 1);
   }
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#294c8a';
+  ctx.fillStyle = '#171717';
   ctx.font = '900 88px Arial, sans-serif';
   ctx.fillText('MEMBER', 74, 165);
   ctx.fillText('CARD', 74, 250);
-  ctx.fillStyle = '#70809a';
+  ctx.fillStyle = '#525252';
   ctx.font = '700 22px Arial, sans-serif';
   ctx.fillText('QUALITY ASSURANCE', 78, 294);
 
@@ -68,7 +68,7 @@ function drawTexture(
     photoY = 300,
     photoW = 292,
     photoH = 356;
-  ctx.fillStyle = '#d8e0e8';
+  ctx.fillStyle = '#eeeeee';
   ctx.beginPath();
   ctx.roundRect(photoX - 9, photoY - 9, photoW + 18, photoH + 18, 20);
   ctx.fill();
@@ -89,16 +89,13 @@ function drawTexture(
         drawnH,
       );
     } else {
-      const background = ctx.createLinearGradient(photoX, photoY, photoX + photoW, photoY + photoH);
-      background.addColorStop(0, '#d9e8f6');
-      background.addColorStop(1, '#a9bfd8');
-      ctx.fillStyle = background;
-      ctx.fillRect(photoX, photoY, photoW, photoH);
       ctx.fillStyle = '#ffffff';
+      ctx.fillRect(photoX, photoY, photoW, photoH);
+      ctx.fillStyle = '#00ffff';
       ctx.beginPath();
       ctx.arc(photoX + photoW / 2, photoY + photoH * 0.43, 83, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#294c8a';
+      ctx.fillStyle = '#171717';
       ctx.font = '800 64px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -110,16 +107,16 @@ function drawTexture(
 
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#8390a0';
+  ctx.fillStyle = '#737373';
   ctx.font = '700 22px Arial, sans-serif';
   ctx.fillText('NAME', 78, 410);
-  ctx.fillStyle = '#25374e';
+  ctx.fillStyle = '#171717';
   ctx.font = 'italic 54px Georgia, serif';
   ctx.fillText(name.split(/\s+/).slice(0, 2).join(' '), 78, 482, 410);
-  ctx.fillStyle = '#8390a0';
+  ctx.fillStyle = '#737373';
   ctx.font = '700 22px Arial, sans-serif';
   ctx.fillText('ROLE', 78, 560);
-  ctx.fillStyle = '#294c8a';
+  ctx.fillStyle = '#171717';
   ctx.font = '700 24px Arial, sans-serif';
   const roleWords = (role || 'Software Quality Assurance Engineer Specialist').split(/\s+/);
   let roleLine = '',
@@ -138,7 +135,7 @@ function drawTexture(
     const locationY = Math.max(680, roleY + 72);
     ctx.save();
     ctx.translate(88, locationY - 8);
-    ctx.strokeStyle = '#54709b';
+    ctx.strokeStyle = '#00ffff';
     ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.arc(0, -5, 12, Math.PI * 0.18, Math.PI * 0.82);
@@ -148,13 +145,13 @@ function drawTexture(
     ctx.lineTo(0, 17);
     ctx.lineTo(9, 3);
     ctx.stroke();
-    ctx.fillStyle = '#54709b';
+    ctx.fillStyle = '#171717';
     ctx.beginPath();
     ctx.arc(0, -5, 3, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#526781';
+    ctx.fillStyle = '#525252';
     ctx.font = '600 22px Arial, sans-serif';
     const words = location.split(/\s+/);
     let line = '',
@@ -172,41 +169,41 @@ function drawTexture(
 
   if (openToWork) {
     const badgeY = 940;
-    ctx.fillStyle = '#e9f8ef';
+    ctx.fillStyle = '#00ffff';
     ctx.beginPath();
     ctx.roundRect(76, badgeY, 360, 48, 24);
     ctx.fill();
-    ctx.fillStyle = '#20a86b';
+    ctx.fillStyle = '#171717';
     ctx.beginPath();
     ctx.arc(101, badgeY + 24, 7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#13754b';
+    ctx.fillStyle = '#171717';
     ctx.font = '700 18px Arial, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(openLabel.toUpperCase(), 120, badgeY + 30, 300);
   }
 
-  ctx.fillStyle = '#8390a0';
+  ctx.fillStyle = '#737373';
   ctx.font = '700 20px Arial, sans-serif';
   ctx.fillText('MEMBER SINCE', 78, 780);
-  ctx.fillStyle = '#33445a';
+  ctx.fillStyle = '#171717';
   ctx.font = 'italic 42px Georgia, serif';
   ctx.fillText(String(new Date().getFullYear()), 78, 838);
-  ctx.fillStyle = '#294c8a';
+  ctx.fillStyle = '#00ffff';
   ctx.beginPath();
   ctx.ellipse(692, 835, 92, 49, -0.12, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#f6f8fc';
-  ctx.lineWidth = 5;
+  ctx.strokeStyle = '#171717';
+  ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.ellipse(692, 835, 78, 36, -0.12, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#171717';
   ctx.font = 'italic 700 44px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText('QA', 692, 850);
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#75849a';
+  ctx.fillStyle = '#737373';
   ctx.font = '700 19px Arial, sans-serif';
   ctx.fillText('PLAN  ·  TEST  ·  IMPROVE', 78, height - 82);
   ctx.restore();
@@ -325,13 +322,13 @@ export default function ProfileIdCard({
     ]);
     const strap = new THREE.Mesh(
       new THREE.TubeGeometry(strapPath, 48, 0.075, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x294c8a, roughness: 0.82, metalness: 0.02 }),
+      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.45, metalness: 0.08 }),
     );
     cardRig.add(strap);
     const cordMaterial = new THREE.MeshStandardMaterial({
-      color: 0x294c8a,
-      roughness: 0.82,
-      metalness: 0.02,
+      color: 0x00ffff,
+      roughness: 0.45,
+      metalness: 0.08,
     });
     const cordGeometry = new THREE.CylinderGeometry(0.062, 0.062, 1, 10);
     const cords = [-1, 1].map(() => {
@@ -342,12 +339,12 @@ export default function ProfileIdCard({
 
     const plateGeometry = new THREE.BoxGeometry(width, height, 0.075, 1, 1, 1);
     const plate = new THREE.Mesh(plateGeometry, [
-      new THREE.MeshStandardMaterial({ color: 0x8ba6d7, roughness: 0.32, metalness: 0.45 }),
-      new THREE.MeshStandardMaterial({ color: 0x8ba6d7, roughness: 0.32, metalness: 0.45 }),
-      new THREE.MeshStandardMaterial({ color: 0x8ba6d7, roughness: 0.32, metalness: 0.45 }),
-      new THREE.MeshStandardMaterial({ color: 0x8ba6d7, roughness: 0.32, metalness: 0.45 }),
+      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
       new THREE.MeshStandardMaterial({ map: texture, roughness: 0.48, metalness: 0.06 }),
-      new THREE.MeshStandardMaterial({ color: 0x163e86, roughness: 0.4, metalness: 0.18 }),
+      new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.42, metalness: 0.14 }),
     ]);
     const cardGroup = new THREE.Group();
     cardRig.add(cardGroup);

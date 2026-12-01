@@ -4,6 +4,8 @@ export type StoryPageType =
   | "hero"
   | "about"
   | "skills"
+  | "soft-skills"
+  | "certifications"
   | "cover"
   | "chapter-opener"
   | "experience-detail"
@@ -55,6 +57,8 @@ export interface BookSectionPages {
   hero: number;
   about: number;
   skills: number;
+  softSkills: number;
+  certifications: number;
   experience: number;
   projects: number;
   contact: number;

@@ -10,13 +10,16 @@ import ProjectImageViewer from "@/components/projects/ProjectImageViewer";
 import type { FlipBookHandle } from "@/components/storybook/FlipBookCanvas";
 import { getActiveChapterForPage } from "@/lib/storybook-utils";
 import type {
+  CertificationItem,
   Education,
   Experience,
+  HardSkillItem,
   MediaAsset,
   Profile,
   Project,
   ProjectShowcaseData,
   SkillCategory,
+  SoftSkillItem,
 } from "@/types/portfolio";
 import type { BookSectionPages, Chapter, ChapterIndexEntry } from "@/types/storybook";
 
@@ -42,6 +45,9 @@ interface StorybookProps {
   profile: Profile;
   education: Education;
   skills: SkillCategory[];
+  hardSkills: HardSkillItem[];
+  softSkills: SoftSkillItem[];
+  certifications: CertificationItem[];
   experiences: Experience[];
   projects: Project[];
   showcases: ProjectShowcaseData[];
@@ -54,6 +60,9 @@ export default function Storybook({
   profile,
   education,
   skills,
+  hardSkills,
+  softSkills,
+  certifications,
   experiences,
   projects,
   showcases,
@@ -283,8 +292,9 @@ export default function Storybook({
   const navSections = useMemo(
     () => [
       { id: "hero", label: "Beranda", page: sectionPages.hero },
-      { id: "about", label: "Tentang Saya", page: sectionPages.about },
-      { id: "skills", label: "Keahlian Teknis", page: sectionPages.skills },
+      { id: "about", label: "Tentang", page: sectionPages.about },
+      { id: "skills", label: "Keahlian", page: sectionPages.skills },
+      { id: "certifications", label: "Sertifikasi", page: sectionPages.certifications },
       { id: "experience", label: "Pengalaman", page: sectionPages.experience },
       { id: "projects", label: "Proyek", page: sectionPages.projects },
       { id: "contact", label: "Kontak", page: sectionPages.contact },
@@ -295,7 +305,8 @@ export default function Storybook({
   const activeNavId = useMemo(() => {
     if (currentPage === sectionPages.hero) return "hero";
     if (currentPage === sectionPages.about) return "about";
-    if (currentPage === sectionPages.skills) return "skills";
+    if (currentPage === sectionPages.skills || currentPage === sectionPages.softSkills) return "skills";
+    if (currentPage === sectionPages.certifications) return "certifications";
     if (currentPage >= sectionPages.contact) return "contact";
     if (currentPage >= sectionPages.projects) return "projects";
     return "experience";
@@ -471,6 +482,9 @@ export default function Storybook({
             profile={profile}
             education={education}
             skills={skills}
+            hardSkills={hardSkills}
+            softSkills={softSkills}
+            certifications={certifications}
             experiences={experiences}
             projects={projects}
             showcases={showcases}

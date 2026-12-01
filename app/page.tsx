@@ -6,6 +6,9 @@ export default function Home() {
     profile,
     education,
     skills,
+    hardSkills,
+    softSkills,
+    certifications,
     experiences,
     projects,
     showcases,
@@ -19,6 +22,9 @@ export default function Home() {
       profile={profile}
       education={education}
       skills={skills}
+      hardSkills={hardSkills}
+      softSkills={softSkills}
+      certifications={certifications}
       experiences={experiences}
       projects={projects}
       showcases={showcases}

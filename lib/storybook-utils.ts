@@ -4,14 +4,18 @@ import { experiencesData } from "@/data/experiences";
 import { profileData } from "@/data/profile";
 import { projectsData } from "@/data/projects";
 import { projectShowcasesData } from "@/data/showcases";
-import { skillCategories } from "@/data/skills";
+import { hardSkillsData, skillCategories, softSkillsData } from "@/data/skills";
+import { defaultPortfolioContent } from "@/lib/portfolio-content";
 import type {
+  CertificationItem,
   Education,
   Experience,
+  HardSkillItem,
   Profile,
   Project,
   ProjectShowcaseData,
   SkillCategory,
+  SoftSkillItem,
 } from "@/types/portfolio";
 import type { BookSectionPages, Chapter, ChapterIndexEntry } from "@/types/storybook";
 
@@ -30,6 +34,9 @@ export interface ResolvedStorybookBundle {
   profile: Profile;
   education: Education;
   skills: SkillCategory[];
+  hardSkills: HardSkillItem[];
+  softSkills: SoftSkillItem[];
+  certifications: CertificationItem[];
   experiences: Experience[];
   projects: Project[];
   showcases: ProjectShowcaseData[];
@@ -69,17 +76,45 @@ const frontMatterPages: Chapter[] = [
   },
   {
     id: "book-skills",
-    chapterNumber: "KEAHLIAN",
-    chapterLabel: "Keahlian Teknis",
-    title: "Keahlian Teknis",
-    subtitle: "Tools, Teknologi & Metodologi Pengujian",
-    period: "Kompetensi",
+    chapterNumber: "HARD SKILLS",
+    chapterLabel: "Hard Skills",
+    title: "Hard Skills & Teknologi",
+    subtitle: "Logo Resmi, Penerapan & Referensi Proyek",
+    period: "Tech Stack",
     type: "skills",
     pageContent: {
       eyebrow: "KOMPETENSI TEKNIS",
-      sectionName: "Keahlian Teknis",
+      sectionName: "Hard Skills",
     },
     pageOrder: 2,
+  },
+  {
+    id: "book-soft-skills",
+    chapterNumber: "SOFT SKILLS",
+    chapterLabel: "Soft Skills",
+    title: "Soft Skills & Kolaborasi",
+    subtitle: "Pola Pikir Analitis, Komunikasi & Kerja Tim",
+    period: "Cara Kerja",
+    type: "soft-skills",
+    pageContent: {
+      eyebrow: "KOMPETENSI PROFESIONAL",
+      sectionName: "Soft Skills",
+    },
+    pageOrder: 3,
+  },
+  {
+    id: "book-certifications",
+    chapterNumber: "SERTIFIKASI",
+    chapterLabel: "Sertifikasi",
+    title: "Sertifikasi & Kredensial",
+    subtitle: "Daftar Sertifikat & Pelatihan Profesional",
+    period: "Kredensial",
+    type: "certifications",
+    pageContent: {
+      eyebrow: "SERTIFIKASI EXISTING",
+      sectionName: "Sertifikasi",
+    },
+    pageOrder: 4,
   },
 ];
 
@@ -100,7 +135,8 @@ const contactPage: Chapter = {
 
 /**
  * Pure code-based portfolio data assembler.
- * All content (experiences, showcases, projects, characters) is managed via TypeScript in /data/*.ts.
+ * Preserves existing certifications directly from `defaultPortfolioContent.certifications`
+ * without duplicating or altering any existing certificate entry.
  */
 export function buildStorybookBundle(): ResolvedStorybookBundle {
   const assembled: Chapter[] = [...frontMatterPages, ...baseChapters];
@@ -142,8 +178,10 @@ export function buildStorybookBundle(): ResolvedStorybookBundle {
     hero: findPage((c) => c.type === "hero", 0),
     about: findPage((c) => c.type === "about", 1),
     skills: findPage((c) => c.type === "skills", 2),
-    experience: findPage((c) => c.type === "cover", 3),
-    projects: findPage((c) => c.id === "bab-06-opener", 10),
+    softSkills: findPage((c) => c.type === "soft-skills", 3),
+    certifications: findPage((c) => c.type === "certifications", 4),
+    experience: findPage((c) => c.type === "cover", 5),
+    projects: findPage((c) => c.id === "bab-06-opener", 12),
     contact: findPage((c) => c.type === "contact", chapters.length - 1),
   };
 
@@ -151,6 +189,9 @@ export function buildStorybookBundle(): ResolvedStorybookBundle {
     profile: profileData,
     education: educationData,
     skills: skillCategories,
+    hardSkills: hardSkillsData,
+    softSkills: softSkillsData,
+    certifications: defaultPortfolioContent.certifications,
     experiences: experiencesData,
     projects: projectsData,
     showcases: projectShowcasesData,

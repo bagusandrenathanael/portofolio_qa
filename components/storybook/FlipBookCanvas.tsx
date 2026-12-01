@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import HTMLFlipBook from "react-pageflip";
 import AboutBookPage from "@/components/storybook/AboutBookPage";
 import BookCover from "@/components/storybook/BookCover";
+import CertificationsBookPage from "@/components/storybook/CertificationsBookPage";
 import ChapterPage from "@/components/storybook/ChapterPage";
 import ContactBookPage from "@/components/storybook/ContactBookPage";
 import ExperiencePage from "@/components/storybook/ExperiencePage";
@@ -11,14 +12,18 @@ import HeroBookPage from "@/components/storybook/HeroBookPage";
 import ProjectPage from "@/components/storybook/ProjectPage";
 import ProjectShowcasePage from "@/components/storybook/ProjectShowcasePage";
 import SkillsBookPage from "@/components/storybook/SkillsBookPage";
+import SoftSkillsBookPage from "@/components/storybook/SoftSkillsBookPage";
 import type {
+  CertificationItem,
   Education,
   Experience,
+  HardSkillItem,
   MediaAsset,
   Profile,
   Project,
   ProjectShowcaseData,
   SkillCategory,
+  SoftSkillItem,
 } from "@/types/portfolio";
 import type { Chapter } from "@/types/storybook";
 
@@ -38,6 +43,9 @@ interface FlipBookCanvasProps {
   profile: Profile;
   education: Education;
   skills: SkillCategory[];
+  hardSkills: HardSkillItem[];
+  softSkills: SoftSkillItem[];
+  certifications: CertificationItem[];
   experiences: Experience[];
   projects: Project[];
   showcases: ProjectShowcaseData[];
@@ -73,7 +81,9 @@ export default function FlipBookCanvas({
   flippingTime,
   profile,
   education,
-  skills,
+  hardSkills,
+  softSkills,
+  certifications,
   experiences,
   projects,
   showcases,
@@ -259,9 +269,34 @@ export default function FlipBookCanvas({
                 <SkillsBookPage
                   key={chapter.id}
                   authorName={profile.name}
-                  skills={skills}
+                  hardSkills={hardSkills}
                   pageNumber={pageNumber}
                   totalPages={totalPages}
+                />
+              );
+            }
+
+            if (chapter.type === "soft-skills") {
+              return (
+                <SoftSkillsBookPage
+                  key={chapter.id}
+                  authorName={profile.name}
+                  softSkills={softSkills}
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                />
+              );
+            }
+
+            if (chapter.type === "certifications") {
+              return (
+                <CertificationsBookPage
+                  key={chapter.id}
+                  authorName={profile.name}
+                  certifications={certifications}
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                  onPreviewImage={onPreviewImage}
                 />
               );
             }

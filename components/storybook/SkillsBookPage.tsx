@@ -1,114 +1,205 @@
 "use client";
 
-import React from "react";
+import React, { useMemo, useState } from "react";
 import {
   Bot,
-  ClipboardCheck,
-  Code2,
-  Gauge,
+  Briefcase,
+  Database,
+  FolderGit2,
   Network,
-  Wrench,
+  RefreshCw,
+  Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
-import MangaCharacterPanel from "@/components/storybook/MangaCharacterPanel";
 import { STORYBOOK_CHARACTERS } from "@/lib/storybook-utils";
-import type { SkillCategory } from "@/types/portfolio";
+import type {
+  HardSkillCategoryId,
+  HardSkillFallbackIcon,
+  HardSkillItem,
+} from "@/types/portfolio";
 
 interface SkillsBookPageProps {
   authorName: string;
-  skills: SkillCategory[];
+  hardSkills: HardSkillItem[];
   pageNumber: number;
   totalPages: number;
 }
 
-const categoryIcons: Record<string, LucideIcon> = {
-  "automation-testing": Bot,
-  "api-testing": Network,
-  "performance-testing": Gauge,
-  programming: Code2,
-  "supporting-tools": Wrench,
-  methodology: ClipboardCheck,
+const fallbackIconMap: Record<HardSkillFallbackIcon, LucideIcon> = {
+  bot: Bot,
+  network: Network,
+  database: Database,
+  refresh: RefreshCw,
+  smartphone: Smartphone,
 };
 
+type FilterKey = "all" | HardSkillCategoryId;
+
+const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
+  { key: "all", label: "Semua" },
+  { key: "automation-testing", label: "Automation" },
+  { key: "api-testing", label: "API" },
+  { key: "performance-testing", label: "Performance" },
+  { key: "programming", label: "Programming" },
+  { key: "database", label: "Database" },
+  { key: "workflow", label: "Workflow" },
+];
+
 const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
-  ({ authorName, skills, pageNumber, totalPages }, ref) => {
+  ({ authorName, hardSkills, pageNumber, totalPages }, ref) => {
+    const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
+
+    const filteredSkills = useMemo(() => {
+      if (activeFilter === "all") return hardSkills;
+      return hardSkills.filter((item) => item.categoryId === activeFilter);
+    }, [activeFilter, hardSkills]);
+
     return (
       <BookPage
         ref={ref}
-        chapterNumber="KEAHLIAN TEKNIS"
-        sectionName="Kompetensi & Perangkat"
+        chapterNumber="HARD SKILLS"
+        sectionName="Teknologi & Perangkat QA"
         period="Tech Stack"
         authorName={authorName}
         pageNumber={pageNumber}
         totalPages={totalPages}
       >
-        <div className="space-y-4">
-          {/* Header with 03_skills_programming.png */}
-          <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
-            <div className="min-w-0 sm:col-span-7">
-              <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
-                Bagian 02 — Keahlian Teknis
-              </p>
-              <h2 className="font-manga mt-1 text-3xl leading-none text-[#171717] sm:text-4xl">
-                TECHNICAL SKILLS!
-              </h2>
-              <p className="mt-1 font-serif text-base font-medium text-[#171717]">
-                Perangkat, Bahasa & Metodologi Pengujian
-              </p>
-              <p className="font-body mt-1.5 text-[13.5px] leading-relaxed text-[#525252] sm:text-[14.5px]">
-                Seluruh tools, bahasa pemrograman, dan metodologi yang digunakan secara nyata dalam otomasi dan penjaminan kualitas perangkat lunak.
-              </p>
+        <div className="space-y-3.5" data-testid="page-hard-skills">
+          {/* Header */}
+          <div className="border-b border-[#EEEEEE] pb-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
+                <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                Bagian 02 — Hard Skills
+              </span>
+              <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+                TECH ARSENAL!
+              </span>
             </div>
-            <div className="min-w-0 sm:col-span-5">
-              <MangaCharacterPanel
-                src={STORYBOOK_CHARACTERS.skillsProgramming}
-                alt="Ilustrasi anime engineer menulis kode dan otomasi pengujian"
-                speech="Automation & QA!"
-                size="sm"
-              />
-            </div>
+            <h2 className="mt-1 font-serif text-xl font-semibold leading-tight text-[#171717] sm:text-2xl">
+              Perangkat Otomasi, API, Performa & Database
+            </h2>
           </div>
 
+          {/* Anime Character Presenter at Laptop (03_skills_programming.png) */}
+          <AnimePresenter
+            pose="working"
+            customSrc={STORYBOOK_CHARACTERS.skillsProgramming}
+            customAlt="Karakter anime QA Engineer menggunakan laptop untuk automation testing, API testing, dan validasi database"
+            speech="Setiap teknologi di bawah ini benar-benar saya gunakan langsung dalam pengujian proyek—mulai dari otomasi Playwright, validasi API Postman, uji performa JMeter, hingga query SQL."
+            compact
+          />
+
+          {/* Interactive Category Filter Pills */}
+          <div
+            data-no-flip="true"
+            role="group"
+            aria-label="Filter kategori Hard Skills"
+            className="flex flex-wrap gap-1.5"
+            onMouseDown={(e) => e.stopPropagation()}
+            onPointerDown={(e) => e.stopPropagation()}
+            onTouchStart={(e) => e.stopPropagation()}
+          >
+            {FILTER_OPTIONS.map((opt) => {
+              const isActive = activeFilter === opt.key;
+              const count =
+                opt.key === "all"
+                  ? hardSkills.length
+                  : hardSkills.filter((s) => s.categoryId === opt.key).length;
+              return (
+                <button
+                  key={opt.key}
+                  type="button"
+                  data-testid={`hard-skill-filter-${opt.key}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveFilter(opt.key);
+                  }}
+                  className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
+                    isActive
+                      ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
+                      : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#00FFFF] hover:text-[#171717]"
+                  }`}
+                >
+                  {opt.label}{" "}
+                  <span className="ml-0.5 opacity-75">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Hard Skills Cards with Official Tech Logos / Lucide Icons */}
           <div className="grid gap-3 sm:grid-cols-2">
-            {skills.map((category, index) => {
-              const Icon = categoryIcons[category.id] || ClipboardCheck;
+            {filteredSkills.map((skill) => {
+              const FallbackIcon = skill.fallbackIcon
+                ? fallbackIconMap[skill.fallbackIcon]
+                : Bot;
+
               return (
                 <article
-                  key={category.id}
-                  className="card-3d flex flex-col justify-between p-4"
+                  key={skill.id}
+                  data-testid={`hard-skill-card-${skill.id}`}
+                  className="card-3d flex flex-col justify-between gap-2.5 p-3.5"
                 >
                   <div>
-                    <div className="mb-2 flex items-center justify-between gap-2 border-b border-[#EEEEEE] pb-2">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#00FFFF]">
-                          <Icon className="h-3.5 w-3.5" strokeWidth={2} />
-                        </span>
-                        <h3 className="font-chapter truncate text-xs uppercase text-[#171717]">
-                          {category.title}
-                        </h3>
+                    <div className="flex items-start justify-between gap-2 border-b border-[#EEEEEE] pb-2.5">
+                      <div className="flex min-w-0 items-center gap-2.5">
+                        {skill.logoSrc ? (
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#EEEEEE] bg-white p-1.5 shadow-xs">
+                            <img
+                              src={skill.logoSrc}
+                              alt={`Logo ${skill.name}`}
+                              loading="lazy"
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                        ) : (
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#00FFFF]">
+                            <FallbackIcon className="h-5 w-5" strokeWidth={1.9} />
+                          </div>
+                        )}
+
+                        <div className="min-w-0">
+                          <h3 className="truncate font-sans text-sm font-bold text-[#171717]">
+                            {skill.name}
+                          </h3>
+                          <span className="font-chapter inline-block text-[9px] uppercase text-[#737373]">
+                            {skill.categoryLabel}
+                          </span>
+                        </div>
                       </div>
-                      <span className="shrink-0 rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[11px] font-bold text-[#171717]">
-                        0{index + 1}
-                      </span>
                     </div>
 
-                    <p className="font-body mb-2.5 text-[13px] leading-relaxed text-[#525252]">
-                      {category.description}
+                    <p className="font-body mt-2 text-[12.5px] leading-relaxed text-[#525252]">
+                      {skill.description}
                     </p>
+
+                    <div className="mt-2 rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#00FFFF] bg-white px-2.5 py-1.5">
+                      <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#171717] flex items-center gap-1">
+                        <Briefcase className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                        <span>Penerapan di Pekerjaan</span>
+                      </p>
+                      <p className="font-body mt-0.5 text-[12px] leading-snug text-[#525252]">
+                        {skill.workExample}
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5">
-                    {category.items.map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-[#EEEEEE] bg-white px-2.5 py-0.5 font-sans text-xs font-medium text-[#171717] shadow-[inset_0_-1px_0_#00FFFF]"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+                  {skill.relatedProjects.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <FolderGit2 className="h-3 w-3 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                      {skill.relatedProjects.map((projectName) => (
+                        <span
+                          key={projectName}
+                          className="rounded-full border border-[#EEEEEE] bg-white px-2 py-0.5 font-sans text-[10px] font-semibold text-[#171717] shadow-[inset_0_-1px_0_#00FFFF]"
+                        >
+                          {projectName}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </article>
               );
             })}

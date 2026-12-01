@@ -39,6 +39,58 @@ export interface SkillCategory {
   items: string[];
 }
 
+export type HardSkillCategoryId =
+  | "automation-testing"
+  | "api-testing"
+  | "performance-testing"
+  | "programming"
+  | "database"
+  | "workflow";
+
+export type HardSkillFallbackIcon =
+  | "bot"
+  | "network"
+  | "database"
+  | "refresh"
+  | "smartphone";
+
+export interface HardSkillItem {
+  id: string;
+  name: string;
+  categoryId: HardSkillCategoryId;
+  categoryLabel: string;
+  logoSrc?: string;
+  fallbackIcon?: HardSkillFallbackIcon;
+  description: string;
+  workExample: string;
+  relatedProjects: string[];
+}
+
+export type SoftSkillIconKey =
+  | "brain"
+  | "lightbulb"
+  | "search-check"
+  | "messages"
+  | "users"
+  | "clock"
+  | "refresh-cw";
+
+export interface SoftSkillItem {
+  id: string;
+  name: string;
+  icon: SoftSkillIconKey;
+  description: string;
+  workExample: string;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  year: string;
+  url: string;
+  logo?: string;
+}
+
 export interface MediaAsset {
   src: string;
   alt: string;

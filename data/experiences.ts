@@ -33,6 +33,9 @@ export const experiencesData: Experience[] = [
       "Membiasakan disiplin dokumentasi insiden, verifikasi langkah demi langkah, dan ketelitian membaca log sistem.",
     ],
     characterImage: "/assets/storybook/characters/04_experience_team.png",
+    presenterPose: "introducing",
+    presenterSpeech:
+      "Karier profesional saya dimulai di Metrodata Group dari lapisan infrastruktur Oracle Exadata—belajar disiplin stabilitas dan dokumentasi insiden sistem.",
   },
   {
     id: "ideaco",
@@ -55,18 +58,15 @@ export const experiencesData: Experience[] = [
     ],
     tools: ["SQL", "Data Validation", "ETL Validation", "Manual Testing", "Integration Testing", "Performance Testing"],
     projectIds: ["maverick-ods"],
-    images: [
-      {
-        src: "/case-studies/maverick-ods.webp",
-        alt: "Ilustrasi arsitektur validasi data Maverick Operational Data Store",
-        caption: "Maverick Operational Data Store — Validasi alur ETL dan kualitas data perbankan.",
-      },
-    ],
+    images: [],
     learnings: [
       "Kualitas perangkat lunak bukan hanya terlihat di antarmuka, tetapi juga tercermin dari integritas data di basis data.",
       "Pengujian terstruktur membantu mengurangi risiko kesalahan data pada sistem keuangan dengan tingkat ketergantungan tinggi.",
     ],
     characterImage: "/assets/storybook/characters/05_qa_testing.png",
+    presenterPose: "thinking",
+    presenterSpeech:
+      "Di lingkungan perbankan BNI melalui Ideaco, saya terlibat langsung dalam pengujian backend dan validasi data ETL. Demi kerahasiaan, tidak ada screenshot internal yang ditampilkan.",
   },
   {
     id: "nexsoft",
@@ -110,6 +110,9 @@ export const experiencesData: Experience[] = [
       "Kombinasi pengujian manual yang tajam dan otomasi terarah menjaga stabilitas aplikasi enterprise yang terus berkembang.",
     ],
     characterImage: "/assets/storybook/characters/05_qa_testing.png",
+    presenterPose: "working",
+    presenterSpeech:
+      "Di nexSoft, saya berfokus penuh sebagai QA Engineer—menerjemahkan FSD dan Change Request untuk sistem distribusi ND6 & Nexchief menjadi skenario uji manual, API, SQL, dan otomasi.",
   },
   {
     id: "pgi",
@@ -160,6 +163,9 @@ export const experiencesData: Experience[] = [
       "Otomasi Playwright dengan arsitektur Page Object Model membuat pemeriksaan regression lebih stabil, bersih, dan mudah dikembangkan.",
     ],
     characterImage: "/assets/storybook/characters/04_experience_team.png",
+    presenterPose: "explaining",
+    presenterSpeech:
+      "Di Pusat Gadai Indonesia, saya mengawal kualitas lintas platform—mulai dari web operasional Pugindo hingga aplikasi mobile GAOL Android & iOS dengan Playwright POM, Postman, dan JMeter.",
   },
 ];
 

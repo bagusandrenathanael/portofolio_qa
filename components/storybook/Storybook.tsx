@@ -15,6 +15,7 @@ import type {
   MediaAsset,
   Profile,
   Project,
+  ProjectShowcaseData,
   SkillCategory,
 } from "@/types/portfolio";
 import type { BookSectionPages, Chapter, ChapterIndexEntry } from "@/types/storybook";
@@ -43,6 +44,7 @@ interface StorybookProps {
   skills: SkillCategory[];
   experiences: Experience[];
   projects: Project[];
+  showcases: ProjectShowcaseData[];
   chapters: Chapter[];
   chapterIndex: ChapterIndexEntry[];
   sectionPages: BookSectionPages;
@@ -54,6 +56,7 @@ export default function Storybook({
   skills,
   experiences,
   projects,
+  showcases,
   chapters,
   chapterIndex,
   sectionPages,
@@ -326,16 +329,16 @@ export default function Storybook({
           <button
             type="button"
             onClick={() => handleSelectPage(sectionPages.hero)}
-            className="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
+            className="group flex min-w-0 shrink items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#EEEEEE] bg-[#171717] text-[#00FFFF] transition-all group-hover:bg-[#00FFFF] group-hover:text-[#171717]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EEEEEE] bg-[#171717] text-[#00FFFF] transition-all group-hover:bg-[#00FFFF] group-hover:text-[#171717]">
               <BookOpen className="h-4 w-4" strokeWidth={1.9} />
             </span>
-            <span className="flex flex-col leading-none">
-              <span className="font-serif text-base font-semibold tracking-tight text-[#171717]">
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="truncate whitespace-nowrap font-serif text-sm font-semibold tracking-tight text-[#171717] sm:text-base">
                 {shortBrand}
               </span>
-              <span className="mt-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#737373]">
+              <span className="mt-0.5 whitespace-nowrap font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#737373]">
                 The Journey
               </span>
             </span>
@@ -470,6 +473,7 @@ export default function Storybook({
             skills={skills}
             experiences={experiences}
             projects={projects}
+            showcases={showcases}
             chapters={chapters}
             onFlip={(pageIndex) => {
               setCurrentPage(pageIndex);

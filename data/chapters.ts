@@ -243,10 +243,9 @@ export const baseChapters: Chapter[] = [
         "Seluruh visual telah disanitasi dan informasi internal sensitif seperti kredensial, data pelanggan, maupun URL internal tidak ditampilkan.",
       ],
       highlights: [
-        "Pugindo Web App — PT Pusat Gadai Indonesia (PGI)",
-        "GAOL Mobile (Android & iOS) — PT Pusat Gadai Indonesia (PGI)",
-        "ND6 & Nexchief — PT Paramadaksa Teknologi Nusantara (nexSoft)",
-        "Maverick Operational Data Store — Ideaco – BNI",
+        "Pusat Gadai Indonesia — Digital Website, GAOL Mobile & Internal Pugindo QA",
+        "nexSoft — Enterprise Distribution Management System (NexDist / ND6 & Nexchief)",
+        "Ideaco – BNI — Confidential Case Study: QA & Data Engineering (Maverick ODS)",
       ],
     },
     pageOrder: 11,

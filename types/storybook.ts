@@ -1,3 +1,5 @@
+import type { ProjectShowcaseKind } from "@/types/portfolio";
+
 export type StoryPageType =
   | "hero"
   | "about"
@@ -5,6 +7,7 @@ export type StoryPageType =
   | "cover"
   | "chapter-opener"
   | "experience-detail"
+  | "project-showcase"
   | "project-detail"
   | "project-visual"
   | "chapter-closing"
@@ -34,6 +37,7 @@ export interface Chapter {
   type: StoryPageType;
   experienceId?: string;
   projectId?: string;
+  showcaseId?: ProjectShowcaseKind;
   pageContent: StoryPageContent;
   pageOrder: number;
 }

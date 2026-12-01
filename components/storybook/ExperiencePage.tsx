@@ -2,8 +2,8 @@
 
 import React from "react";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
-import MangaCharacterPanel from "@/components/storybook/MangaCharacterPanel";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import type { Experience, MediaAsset } from "@/types/portfolio";
 import type { Chapter } from "@/types/storybook";
@@ -40,43 +40,45 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
         totalPages={totalPages}
       >
         <div className="space-y-4">
-          {/* Header Identity + Anime Experience Character Panel */}
-          <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
-            <div className="flex min-w-0 items-start justify-between gap-3 sm:col-span-8">
-              <div className="min-w-0">
-                <span className="font-manga inline-block rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-sm tracking-[0.08em] text-[#171717]">
-                  {chapter.chapterNumber} · EXPERIENCE!
-                </span>
-                <h3 className="mt-1.5 font-serif text-2xl font-semibold leading-snug text-[#171717]">
-                  {experience.company}
-                </h3>
-                <p className="mt-0.5 font-sans text-xs font-semibold text-[#171717] sm:text-[13px]">
-                  {experience.position}
-                </p>
-                <p className="mt-0.5 font-sans text-xs text-[#737373]">
-                  {experience.periodLabel} · {experience.location}
-                </p>
+          {/* Company Identity Header */}
+          <div className="flex items-start justify-between gap-3 border-b border-[#EEEEEE] pb-3">
+            <div className="min-w-0">
+              <span className="font-manga inline-block rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-sm tracking-[0.08em] text-[#171717]">
+                {chapter.chapterNumber} · EXPERIENCE!
+              </span>
+              <h3 className="mt-1.5 font-serif text-2xl font-semibold leading-snug text-[#171717]">
+                {experience.company}
+              </h3>
+              <p className="mt-0.5 font-sans text-xs font-semibold text-[#171717] sm:text-[13px]">
+                {experience.position}
+              </p>
+              <p className="mt-0.5 font-sans text-xs text-[#737373]">
+                {experience.periodLabel} · {experience.location}
+              </p>
+            </div>
+            {experience.companyLogo && (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5">
+                <img
+                  src={experience.companyLogo}
+                  alt={`Logo ${experience.company}`}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
               </div>
-              {experience.companyLogo && (
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5">
-                  <img
-                    src={experience.companyLogo}
-                    alt={`Logo ${experience.company}`}
-                    loading="lazy"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="min-w-0 sm:col-span-4">
-              <MangaCharacterPanel
-                src={experience.characterImage}
-                alt={`Ilustrasi anime kerja tim di ${experience.company}`}
-                size="sm"
-              />
-            </div>
+            )}
           </div>
+
+          {/* Anime Character Presenter Tour Guide */}
+          <AnimePresenter
+            pose={experience.presenterPose || "explaining"}
+            speech={
+              experience.presenterSpeech ||
+              `Pada pengalaman di ${experience.company}, saya berkontribusi sebagai ${experience.position} untuk memastikan sistem berjalan stabil dan sesuai kebutuhan.`
+            }
+            customSrc={experience.characterImage}
+            customAlt={`Ilustrasi karakter anime presenter di ${experience.company}`}
+            compact
+          />
 
           <p className="font-body text-[14px] leading-[1.75] text-[#525252] sm:text-[15px]">
             {experience.description}

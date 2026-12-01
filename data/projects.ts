@@ -243,13 +243,7 @@ export const projectsData: Project[] = [
       "Integration Testing",
       "Performance Testing",
     ],
-    images: [
-      {
-        src: "/case-studies/maverick-ods.webp",
-        alt: "Ilustrasi arsitektur pengujian kualitas data Maverick Operational Data Store",
-        caption: "Maverick Operational Data Store — Ilustrasi disanitasi proses validasi ETL dan rekonsiliasi SQL.",
-      },
-    ],
+    images: [],
     results:
       "Rangkaian skenario validasi fungsional, integrasi, performa, keamanan, serta rekonsiliasi ETL berhasil dijalankan untuk memastikan konsistensi data lintas platform perbankan.",
     defectsFound:

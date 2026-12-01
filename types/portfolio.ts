@@ -45,6 +45,33 @@ export interface MediaAsset {
   caption: string;
 }
 
+export type CharacterPose =
+  | "introducing"
+  | "pointing"
+  | "explaining"
+  | "thinking"
+  | "working"
+  | "success";
+
+export interface CharacterAsset {
+  pose: CharacterPose;
+  label: string;
+  src: string;
+  alt: string;
+}
+
+export interface ToolUsage {
+  name: string;
+  usage: string;
+  category: "automation" | "api" | "performance" | "database" | "tracking" | "testing" | "infra";
+}
+
+export interface ExternalLink {
+  label: string;
+  url: string;
+  note?: string;
+}
+
 export interface Experience {
   id: string;
   company: string;
@@ -63,6 +90,8 @@ export interface Experience {
   images: MediaAsset[];
   learnings: string[];
   characterImage: string;
+  presenterPose?: CharacterPose;
+  presenterSpeech?: string;
 }
 
 export interface Project {
@@ -89,4 +118,58 @@ export interface Project {
   qaCharacterImage: string;
   demoUrl?: string;
   repoUrl?: string;
+}
+
+export type ProjectShowcaseKind =
+  | "pgi-public-web"
+  | "pgi-gaol-mobile"
+  | "pgi-internal-qa"
+  | "pgi-gaol-qa"
+  | "nexsoft-dms"
+  | "nexsoft-qa"
+  | "bni-confidential-story"
+  | "bni-confidential-validation";
+
+export interface ProjectShowcaseData {
+  id: ProjectShowcaseKind;
+  chapterNumber: string;
+  sectionName: string;
+  mangaStamp: string;
+  companyId: string;
+  companyName: string;
+  companyLogo?: string;
+  position: string;
+  period: string;
+  title: string;
+  subtitle: string;
+  presenterPose: CharacterPose;
+  presenterSpeech: string;
+  presenterNote?: string;
+  overview: string;
+  businessContext?: string;
+  disclaimer?: string;
+  externalLink?: ExternalLink;
+  iframeSupported?: boolean;
+  previewImage?: MediaAsset;
+  mobileAppMeta?: {
+    appName: string;
+    developer: string;
+    logo: string;
+    regulatorNote: string;
+    publicFeatures: string[];
+  };
+  responsibilities?: string[];
+  modulesTested?: string[];
+  toolsWithUsage?: ToolUsage[];
+  positiveScenarios?: string[];
+  negativeScenarios?: string[];
+  defectPolicy?: string;
+  results?: string;
+  learnings?: string;
+  confidentialSteps?: {
+    step: string;
+    title: string;
+    description: string;
+  }[];
+  nextHint?: string;
 }

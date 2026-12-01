@@ -3,8 +3,16 @@ import { educationData } from "@/data/education";
 import { experiencesData } from "@/data/experiences";
 import { profileData } from "@/data/profile";
 import { projectsData } from "@/data/projects";
+import { projectShowcasesData } from "@/data/showcases";
 import { skillCategories } from "@/data/skills";
-import type { Education, Experience, Profile, Project, SkillCategory } from "@/types/portfolio";
+import type {
+  Education,
+  Experience,
+  Profile,
+  Project,
+  ProjectShowcaseData,
+  SkillCategory,
+} from "@/types/portfolio";
 import type { BookSectionPages, Chapter, ChapterIndexEntry } from "@/types/storybook";
 
 export const STORYBOOK_CHARACTERS = {
@@ -24,6 +32,7 @@ export interface ResolvedStorybookBundle {
   skills: SkillCategory[];
   experiences: Experience[];
   projects: Project[];
+  showcases: ProjectShowcaseData[];
   chapters: Chapter[];
   chapterIndex: ChapterIndexEntry[];
   sectionPages: BookSectionPages;
@@ -39,7 +48,7 @@ const frontMatterPages: Chapter[] = [
     period: "Edisi Portofolio",
     type: "hero",
     pageContent: {
-      eyebrow: "WHITE ELEGANT MANGA EDITORIAL",
+      eyebrow: "PURE WHITE × NEON CYAN EDITORIAL",
       sectionName: "Beranda",
     },
     pageOrder: 0,
@@ -91,43 +100,26 @@ const contactPage: Chapter = {
 
 /**
  * Pure code-based portfolio data assembler.
- * All content is managed cleanly via TypeScript files in /data/*.ts with zero CMS/database dependencies.
+ * All content (experiences, showcases, projects, characters) is managed via TypeScript in /data/*.ts.
  */
 export function buildStorybookBundle(): ResolvedStorybookBundle {
   const assembled: Chapter[] = [...frontMatterPages, ...baseChapters];
 
-  projectsData.forEach((project, idx) => {
-    const projectNum = String(idx + 1).padStart(2, "0");
+  projectShowcasesData.forEach((showcase, idx) => {
     assembled.push({
-      id: `bab-06-project-${project.id}-overview`,
-      chapterNumber: "BAB 06",
-      chapterLabel: `Dokumentasi Proyek · ${projectNum}`,
-      title: project.title,
-      subtitle: project.companyName,
-      period: project.category,
-      type: "project-detail",
-      projectId: project.id,
+      id: `bab-06-showcase-${showcase.id}`,
+      chapterNumber: showcase.chapterNumber,
+      chapterLabel: `${showcase.companyName} · ${showcase.sectionName}`,
+      title: showcase.title,
+      subtitle: showcase.subtitle,
+      period: showcase.period,
+      type: "project-showcase",
+      showcaseId: showcase.id,
       pageContent: {
-        eyebrow: `BAB 06 · PROYEK ${projectNum} — GAMBARAN & RUANG LINGKUP`,
-        sectionName: "Dokumentasi Proyek",
+        eyebrow: showcase.chapterNumber,
+        sectionName: showcase.sectionName,
       },
-      pageOrder: 100 + idx * 2,
-    });
-
-    assembled.push({
-      id: `bab-06-project-${project.id}-visual`,
-      chapterNumber: "BAB 06",
-      chapterLabel: `Dokumentasi Proyek · ${projectNum}`,
-      title: project.title,
-      subtitle: "Skenario Pengujian, Analisis Bug & Hasil",
-      period: project.companyName,
-      type: "project-visual",
-      projectId: project.id,
-      pageContent: {
-        eyebrow: `BAB 06 · PROYEK ${projectNum} — QA TESTING & HASIL`,
-        sectionName: "QA Testing & Bukti",
-      },
-      pageOrder: 100 + idx * 2 + 1,
+      pageOrder: 100 + idx,
     });
   });
 
@@ -161,10 +153,26 @@ export function buildStorybookBundle(): ResolvedStorybookBundle {
     skills: skillCategories,
     experiences: experiencesData,
     projects: projectsData,
+    showcases: projectShowcasesData,
     chapters,
     chapterIndex,
     sectionPages,
   };
+}
+
+function getTocGroupKey(chapter: Chapter): string {
+  if (chapter.chapterNumber.startsWith("BAB 06 · PGI")) return "BAB 06 · PGI";
+  if (chapter.chapterNumber.startsWith("BAB 06 · NEXSOFT")) return "BAB 06 · NEXSOFT";
+  if (chapter.chapterNumber.startsWith("BAB 06 · BNI")) return "BAB 06 · BNI";
+  return chapter.chapterNumber;
+}
+
+function getTocDisplayTitle(chapter: Chapter, groupKey: string): string {
+  if (chapter.type === "cover") return "Sampul Buku Karier";
+  if (groupKey === "BAB 06 · PGI") return "Showcase — Pusat Gadai Indonesia";
+  if (groupKey === "BAB 06 · NEXSOFT") return "Showcase — nexSoft (Enterprise DMS)";
+  if (groupKey === "BAB 06 · BNI") return "Case Study — Ideaco · BNI (Confidential)";
+  return chapter.title;
 }
 
 export function buildChapterIndex(chapters: Chapter[]): ChapterIndexEntry[] {
@@ -172,14 +180,14 @@ export function buildChapterIndex(chapters: Chapter[]): ChapterIndexEntry[] {
   const entries: ChapterIndexEntry[] = [];
 
   chapters.forEach((chapter, pageIdx) => {
-    const key = chapter.chapterNumber;
+    const key = getTocGroupKey(chapter);
     if (seen.has(key)) return;
     seen.add(key);
 
     entries.push({
       id: chapter.id,
-      chapterNumber: chapter.chapterNumber,
-      title: chapter.type === "cover" ? "Sampul Buku Karier" : chapter.title,
+      chapterNumber: key,
+      title: getTocDisplayTitle(chapter, key),
       subtitle: chapter.subtitle,
       period: chapter.period,
       startPage: pageIdx,
@@ -196,7 +204,8 @@ export function getActiveChapterForPage(
 ): ChapterIndexEntry {
   const current = chapters[pageIndex];
   if (current) {
-    const exact = chapterIndex.find((entry) => entry.chapterNumber === current.chapterNumber);
+    const groupKey = getTocGroupKey(current);
+    const exact = chapterIndex.find((entry) => entry.chapterNumber === groupKey);
     if (exact) return exact;
   }
   return chapterIndex[0];

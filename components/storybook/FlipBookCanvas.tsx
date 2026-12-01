@@ -9,6 +9,7 @@ import ContactBookPage from "@/components/storybook/ContactBookPage";
 import ExperiencePage from "@/components/storybook/ExperiencePage";
 import HeroBookPage from "@/components/storybook/HeroBookPage";
 import ProjectPage from "@/components/storybook/ProjectPage";
+import ProjectShowcasePage from "@/components/storybook/ProjectShowcasePage";
 import SkillsBookPage from "@/components/storybook/SkillsBookPage";
 import type {
   Education,
@@ -16,6 +17,7 @@ import type {
   MediaAsset,
   Profile,
   Project,
+  ProjectShowcaseData,
   SkillCategory,
 } from "@/types/portfolio";
 import type { Chapter } from "@/types/storybook";
@@ -38,6 +40,7 @@ interface FlipBookCanvasProps {
   skills: SkillCategory[];
   experiences: Experience[];
   projects: Project[];
+  showcases: ProjectShowcaseData[];
   chapters: Chapter[];
   onFlip: (pageIndex: number) => void;
   onChangeState: (state: string) => void;
@@ -73,6 +76,7 @@ export default function FlipBookCanvas({
   skills,
   experiences,
   projects,
+  showcases,
   chapters,
   onFlip,
   onChangeState,
@@ -168,6 +172,7 @@ export default function FlipBookCanvas({
 
   const experienceMap = new Map(experiences.map((item) => [item.id, item]));
   const projectMap = new Map(projects.map((item) => [item.id, item]));
+  const showcaseMap = new Map(showcases.map((item) => [item.id, item]));
 
   return (
     <div
@@ -291,6 +296,22 @@ export default function FlipBookCanvas({
                     key={chapter.id}
                     chapter={chapter}
                     experience={exp}
+                    authorName={profile.name}
+                    pageNumber={pageNumber}
+                    totalPages={totalPages}
+                    onPreviewImage={onPreviewImage}
+                  />
+                );
+              }
+            }
+
+            if (chapter.type === "project-showcase" && chapter.showcaseId) {
+              const showcase = showcaseMap.get(chapter.showcaseId);
+              if (showcase) {
+                return (
+                  <ProjectShowcasePage
+                    key={chapter.id}
+                    showcase={showcase}
                     authorName={profile.name}
                     pageNumber={pageNumber}
                     totalPages={totalPages}

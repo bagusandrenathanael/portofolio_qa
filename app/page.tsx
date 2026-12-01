@@ -8,6 +8,7 @@ export default function Home() {
     skills,
     experiences,
     projects,
+    showcases,
     chapters,
     chapterIndex,
     sectionPages,
@@ -20,6 +21,7 @@ export default function Home() {
       skills={skills}
       experiences={experiences}
       projects={projects}
+      showcases={showcases}
       chapters={chapters}
       chapterIndex={chapterIndex}
       sectionPages={sectionPages}

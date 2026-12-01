@@ -67,21 +67,21 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
         <div className="relative flex h-full w-full min-w-0 flex-col px-5 py-4 sm:px-8 sm:py-6">
           {/* Editorial Page Header (pr-8 keeps safe clearance from the top-right cyan silk bookmark) */}
           <header className="mb-3.5 flex shrink-0 items-center justify-between gap-2 border-b border-[#EEEEEE] pb-2.5 pr-8">
-            <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/15" />
-              <span className="font-chapter shrink-0 text-[11px] uppercase tracking-[0.08em] text-[#171717] sm:text-xs">
+              <span className="font-chapter truncate text-[10px] uppercase tracking-[0.06em] text-[#171717] sm:shrink-0 sm:text-xs">
                 {chapterNumber}
               </span>
               {showSectionName && (
                 <>
-                  <span className="text-[#EEEEEE]">·</span>
-                  <span className="truncate font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-[#737373]">
+                  <span className="hidden text-[#EEEEEE] sm:inline">·</span>
+                  <span className="hidden truncate font-sans text-[11px] font-medium uppercase tracking-[0.08em] text-[#737373] sm:inline">
                     {sectionName}
                   </span>
                 </>
               )}
             </div>
-            <span className="shrink-0 whitespace-nowrap rounded-full border border-[#EEEEEE] bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] sm:text-[11px]">
+            <span className="max-w-[130px] shrink-0 truncate whitespace-nowrap rounded-full border border-[#EEEEEE] bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold text-[#171717] sm:max-w-none sm:px-2.5 sm:text-[11px]">
               {period}
             </span>
           </header>

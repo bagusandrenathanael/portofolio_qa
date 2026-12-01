@@ -44,6 +44,7 @@ export type HardSkillCategoryId =
   | "api-testing"
   | "performance-testing"
   | "programming"
+  | "web-backend"
   | "database"
   | "workflow";
 

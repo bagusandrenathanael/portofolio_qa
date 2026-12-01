@@ -547,6 +547,25 @@ body {
   }
 }
 
+/* Subtle Chapter BGM Equalizer & Pure White × Neon Cyan Volume Slider */
+@keyframes bgm-eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.bgm-eq-bar {
+  transform-origin: bottom;
+  animation: bgm-eq-pulse 0.95s ease-in-out infinite;
+}
+
+.bgm-range {
+  accent-color: #00FFFF;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -555,5 +574,8 @@ body {
   .btn-3d-primary,
   .btn-3d-secondary {
     transition: none;
+  }
+  .bgm-eq-bar {
+    animation: none;
   }
 }

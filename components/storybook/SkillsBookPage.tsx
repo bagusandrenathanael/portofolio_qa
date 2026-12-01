@@ -43,6 +43,7 @@ const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
   { key: "api-testing", label: "API" },
   { key: "performance-testing", label: "Performance" },
   { key: "programming", label: "Programming" },
+  { key: "web-backend", label: "Web & Backend" },
   { key: "database", label: "Database" },
   { key: "workflow", label: "Workflow" },
 ];

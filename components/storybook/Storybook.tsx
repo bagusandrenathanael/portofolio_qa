@@ -6,6 +6,7 @@ import { BookOpen, Download, List, Menu, X } from "lucide-react";
 import BookNavigation from "@/components/storybook/BookNavigation";
 import ChapterIndex from "@/components/storybook/ChapterIndex";
 import FullscreenControl from "@/components/storybook/FullscreenControl";
+import MusicController from "@/components/storybook/MusicController";
 import ProjectImageViewer from "@/components/projects/ProjectImageViewer";
 import type { FlipBookHandle } from "@/components/storybook/FlipBookCanvas";
 import { getActiveChapterForPage } from "@/lib/storybook-utils";
@@ -506,7 +507,7 @@ export default function Storybook({
           />
         </div>
 
-        {/* Bottom Book Pagination & Progress Bar (z-30, NEVER blocked by flipbook shadows!) */}
+        {/* Bottom Book Pagination, Progress Bar & Global Chapter BGM Controller (z-30) */}
         <div className="relative z-30 w-full" style={{ maxWidth: Math.max(bookSize.width + 14, 300) }}>
           <BookNavigation
             currentPage={currentPage}
@@ -514,6 +515,10 @@ export default function Storybook({
             isFlipping={isFlipping}
             onPrev={handlePrev}
             onNext={handleNext}
+          />
+          <MusicController
+            currentChapter={chapters[currentPage]}
+            nextChapter={chapters[currentPage + 1]}
           />
         </div>
       </main>

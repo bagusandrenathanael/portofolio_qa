@@ -45,19 +45,19 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
       >
         <div className="space-y-4">
           {/* Header with 03_skills_programming.png */}
-          <div className="grid items-center gap-4 sm:grid-cols-12">
-            <div className="sm:col-span-7">
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+          <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
+            <div className="min-w-0 sm:col-span-7">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                 Bagian 02 — Keahlian Teknis
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-medium leading-tight text-[#172033]">
+              <h2 className="mt-1 font-serif text-xl font-medium leading-tight text-[#172033] sm:text-2xl">
                 Perangkat, Bahasa & Metodologi Pengujian
               </h2>
-              <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#697386]">
-                Kumpulan tools, bahasa pemrograman, dan metodologi yang digunakan secara nyata dalam otomasi dan penjaminan kualitas perangkat lunak.
+              <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#64748B] sm:text-[13px]">
+                Seluruh tools, bahasa pemrograman, dan metodologi yang digunakan secara nyata dalam otomasi dan penjaminan kualitas perangkat lunak.
               </p>
             </div>
-            <div className="sm:col-span-5">
+            <div className="min-w-0 sm:col-span-5">
               <MangaCharacterPanel
                 src={STORYBOOK_CHARACTERS.skillsProgramming}
                 alt="Ilustrasi anime engineer menulis kode dan otomasi pengujian"
@@ -67,39 +67,39 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
             </div>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2">
             {skills.map((category, index) => {
               const Icon = categoryIcons[category.id] || ClipboardCheck;
               return (
                 <article
                   key={category.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3"
+                  className="card-3d flex flex-col justify-between p-3.5"
                 >
                   <div>
-                    <div className="mb-1.5 flex items-center justify-between border-b border-[#E5E7EB] pb-1.5">
+                    <div className="mb-2 flex items-center justify-between border-b border-[#E5E7EB] pb-2">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#EAF1FC] text-[#173B70]">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-[#DBEAFE] bg-[#EFF6FF] text-[#173B70]">
                           <Icon className="h-3.5 w-3.5" strokeWidth={2} />
                         </span>
-                        <h3 className="font-serif text-xs font-semibold text-[#172033] sm:text-sm">
+                        <h3 className="font-serif text-sm font-semibold text-[#172033]">
                           {category.title}
                         </h3>
                       </div>
-                      <span className="font-sans text-[10px] font-medium text-[#697386]">
+                      <span className="font-sans text-[11px] font-medium text-[#64748B]">
                         0{index + 1}
                       </span>
                     </div>
 
-                    <p className="mb-2 font-sans text-[10px] leading-relaxed text-[#697386]">
+                    <p className="mb-2.5 font-sans text-xs leading-relaxed text-[#64748B]">
                       {category.description}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {category.items.map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-[#E5E7EB] bg-white px-2 py-0.5 font-sans text-[10px] font-medium text-[#173B70]"
+                        className="rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#173B70]"
                       >
                         {item}
                       </span>

@@ -14,12 +14,12 @@ interface MangaCharacterPanelProps {
 const heightClasses = {
   sm: "h-24 sm:h-28",
   md: "h-32 sm:h-36",
-  lg: "h-40 sm:h-44",
+  lg: "h-36 sm:h-42",
 };
 
 /**
- * Minimalist Japanese Manga Editorial panel for displaying transparent anime PNG characters.
- * Guarantees aspect ratio preservation (object-contain), zero face cropping, and clean white integration.
+ * Pure White Japanese Manga Editorial 3D panel for transparent anime PNG illustrations.
+ * Preserves aspect ratio (object-contain), prevents face cropping, and blends cleanly on white.
  */
 export default function MangaCharacterPanel({
   src,
@@ -30,10 +30,7 @@ export default function MangaCharacterPanel({
   className = "",
 }: MangaCharacterPanelProps) {
   return (
-    <figure
-      className={`relative overflow-hidden rounded-xl border border-[#173B70]/15 bg-white px-3 pt-3 pb-2 shadow-[0_6px_20px_-12px_rgba(23,59,112,0.16)] ${className}`}
-    >
-      {/* Subtle manga corner ticks */}
+    <figure className={`card-3d relative overflow-hidden px-3 pb-2 pt-2.5 ${className}`}>
       <span
         aria-hidden="true"
         className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l border-t border-[#173B70]/25"
@@ -45,13 +42,13 @@ export default function MangaCharacterPanel({
 
       {speech && (
         <div className="mb-1.5 flex justify-center">
-          <span className="relative inline-block rounded-full border border-[#173B70]/20 bg-[#EAF1FC]/80 px-2.5 py-0.5 font-sans text-[10px] font-medium text-[#173B70]">
+          <span className="inline-block rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2.5 py-0.5 font-sans text-[10px] font-semibold text-[#173B70]">
             {speech}
           </span>
         </div>
       )}
 
-      <div className={`relative flex w-full items-end justify-center ${heightClasses[size]}`}>
+      <div className={`relative flex w-full items-end justify-center bg-white ${heightClasses[size]}`}>
         <img
           src={src}
           alt={alt}
@@ -61,7 +58,7 @@ export default function MangaCharacterPanel({
       </div>
 
       {caption && (
-        <figcaption className="mt-1.5 border-t border-[#E5E7EB] pt-1 text-center font-sans text-[10px] font-medium text-[#697386]">
+        <figcaption className="mt-1.5 border-t border-[#E5E7EB] pt-1 text-center font-sans text-[10px] font-medium text-[#64748B]">
           {caption}
         </figcaption>
       )}

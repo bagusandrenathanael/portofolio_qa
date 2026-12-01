@@ -27,19 +27,19 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
       >
         <div className="space-y-4">
           {/* Top Editorial Panel with 02_about_education.png */}
-          <div className="grid items-center gap-4 sm:grid-cols-12">
-            <div className="sm:col-span-7">
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+          <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
+            <div className="min-w-0 sm:col-span-7">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                 Bagian 01 — Tentang Saya
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-medium leading-tight text-[#172033]">
+              <h2 className="mt-1 font-serif text-xl font-medium leading-tight text-[#172033] sm:text-2xl">
                 Latar Belakang Profesional & Fondasi Kualitas
               </h2>
-              <p className="mt-2.5 font-sans text-xs leading-[1.75] text-[#697386] sm:text-[13px]">
+              <p className="mt-2 font-sans text-xs leading-[1.75] text-[#64748B] sm:text-[13px]">
                 {profile.aboutSummary}
               </p>
             </div>
-            <div className="sm:col-span-5">
+            <div className="min-w-0 sm:col-span-5">
               <MangaCharacterPanel
                 src={education.characterImage}
                 alt="Ilustrasi anime belajar dan pendidikan sarjana Sistem Informasi"
@@ -49,13 +49,13 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
             </div>
           </div>
 
-          <p className="font-sans text-xs leading-[1.75] text-[#697386]">
+          <p className="font-sans text-xs leading-[1.75] text-[#64748B] sm:text-[13px]">
             {profile.careerBackground}
           </p>
 
-          {/* Education Card */}
-          <div className="flex items-start gap-4 rounded-xl border border-[#173B70]/15 bg-[#FAFAF8] p-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
+          {/* 3D Pure White Education Card */}
+          <div className="card-3d flex items-start gap-4 p-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-1.5">
               {education.logo ? (
                 <img
                   src={education.logo}
@@ -74,24 +74,24 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                   <GraduationCap className="h-3.5 w-3.5 text-[#2563EB]" />
                   Riwayat Pendidikan
                 </span>
-                <span className="rounded-full bg-[#EAF1FC] px-2.5 py-0.5 font-sans text-[10px] font-semibold text-[#173B70]">
+                <span className="rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2.5 py-0.5 font-sans text-[10px] font-semibold text-[#173B70]">
                   Lulus {education.graduationYear}
                 </span>
               </div>
-              <h3 className="mt-0.5 font-serif text-base font-medium text-[#172033]">
+              <h3 className="mt-1 font-serif text-base font-medium text-[#172033]">
                 {education.degree}
               </h3>
-              <p className="font-sans text-xs font-medium text-[#697386]">
+              <p className="font-sans text-xs font-medium text-[#64748B]">
                 {education.institution}
               </p>
             </div>
           </div>
 
-          {/* Expertise & Professional Interests */}
+          {/* 3D Cards: Expertise & Professional Interests */}
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+            <div className="card-3d p-3.5">
               <div className="mb-2 flex items-center gap-2 border-b border-[#E5E7EB] pb-2">
-                <Layers className="h-3.5 w-3.5 text-[#2563EB]" />
+                <Layers className="h-4 w-4 text-[#2563EB]" />
                 <h3 className="font-serif text-sm font-medium text-[#172033]">
                   Bidang Keahlian
                 </h3>
@@ -100,7 +100,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                 {profile.expertiseFocus.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 font-sans text-[11px] leading-relaxed text-[#172033]"
+                    className="flex items-start gap-2 font-sans text-xs leading-relaxed text-[#172033]"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
                     <span>{item}</span>
@@ -109,9 +109,9 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
               </ul>
             </div>
 
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+            <div className="card-3d p-3.5">
               <div className="mb-2 flex items-center gap-2 border-b border-[#E5E7EB] pb-2">
-                <Compass className="h-3.5 w-3.5 text-[#173B70]" />
+                <Compass className="h-4 w-4 text-[#173B70]" />
                 <h3 className="font-serif text-sm font-medium text-[#172033]">
                   Minat Profesional
                 </h3>
@@ -120,7 +120,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                 {profile.professionalInterests.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 font-sans text-[11px] leading-relaxed text-[#697386]"
+                    className="flex items-start gap-2 font-sans text-xs leading-relaxed text-[#64748B]"
                   >
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#173B70]" />
                     <span>{item}</span>

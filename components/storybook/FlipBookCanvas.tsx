@@ -21,10 +21,10 @@ import type {
 import type { Chapter } from "@/types/storybook";
 
 export interface FlipBookHandle {
-  flipNext: () => void;
-  flipPrev: () => void;
-  turnToPage: (pageIndex: number) => void;
-  flipToPage: (pageIndex: number) => void;
+  flipNext: () => boolean;
+  flipPrev: () => boolean;
+  turnToPage: (pageIndex: number) => boolean;
+  getCurrentPage: () => number;
 }
 
 interface FlipBookCanvasProps {
@@ -51,7 +51,11 @@ type PageFlipApi = {
   flipNext: (corner?: "top" | "bottom") => void;
   flipPrev: (corner?: "top" | "bottom") => void;
   turnToPage: (page: number) => void;
+  turnToNextPage: () => void;
+  turnToPrevPage: () => void;
   flip: (page: number, corner?: "top" | "bottom") => void;
+  getCurrentPageIndex: () => number;
+  getState: () => string;
 };
 
 type FlipBookInstanceRef = {
@@ -78,203 +82,263 @@ export default function FlipBookCanvas({
   onGoToContact,
 }: FlipBookCanvasProps) {
   const internalRef = useRef<FlipBookInstanceRef | null>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const totalPages = chapters.length;
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    const target = event.target as Element | null;
+    if (
+      target?.closest(
+        'button, a, input, textarea, select, label, canvas, [role="button"], [data-no-flip="true"]',
+      )
+    ) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = event.touches[0];
+    if (touch) {
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+    }
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0) {
+        bookRef.current?.flipNext();
+      } else {
+        bookRef.current?.flipPrev();
+      }
+    }
+  };
 
   useEffect(() => {
     bookRef.current = {
       flipNext: () => {
-        internalRef.current?.pageFlip()?.flipNext("top");
+        const api = internalRef.current?.pageFlip();
+        if (!api) return false;
+        const before = api.getCurrentPageIndex();
+        if (before >= totalPages - 1) return false;
+        api.flipNext("top");
+        window.setTimeout(() => {
+          const live = internalRef.current?.pageFlip();
+          if (!live) return;
+          if (live.getCurrentPageIndex() === before && live.getState() === "read") {
+            live.turnToNextPage();
+          }
+        }, 160);
+        return true;
       },
       flipPrev: () => {
-        internalRef.current?.pageFlip()?.flipPrev("top");
+        const api = internalRef.current?.pageFlip();
+        if (!api) return false;
+        const before = api.getCurrentPageIndex();
+        if (before <= 0) return false;
+        api.flipPrev("top");
+        window.setTimeout(() => {
+          const live = internalRef.current?.pageFlip();
+          if (!live) return;
+          if (live.getCurrentPageIndex() === before && live.getState() === "read") {
+            live.turnToPrevPage();
+          }
+        }, 160);
+        return true;
       },
       turnToPage: (pageIndex: number) => {
-        internalRef.current?.pageFlip()?.turnToPage(pageIndex);
+        const api = internalRef.current?.pageFlip();
+        if (!api) return false;
+        const clamped = Math.max(0, Math.min(totalPages - 1, pageIndex));
+        api.turnToPage(clamped);
+        return true;
       },
-      flipToPage: (pageIndex: number) => {
-        internalRef.current?.pageFlip()?.flip(pageIndex, "top");
+      getCurrentPage: () => {
+        return internalRef.current?.pageFlip()?.getCurrentPageIndex() ?? 0;
       },
     };
     return () => {
       bookRef.current = null;
     };
-  }, [bookRef]);
-
-  useEffect(() => {
-    const api = internalRef.current?.pageFlip();
-    if (api && startPage > 0 && startPage < totalPages) {
-      try {
-        api.turnToPage(startPage);
-      } catch {
-        // Ignore initial mount race
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [width, height]);
+  }, [bookRef, totalPages]);
 
   const experienceMap = new Map(experiences.map((item) => [item.id, item]));
   const projectMap = new Map(projects.map((item) => [item.id, item]));
 
   return (
     <div
-      className="book-stage-shadow mx-auto rounded-md bg-white"
-      style={{ width, height }}
+      className="book-3d-perspective relative mx-auto"
+      style={{ width: width + 14, height: height + 6 }}
     >
-      {/* Classic Navy-Royal Silk Ribbon Bookmark */}
-      <div aria-hidden="true" className="book-ribbon-bookmark" />
-
-      <HTMLFlipBook
-        ref={internalRef}
-        width={width}
-        height={height}
-        size="fixed"
-        minWidth={width}
-        maxWidth={width}
-        minHeight={height}
-        maxHeight={height}
-        startPage={startPage}
-        drawShadow={true}
-        flippingTime={flippingTime}
-        usePortrait={true}
-        startZIndex={10}
-        autoSize={false}
-        maxShadowOpacity={0.32}
-        showCover={true}
-        mobileScrollSupport={true}
-        clickEventForward={true}
-        useMouseEvents={true}
-        swipeDistance={30}
-        showPageCorners={true}
-        disableFlipByClick={true}
-        className="storybook-flipbook"
+      <div
+        className="book-3d-shell relative ml-[12px]"
         style={{ width, height }}
-        onFlip={(e: { data: number }) => {
-          if (typeof e?.data === "number") {
-            onFlip(e.data);
-          }
-        }}
-        onChangeState={(e: { data: string }) => {
-          if (typeof e?.data === "string") {
-            onChangeState(e.data);
-          }
-        }}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
-        {chapters.map((chapter, index) => {
-          const pageNumber = index + 1;
+        {/* 3D Left Hardcover Spine */}
+        <div aria-hidden="true" className="book-3d-spine" />
 
-          if (chapter.type === "hero") {
+        {/* Classic Navy-Royal Silk Ribbon Bookmark */}
+        <div aria-hidden="true" className="book-ribbon-bookmark" />
+
+        <HTMLFlipBook
+          ref={internalRef}
+          width={width}
+          height={height}
+          size="fixed"
+          minWidth={width}
+          maxWidth={width}
+          minHeight={height}
+          maxHeight={height}
+          startPage={startPage}
+          drawShadow={true}
+          flippingTime={flippingTime}
+          usePortrait={true}
+          startZIndex={5}
+          autoSize={false}
+          maxShadowOpacity={0.38}
+          showCover={false}
+          mobileScrollSupport={true}
+          clickEventForward={true}
+          useMouseEvents={false}
+          swipeDistance={32}
+          showPageCorners={false}
+          disableFlipByClick={false}
+          className="storybook-flipbook rounded-r-xl"
+          style={{ width, height }}
+          onFlip={(e: { data: number }) => {
+            if (typeof e?.data === "number") {
+              onFlip(e.data);
+            }
+          }}
+          onChangeState={(e: { data: string }) => {
+            if (typeof e?.data === "string") {
+              onChangeState(e.data);
+            }
+          }}
+        >
+          {chapters.map((chapter, index) => {
+            const pageNumber = index + 1;
+
+            if (chapter.type === "hero") {
+              return (
+                <HeroBookPage
+                  key={chapter.id}
+                  profile={profile}
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                  onExploreJourney={onExploreJourney}
+                />
+              );
+            }
+
+            if (chapter.type === "about") {
+              return (
+                <AboutBookPage
+                  key={chapter.id}
+                  profile={profile}
+                  education={education}
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                />
+              );
+            }
+
+            if (chapter.type === "skills") {
+              return (
+                <SkillsBookPage
+                  key={chapter.id}
+                  authorName={profile.name}
+                  skills={skills}
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                />
+              );
+            }
+
+            if (chapter.type === "cover") {
+              return (
+                <BookCover
+                  key={chapter.id}
+                  authorName={profile.name}
+                  profession={profile.professionalTitle}
+                  onStartReading={onStartReading}
+                />
+              );
+            }
+
+            if (chapter.type === "contact") {
+              return (
+                <ContactBookPage
+                  key={chapter.id}
+                  profile={profile}
+                  pageNumber={pageNumber}
+                  totalPages={totalPages}
+                />
+              );
+            }
+
+            if (chapter.type === "experience-detail" && chapter.experienceId) {
+              const exp = experienceMap.get(chapter.experienceId);
+              if (exp) {
+                return (
+                  <ExperiencePage
+                    key={chapter.id}
+                    chapter={chapter}
+                    experience={exp}
+                    authorName={profile.name}
+                    pageNumber={pageNumber}
+                    totalPages={totalPages}
+                    onPreviewImage={onPreviewImage}
+                  />
+                );
+              }
+            }
+
+            if (
+              (chapter.type === "project-detail" || chapter.type === "project-visual") &&
+              chapter.projectId
+            ) {
+              const proj = projectMap.get(chapter.projectId);
+              if (proj) {
+                return (
+                  <ProjectPage
+                    key={chapter.id}
+                    chapter={chapter}
+                    project={proj}
+                    authorName={profile.name}
+                    pageNumber={pageNumber}
+                    totalPages={totalPages}
+                    onPreviewImage={onPreviewImage}
+                  />
+                );
+              }
+            }
+
+            const exp = chapter.experienceId
+              ? experienceMap.get(chapter.experienceId)
+              : undefined;
+
             return (
-              <HeroBookPage
+              <ChapterPage
                 key={chapter.id}
-                profile={profile}
+                chapter={chapter}
+                authorName={profile.name}
                 pageNumber={pageNumber}
                 totalPages={totalPages}
-                onExploreJourney={onExploreJourney}
-              />
-            );
-          }
-
-          if (chapter.type === "about") {
-            return (
-              <AboutBookPage
-                key={chapter.id}
-                profile={profile}
+                experience={exp}
                 education={education}
-                pageNumber={pageNumber}
-                totalPages={totalPages}
+                onGoToContact={onGoToContact}
               />
             );
-          }
-
-          if (chapter.type === "skills") {
-            return (
-              <SkillsBookPage
-                key={chapter.id}
-                authorName={profile.name}
-                skills={skills}
-                pageNumber={pageNumber}
-                totalPages={totalPages}
-              />
-            );
-          }
-
-          if (chapter.type === "cover") {
-            return (
-              <BookCover
-                key={chapter.id}
-                authorName={profile.name}
-                profession={profile.professionalTitle}
-                onStartReading={onStartReading}
-              />
-            );
-          }
-
-          if (chapter.type === "contact") {
-            return (
-              <ContactBookPage
-                key={chapter.id}
-                profile={profile}
-                pageNumber={pageNumber}
-                totalPages={totalPages}
-              />
-            );
-          }
-
-          if (chapter.type === "experience-detail" && chapter.experienceId) {
-            const exp = experienceMap.get(chapter.experienceId);
-            if (exp) {
-              return (
-                <ExperiencePage
-                  key={chapter.id}
-                  chapter={chapter}
-                  experience={exp}
-                  authorName={profile.name}
-                  pageNumber={pageNumber}
-                  totalPages={totalPages}
-                  onPreviewImage={onPreviewImage}
-                />
-              );
-            }
-          }
-
-          if (
-            (chapter.type === "project-detail" || chapter.type === "project-visual") &&
-            chapter.projectId
-          ) {
-            const proj = projectMap.get(chapter.projectId);
-            if (proj) {
-              return (
-                <ProjectPage
-                  key={chapter.id}
-                  chapter={chapter}
-                  project={proj}
-                  authorName={profile.name}
-                  pageNumber={pageNumber}
-                  totalPages={totalPages}
-                  onPreviewImage={onPreviewImage}
-                />
-              );
-            }
-          }
-
-          const exp = chapter.experienceId
-            ? experienceMap.get(chapter.experienceId)
-            : undefined;
-
-          return (
-            <ChapterPage
-              key={chapter.id}
-              chapter={chapter}
-              authorName={profile.name}
-              pageNumber={pageNumber}
-              totalPages={totalPages}
-              experience={exp}
-              education={education}
-              onGoToContact={onGoToContact}
-            />
-          );
-        })}
-      </HTMLFlipBook>
+          })}
+        </HTMLFlipBook>
+      </div>
     </div>
   );
 }

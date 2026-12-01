@@ -24,7 +24,7 @@ const FlipBookCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="book-stage-shadow cover-texture mx-auto flex h-[640px] w-full max-w-[780px] flex-col items-center justify-center rounded-md border border-[#E5E7EB] p-8 text-center">
+      <div className="book-3d-shell cover-texture mx-auto flex h-[560px] w-full max-w-[780px] flex-col items-center justify-center rounded-r-xl border border-[#E5E7EB] p-8 text-center">
         <p className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#2563EB]">
           The Journey — White Elegant Editorial
         </p>
@@ -61,6 +61,7 @@ export default function Storybook({
   const stageRef = useRef<HTMLDivElement | null>(null);
   const flipBookRef = useRef<FlipBookHandle | null>(null);
   const flipTimeoutRef = useRef<number | null>(null);
+  const currentPageRef = useRef(0);
 
   const [currentPage, setCurrentPage] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
@@ -68,9 +69,13 @@ export default function Storybook({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [previewImage, setPreviewImage] = useState<MediaAsset | null>(null);
-  const [bookSize, setBookSize] = useState({ width: 780, height: 640 });
+  const [bookSize, setBookSize] = useState({ width: 780, height: 600, startPage: 0 });
 
   const totalPages = chapters.length;
+
+  useEffect(() => {
+    currentPageRef.current = currentPage;
+  }, [currentPage]);
 
   const reducedMotion = useSyncExternalStore(
     (onStoreChange) => {
@@ -82,35 +87,40 @@ export default function Storybook({
     () => false,
   );
 
-  // Responsive single-page book dimensions for Desktop, Tablet, and Mobile
+  // Responsive single-page dimensions across Desktop (1920..1280), Tablet (1024..768), and Mobile (430..360)
   useEffect(() => {
     const computeDimensions = () => {
-      const stageWidth = stageRef.current?.clientWidth || window.innerWidth - 32;
+      const vw = window.innerWidth;
       const vh = window.innerHeight;
+      const stageWidth = stageRef.current?.clientWidth || vw - 24;
 
       let width: number;
       let height: number;
 
-      if (stageWidth < 520) {
-        // Mobile: crisp full-width single editorial page
-        width = Math.max(296, Math.min(stageWidth - 10, 460));
-        height = Math.max(540, Math.min(vh - (isFullscreen ? 150 : 195), 650));
-      } else if (stageWidth < 860) {
-        // Tablet: balanced editorial single page
-        width = Math.min(stageWidth - 28, 660);
-        height = Math.max(590, Math.min(vh - (isFullscreen ? 150 : 195), 690));
+      if (vw < 640) {
+        // Mobile (360–430+): single full-width comfortable reading page, leaves room for 3D spine + stack
+        width = Math.max(280, Math.min(stageWidth - 26, 420));
+        height = Math.max(500, Math.min(vh - (isFullscreen ? 140 : 195), 620));
+      } else if (vw < 1024) {
+        // Tablet (768–1023): well-proportioned single editorial page
+        width = Math.max(520, Math.min(stageWidth - 44, 700));
+        height = Math.max(540, Math.min(vh - (isFullscreen ? 140 : 195), 720));
       } else {
-        // Desktop: generous White Editorial single page centered on stage
-        width = isFullscreen ? Math.min(860, stageWidth - 64) : Math.min(800, stageWidth - 40);
-        height = isFullscreen
-          ? Math.max(620, Math.min(vh - 155, 760))
-          : Math.max(600, Math.min(vh - 200, 690));
+        // Desktop (1280x720, 1366x768, 1440x900, 1600x900, 1920x1080)
+        const maxBookW = isFullscreen ? 860 : 820;
+        width = Math.max(660, Math.min(stageWidth - 48, maxBookW));
+        const verticalChrome = isFullscreen ? 148 : 206;
+        height = Math.max(500, Math.min(vh - verticalChrome, isFullscreen ? 760 : 680));
       }
 
       setBookSize((prev) =>
-        Math.abs(prev.width - Math.round(width)) > 8 ||
-        Math.abs(prev.height - Math.round(height)) > 8
-          ? { width: Math.round(width), height: Math.round(height) }
+        Math.abs(prev.width - Math.round(width)) > 10 ||
+        Math.abs(prev.height - Math.round(height)) > 10
+          ? {
+              width: Math.round(width),
+              height: Math.round(height),
+              startPage: currentPageRef.current,
+            }
           : prev,
       );
     };
@@ -149,34 +159,42 @@ export default function Storybook({
     flipTimeoutRef.current = window.setTimeout(() => {
       setIsFlipping(false);
       flipTimeoutRef.current = null;
-    }, reducedMotion ? 260 : 950);
+    }, reducedMotion ? 220 : 820);
   }, [reducedMotion]);
 
   const handleNext = useCallback(() => {
     if (isFlipping || currentPage >= totalPages - 1) return;
-    lockFlipBriefly();
-    flipBookRef.current?.flipNext();
+    const started = flipBookRef.current?.flipNext();
+    if (started) {
+      lockFlipBriefly();
+    }
   }, [isFlipping, currentPage, totalPages, lockFlipBriefly]);
 
   const handlePrev = useCallback(() => {
     if (isFlipping || currentPage <= 0) return;
-    lockFlipBriefly();
-    flipBookRef.current?.flipPrev();
+    const started = flipBookRef.current?.flipPrev();
+    if (started) {
+      lockFlipBriefly();
+    }
   }, [isFlipping, currentPage, lockFlipBriefly]);
 
   const handleSelectPage = useCallback(
     (targetPage: number) => {
-      if (targetPage < 0 || targetPage >= totalPages) return;
-      if (targetPage === currentPage) return;
+      const clamped = Math.max(0, Math.min(totalPages - 1, targetPage));
+      if (clamped === currentPage) return;
       clearFlipLock();
-      const distance = Math.abs(targetPage - currentPage);
+      const distance = Math.abs(clamped - currentPage);
       if (distance === 1) {
-        lockFlipBriefly();
-        if (targetPage > currentPage) flipBookRef.current?.flipNext();
-        else flipBookRef.current?.flipPrev();
+        const started =
+          clamped > currentPage
+            ? flipBookRef.current?.flipNext()
+            : flipBookRef.current?.flipPrev();
+        if (started) lockFlipBriefly();
       } else {
-        flipBookRef.current?.turnToPage(targetPage);
-        setCurrentPage(targetPage);
+        const turned = flipBookRef.current?.turnToPage(clamped);
+        if (turned) {
+          setCurrentPage(clamped);
+        }
       }
     },
     [currentPage, totalPages, clearFlipLock, lockFlipBriefly],
@@ -190,7 +208,7 @@ export default function Storybook({
           await containerRef.current.requestFullscreen();
         }
       } catch {
-        // Fallback fixed fullscreen overlay remains active
+        // Graceful CSS full-viewport overlay remains active
       }
     } else {
       setIsFullscreen(false);
@@ -287,19 +305,21 @@ export default function Storybook({
       ref={containerRef}
       className={
         isFullscreen
-          ? "fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#F3F5F8] text-[#172033]"
-          : "flex min-h-screen flex-col bg-[#F3F5F8] text-[#172033]"
+          ? "fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#FAFAFA] text-[#172033]"
+          : "flex min-h-screen flex-col bg-[#FAFAFA] text-[#172033]"
       }
     >
-      {/* Semantic SSR summary for search engines & instant initial document verification */}
+      {/* Semantic SSR summary */}
       <div className="sr-only">
-        <h1>{profile.name} — {profile.professionalTitle}</h1>
-        <p>The Journey — A Career Storybook</p>
+        <h1>
+          {profile.name} — {profile.professionalTitle}
+        </h1>
+        <p>The Journey — Anime Manga Storybook Portfolio</p>
         <p>Jelajahi Perjalanan Saya</p>
         <p>Keahlian Teknis</p>
       </div>
 
-      {/* White Elegant Editorial Top Navigation Bar (Synced directly to Book Pages) */}
+      {/* Pure White Editorial Top Navigation Bar (z-40, never overlapped) */}
       <header className="sticky top-0 z-40 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <button
@@ -307,21 +327,21 @@ export default function Storybook({
             onClick={() => handleSelectPage(sectionPages.hero)}
             className="group flex items-center gap-2.5 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#EAF1FC] text-[#173B70] transition-colors group-hover:bg-[#173B70] group-hover:text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#EFF6FF] text-[#173B70] transition-colors group-hover:bg-[#173B70] group-hover:text-white">
               <BookOpen className="h-4 w-4" strokeWidth={1.8} />
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-serif text-base font-semibold tracking-tight text-[#172033]">
                 {shortBrand}
               </span>
-              <span className="mt-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-[#697386]">
+              <span className="mt-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-[#64748B]">
                 The Journey
               </span>
             </span>
           </button>
 
-          {/* Desktop Section Tabs (Synced with Book Pages) */}
-          <nav aria-label="Navigasi halaman buku" className="hidden items-center gap-1 md:flex">
+          {/* Desktop Section Tabs (Synced with Book Pages — lg+ to prevent Tablet 768px clipping) */}
+          <nav aria-label="Navigasi bagian portofolio" className="hidden items-center gap-1 lg:flex">
             {navSections.map((item) => {
               const isActive = activeNavId === item.id;
               return (
@@ -330,10 +350,11 @@ export default function Storybook({
                   type="button"
                   onClick={() => handleSelectPage(item.page)}
                   aria-current={isActive ? "page" : undefined}
-                  className={`rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
+                  data-testid={`nav-${item.id}`}
+                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] ${
                     isActive
-                      ? "bg-[#EAF1FC] text-[#173B70] font-semibold"
-                      : "text-[#697386] hover:bg-[#F3F5F8] hover:text-[#172033]"
+                      ? "bg-[#EFF6FF] font-semibold text-[#173B70] shadow-[inset_0_0_0_1px_#BFDBFE]"
+                      : "text-[#64748B] hover:bg-[#FAFAFA] hover:text-[#172033]"
                   }`}
                 >
                   {item.label}
@@ -342,15 +363,16 @@ export default function Storybook({
             })}
           </nav>
 
-          {/* Right Controls: Daftar Isi, Fullscreen, Unduh CV, Mobile Menu */}
-          <div className="flex items-center gap-2">
+          {/* Right Controls: Daftar Isi, Fullscreen, Unduh CV, Mobile/Tablet Menu */}
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setChapterDrawerOpen(true)}
               aria-label="Buka daftar isi buku"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1.5 font-sans text-xs font-medium text-[#172033] transition-colors hover:border-[#2563EB] hover:bg-[#EAF1FC] hover:text-[#173B70]"
+              data-testid="book-toc-btn"
+              className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-medium"
             >
-              <List className="h-3.5 w-3.5" />
+              <List className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden sm:inline">Daftar Isi</span>
             </button>
 
@@ -372,9 +394,9 @@ export default function Storybook({
                   ? "noreferrer"
                   : undefined
               }
-              className="hidden items-center gap-1.5 rounded-full bg-[#173B70] px-3.5 py-1.5 font-sans text-xs font-medium text-white transition-colors hover:bg-[#2563EB] sm:inline-flex"
+              className="btn-3d-primary hidden min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans text-xs font-medium sm:inline-flex"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download className="h-3.5 w-3.5 shrink-0" />
               <span>Unduh CV</span>
             </a>
 
@@ -383,16 +405,17 @@ export default function Storybook({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E5E7EB] bg-[#FAFAF8] text-[#172033] md:hidden"
+              data-testid="mobile-menu-btn"
+              className="btn-3d-secondary h-9 w-9 shrink-0 rounded-full p-0 lg:hidden"
             >
               {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu Dropdown */}
+        {/* Mobile & Tablet Menu Dropdown */}
         {mobileMenuOpen && (
-          <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 md:hidden">
+          <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 shadow-md lg:hidden">
             <nav aria-label="Navigasi seluler" className="grid grid-cols-2 gap-2">
               {navSections.map((item) => {
                 const isActive = activeNavId === item.id;
@@ -404,10 +427,10 @@ export default function Storybook({
                       handleSelectPage(item.page);
                       setMobileMenuOpen(false);
                     }}
-                    className={`rounded-xl border px-3 py-2 text-left font-sans text-xs font-medium ${
+                    className={`rounded-xl border px-3 py-2.5 text-left font-sans text-xs font-medium ${
                       isActive
-                        ? "border-[#2563EB] bg-[#EAF1FC] text-[#173B70]"
-                        : "border-[#E5E7EB] bg-[#FAFAF8] text-[#172033]"
+                        ? "border-[#2563EB] bg-[#EFF6FF] text-[#173B70]"
+                        : "border-[#E5E7EB] bg-white text-[#172033]"
                     }`}
                   >
                     {item.label}
@@ -418,17 +441,7 @@ export default function Storybook({
             <a
               href={profile.cvUrl}
               download={profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
-              target={
-                profile.cvUrl.startsWith("http") || profile.cvUrl.startsWith("data:")
-                  ? "_blank"
-                  : undefined
-              }
-              rel={
-                profile.cvUrl.startsWith("http") || profile.cvUrl.startsWith("data:")
-                  ? "noreferrer"
-                  : undefined
-              }
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#173B70] px-4 py-2.5 font-sans text-xs font-medium text-white"
+              className="btn-3d-primary mt-3 flex min-h-[42px] w-full rounded-full px-4 py-2.5 font-sans text-xs font-medium"
             >
               <Download className="h-3.5 w-3.5" />
               <span>Unduh CV</span>
@@ -438,19 +451,19 @@ export default function Storybook({
       </header>
 
       {/* Main Full-Book Reading Desk */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-3 py-5 sm:px-6 sm:py-7">
-        {/* Single-Page 3D White Elegant Editorial Book Stage */}
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-3 py-4 sm:px-6 sm:py-6">
+        {/* Single-Page Realistic 3D White Book Stage (z-10, isolated below z-30 nav controls) */}
         <div
           ref={stageRef}
-          className="relative flex w-full flex-col items-center justify-center pt-2"
+          className="relative z-10 flex w-full flex-col items-center justify-center pt-2"
         >
           <FlipBookCanvas
             key={flipKey}
             bookRef={flipBookRef}
             width={bookSize.width}
             height={bookSize.height}
-            startPage={currentPage}
-            flippingTime={reducedMotion ? 120 : 720}
+            startPage={bookSize.startPage}
+            flippingTime={reducedMotion ? 120 : 680}
             profile={profile}
             education={education}
             skills={skills}
@@ -474,8 +487,8 @@ export default function Storybook({
           />
         </div>
 
-        {/* Bottom Book Pagination & Progress Bar */}
-        <div className="w-full" style={{ maxWidth: Math.max(bookSize.width, 320) }}>
+        {/* Bottom Book Pagination & Progress Bar (z-30, NEVER blocked by flipbook shadows!) */}
+        <div className="relative z-30 w-full" style={{ maxWidth: Math.max(bookSize.width + 14, 300) }}>
           <BookNavigation
             currentPage={currentPage}
             totalPages={totalPages}
@@ -486,10 +499,10 @@ export default function Storybook({
         </div>
       </main>
 
-      {/* Subtle Editorial Footer */}
+      {/* Pure White Editorial Footer */}
       {!isFullscreen && (
-        <footer className="border-t border-[#E5E7EB] bg-white/80">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-[11px] text-[#697386] sm:px-6">
+        <footer className="relative z-20 border-t border-[#E5E7EB] bg-white">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-[11px] text-[#64748B] sm:px-6">
             <p className="font-sans">
               © {new Date().getFullYear()}{" "}
               <strong className="font-medium text-[#172033]">{profile.name}</strong> ·{" "}
@@ -499,7 +512,7 @@ export default function Storybook({
               <button
                 type="button"
                 onClick={() => handleSelectPage(sectionPages.hero)}
-                className="font-sans font-medium text-[#697386] hover:text-[#173B70]"
+                className="font-sans font-medium text-[#64748B] hover:text-[#173B70]"
               >
                 Kembali ke Beranda
               </button>

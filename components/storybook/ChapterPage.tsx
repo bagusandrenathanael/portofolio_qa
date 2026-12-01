@@ -37,7 +37,10 @@ function getChapterCharacter(chapter: Chapter, experience?: Experience, educatio
     return {
       src: experience.characterImage,
       alt: `Ilustrasi pengalaman profesional di ${experience.company}`,
-      speech: experience.id === "ideaco" || experience.id === "nexsoft" ? "QA & Analisis" : "Kolaborasi Tim",
+      speech:
+        experience.id === "ideaco" || experience.id === "nexsoft"
+          ? "QA & Analisis"
+          : "Kolaborasi Tim",
     };
   }
   return {
@@ -75,22 +78,22 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
       >
         {/* TEMPLATE A: HALAMAN PEMBUKA BAB */}
         {type === "chapter-opener" && (
-          <div className="flex h-full flex-col justify-between gap-4 py-1">
+          <div className="flex flex-col justify-between gap-4 py-1">
             <div className="space-y-4">
-              <div className="grid items-center gap-4 sm:grid-cols-12">
-                <div className="sm:col-span-7">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+              <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
+                <div className="min-w-0 sm:col-span-7">
+                  <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                     {pageContent.eyebrow || chapter.chapterNumber}
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl font-medium leading-[1.15] text-[#172033] sm:text-3xl">
+                  <h3 className="mt-1.5 font-serif text-xl font-medium leading-[1.18] text-[#172033] sm:text-3xl">
                     {chapter.title}
                   </h3>
-                  <p className="mt-1.5 font-sans text-xs font-medium text-[#697386]">
+                  <p className="mt-1.5 font-sans text-xs font-medium text-[#64748B]">
                     {chapter.subtitle}
                   </p>
                 </div>
 
-                <div className="sm:col-span-5">
+                <div className="min-w-0 sm:col-span-5">
                   <MangaCharacterPanel
                     src={visual.src}
                     alt={visual.alt}
@@ -100,11 +103,10 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                 </div>
               </div>
 
-              {/* Company or University Identity Strip */}
               {experience && (
-                <div className="flex items-center gap-3.5 rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+                <div className="card-3d flex items-center gap-3.5 p-3.5">
                   {experience.companyLogo && (
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
                       <img
                         src={experience.companyLogo}
                         alt={`Logo ${experience.company}`}
@@ -114,10 +116,10 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                     </div>
                   )}
                   <div className="min-w-0">
-                    <p className="truncate font-serif text-sm font-medium text-[#172033]">
+                    <p className="truncate font-serif text-sm font-semibold text-[#172033]">
                       {experience.company}
                     </p>
-                    <p className="font-sans text-xs text-[#697386]">
+                    <p className="font-sans text-xs text-[#64748B]">
                       {experience.position} · {experience.periodLabel}
                     </p>
                   </div>
@@ -125,8 +127,8 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
 
               {!experience && pageContent.calloutTitle && (
-                <div className="flex items-center gap-3.5 rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
+                <div className="card-3d flex items-center gap-3.5 p-3.5">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
                     {education?.logo ? (
                       <img
                         src={education.logo}
@@ -138,12 +140,12 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                       <GraduationCap className="h-5 w-5 text-[#173B70]" />
                     )}
                   </div>
-                  <div>
-                    <p className="font-serif text-sm font-medium text-[#172033]">
+                  <div className="min-w-0">
+                    <p className="font-serif text-sm font-semibold text-[#172033]">
                       {pageContent.calloutTitle}
                     </p>
                     {pageContent.calloutBody && (
-                      <p className="font-sans text-xs text-[#697386]">
+                      <p className="font-sans text-xs text-[#64748B]">
                         {pageContent.calloutBody}
                       </p>
                     )}
@@ -152,7 +154,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
 
               {pageContent.quote && (
-                <blockquote className="border-l-2 border-[#173B70] bg-[#EAF1FC]/45 py-2.5 pl-4 pr-3 font-serif text-sm italic leading-relaxed text-[#172033] sm:text-base">
+                <blockquote className="rounded-r-xl border-l-2 border-[#173B70] bg-[#EFF6FF] py-2.5 pl-4 pr-3 font-serif text-sm italic leading-relaxed text-[#172033] sm:text-[15px]">
                   “{pageContent.quote}”
                 </blockquote>
               )}
@@ -162,7 +164,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                   {pageContent.paragraphs.map((text, idx) => (
                     <p
                       key={idx}
-                      className="font-sans text-xs leading-[1.8] text-[#697386] sm:text-[13px]"
+                      className="font-sans text-xs leading-[1.8] text-[#64748B] sm:text-[13px]"
                     >
                       {text}
                     </p>
@@ -171,7 +173,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
 
               {pageContent.highlights && pageContent.highlights.length > 0 && (
-                <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+                <div className="card-3d p-3.5">
                   <p className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#173B70]">
                     Daftar Proyek Dalam Bab Ini
                   </p>
@@ -190,7 +192,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
             </div>
 
-            <div className="flex items-center gap-2 font-sans text-[11px] font-medium text-[#697386]">
+            <div className="flex items-center gap-2 font-sans text-xs font-medium text-[#64748B]">
               <span>Balik halaman untuk melanjutkan cerita</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#2563EB]" />
             </div>
@@ -199,21 +201,21 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
 
         {/* TEMPLATE E: HALAMAN PENUTUP BAB */}
         {type === "chapter-closing" && (
-          <div className="flex h-full flex-col justify-between py-1">
+          <div className="flex flex-col justify-between gap-4 py-1">
             <div>
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                 {pageContent.eyebrow}
               </p>
-              <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-[#172033] sm:text-3xl">
+              <h3 className="mt-1.5 font-serif text-xl font-medium leading-snug text-[#172033] sm:text-2xl">
                 {chapter.title}
               </h3>
 
               {pageContent.paragraphs && (
-                <div className="mt-4 space-y-3">
+                <div className="mt-3.5 space-y-3">
                   {pageContent.paragraphs.map((text, idx) => (
                     <p
                       key={idx}
-                      className="font-sans text-xs leading-[1.8] text-[#697386] sm:text-[13px]"
+                      className="font-sans text-xs leading-[1.8] text-[#64748B] sm:text-[13px]"
                     >
                       {text}
                     </p>
@@ -222,7 +224,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
 
               {pageContent.highlights && (
-                <div className="mt-5 rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-4">
+                <div className="card-3d mt-4 p-4">
                   <p className="mb-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#173B70]">
                     Bekal Utama Yang Dibawa
                   </p>
@@ -242,14 +244,14 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
             </div>
 
             {pageContent.closingTransition && (
-              <div className="mt-5 border-t border-[#E5E7EB] pt-4">
+              <div className="border-t border-[#E5E7EB] pt-4">
                 <p className="font-serif text-sm italic leading-relaxed text-[#172033]">
                   {pageContent.closingTransition}
                 </p>
                 {pageContent.nextChapterHint && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 font-sans text-[11px] font-medium text-[#2563EB]">
+                  <p className="mt-2 inline-flex items-center gap-1.5 font-sans text-xs font-medium text-[#2563EB]">
                     <span>{pageContent.nextChapterHint}</span>
-                    <ArrowRight className="h-3 w-3" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </p>
                 )}
               </div>
@@ -259,24 +261,24 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
 
         {/* BAB 07 — LANGKAH SELANJUTNYA (EPILOGUE dengan 07_next_chapter.png) */}
         {type === "epilogue" && (
-          <div className="flex h-full flex-col justify-between gap-3 py-1">
-            <div className="space-y-3.5">
-              <div className="grid items-center gap-4 sm:grid-cols-12">
-                <div className="sm:col-span-7">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#2563EB]">
+          <div className="flex flex-col justify-between gap-4 py-1">
+            <div className="space-y-4">
+              <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
+                <div className="min-w-0 sm:col-span-7">
+                  <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2563EB]">
                     {pageContent.eyebrow}
                   </p>
-                  <h3 className="mt-1.5 font-serif text-2xl font-medium leading-tight text-[#172033]">
+                  <h3 className="mt-1.5 font-serif text-xl font-medium leading-tight text-[#172033] sm:text-2xl">
                     {chapter.title}
                   </h3>
                   {pageContent.paragraphs && pageContent.paragraphs[0] && (
-                    <p className="mt-2 font-sans text-xs leading-[1.7] text-[#697386]">
+                    <p className="mt-2 font-sans text-xs leading-[1.75] text-[#64748B] sm:text-[13px]">
                       {pageContent.paragraphs[0]}
                     </p>
                   )}
                 </div>
 
-                <div className="sm:col-span-5">
+                <div className="min-w-0 sm:col-span-5">
                   <MangaCharacterPanel
                     src={STORYBOOK_CHARACTERS.nextChapter}
                     alt="Ilustrasi karakter anime menatap horizon kota masa depan karier"
@@ -287,19 +289,16 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               </div>
 
               {pageContent.goals && (
-                <div className="grid gap-2.5 sm:grid-cols-3">
+                <div className="grid gap-3 sm:grid-cols-3">
                   {pageContent.goals.map((goal) => (
-                    <div
-                      key={goal.title}
-                      className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3"
-                    >
+                    <div key={goal.title} className="card-3d p-3.5">
                       <div className="flex items-center gap-1.5">
-                        <Compass className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
-                        <h4 className="font-serif text-xs font-semibold text-[#172033]">
+                        <Compass className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                        <h4 className="font-serif text-xs font-semibold text-[#172033] sm:text-sm">
                           {goal.title}
                         </h4>
                       </div>
-                      <p className="mt-1.5 font-sans text-[11px] leading-relaxed text-[#697386]">
+                      <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#64748B]">
                         {goal.description}
                       </p>
                     </div>
@@ -308,27 +307,29 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
             </div>
 
-            <div className="border-t border-[#E5E7EB] pt-3.5">
+            <div className="border-t border-[#E5E7EB] pt-4">
               {pageContent.quote && (
-                <blockquote className="font-serif text-sm italic leading-relaxed text-[#172033]">
+                <blockquote className="font-serif text-sm italic leading-relaxed text-[#172033] sm:text-[15px]">
                   “{pageContent.quote}”
                 </blockquote>
               )}
 
               {onGoToContact && (
                 <div
-                  className="mt-3.5"
+                  data-no-flip="true"
+                  className="mt-4"
                   onMouseDown={(e) => e.stopPropagation()}
                   onPointerDown={(e) => e.stopPropagation()}
                   onTouchStart={(e) => e.stopPropagation()}
                 >
                   <button
                     type="button"
+                    data-testid="epilogue-contact-btn"
                     onClick={(e) => {
                       e.stopPropagation();
                       onGoToContact();
                     }}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#173B70] px-5 py-2 font-sans text-xs font-medium text-white transition-colors hover:bg-[#2563EB]"
+                    className="btn-3d-primary min-h-[40px] rounded-full px-5 py-2 font-sans text-xs font-semibold"
                   >
                     <Mail className="h-3.5 w-3.5" />
                     <span>Buka Halaman Kontak</span>

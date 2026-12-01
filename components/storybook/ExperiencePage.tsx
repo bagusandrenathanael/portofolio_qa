@@ -39,23 +39,23 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
         pageNumber={pageNumber}
         totalPages={totalPages}
       >
-        <div className="space-y-3.5">
+        <div className="space-y-4">
           {/* Header Identity + Anime Experience Character Panel */}
-          <div className="grid items-center gap-3.5 sm:grid-cols-12">
-            <div className="flex items-start justify-between gap-2.5 sm:col-span-8">
-              <div>
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
+          <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
+            <div className="flex min-w-0 items-start justify-between gap-3 sm:col-span-8">
+              <div className="min-w-0">
+                <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
                   {experience.company}
                 </p>
                 <h3 className="mt-1 font-serif text-xl font-medium leading-snug text-[#172033]">
                   {experience.position}
                 </h3>
-                <p className="mt-0.5 font-sans text-xs text-[#697386]">
+                <p className="mt-0.5 font-sans text-xs text-[#64748B]">
                   {experience.periodLabel} · {experience.location}
                 </p>
               </div>
               {experience.companyLogo && (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#E5E7EB] bg-white p-1.5 shadow-xs">
                   <img
                     src={experience.companyLogo}
                     alt={`Logo ${experience.company}`}
@@ -66,7 +66,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
               )}
             </div>
 
-            <div className="sm:col-span-4">
+            <div className="min-w-0 sm:col-span-4">
               <MangaCharacterPanel
                 src={experience.characterImage}
                 alt={`Ilustrasi anime kerja tim di ${experience.company}`}
@@ -75,17 +75,16 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
             </div>
           </div>
 
-          {/* Narrative */}
-          <p className="font-sans text-xs leading-[1.7] text-[#697386] sm:text-[13px]">
+          <p className="font-sans text-xs leading-[1.75] text-[#64748B] sm:text-[13px]">
             {experience.description}
           </p>
 
-          {/* Responsibilities */}
-          <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
-            <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#173B70]">
+          {/* 3D Card: Responsibilities */}
+          <div className="card-3d p-4">
+            <h4 className="mb-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#173B70]">
               Tanggung Jawab Utama
             </h4>
-            <ul className="space-y-1.5">
+            <ul className="space-y-2">
               {experience.responsibilities.map((item, idx) => (
                 <li
                   key={idx}
@@ -100,14 +99,14 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
 
           {/* Tools & Technology */}
           <div>
-            <h4 className="mb-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#697386]">
+            <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#64748B]">
               Tools & Teknologi
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {experience.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full border border-[#E5E7EB] bg-[#EAF1FC]/75 px-2.5 py-0.5 font-sans text-[11px] font-medium text-[#173B70]"
+                  className="rounded-full border border-[#DBEAFE] bg-[#EFF6FF] px-2.5 py-1 font-sans text-[11px] font-medium text-[#173B70]"
                 >
                   {tool}
                 </span>
@@ -115,7 +114,6 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
             </div>
           </div>
 
-          {/* Optional Sanitized Visual Preview */}
           {experience.images.length > 0 && (
             <div className="pt-0.5">
               <ProjectGallery
@@ -126,23 +124,22 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
             </div>
           )}
 
-          {/* Learnings */}
           {experience.learnings.length > 0 && (
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#EAF1FC]/45 p-3">
+            <div className="rounded-xl border border-[#DBEAFE] bg-[#EFF6FF]/65 p-3.5">
               <div className="mb-1 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173B70]">
-                <Sparkles className="h-3 w-3 text-[#2563EB]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
                 <span>Pembelajaran Penting</span>
               </div>
-              <p className="font-serif text-xs italic leading-relaxed text-[#172033]">
+              <p className="font-serif text-xs italic leading-relaxed text-[#172033] sm:text-[13px]">
                 {experience.learnings[0]}
               </p>
             </div>
           )}
 
           {chapter.pageContent.nextChapterHint && (
-            <p className="inline-flex items-center gap-1.5 font-sans text-[11px] font-medium text-[#697386]">
+            <p className="inline-flex items-center gap-1.5 font-sans text-xs font-medium text-[#64748B]">
               <span>{chapter.pageContent.nextChapterHint}</span>
-              <ArrowRight className="h-3 w-3 text-[#2563EB]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#2563EB]" />
             </p>
           )}
         </div>

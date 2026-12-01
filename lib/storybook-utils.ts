@@ -76,6 +76,10 @@ export function buildStorybookBundle(
     whatsapp: cmsProfile?.whatsapp?.trim() || profileData.whatsapp,
     cvUrl: safeUrl(cmsProfile?.cvUrl, profileData.cvUrl),
     location: cmsProfile?.location?.trim() || profileData.location,
+    openToWork:
+      typeof cmsProfile?.openToWork === "boolean"
+        ? cmsProfile.openToWork
+        : profileData.openToWork,
   };
 
   // Start with our verified authentic projects and enrich/append any additional published CMS projects

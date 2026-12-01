@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { ArrowDown, BookOpen, Download, MapPin } from "lucide-react";
+import ProfileIdCard from "@/app/profile-id-card";
 import type { Profile } from "@/types/portfolio";
 
 interface HeroSectionProps {
@@ -19,10 +20,10 @@ export default function HeroSection({ profile }: HeroSectionProps) {
   return (
     <section
       id="beranda"
-      className="relative overflow-hidden border-b border-[#DED8CC] bg-[#F7F4ED]"
+      className="relative overflow-x-clip border-b border-[#DED8CC] bg-[#F7F4ED]"
     >
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-14 sm:px-8 md:pb-24 md:pt-20 lg:pt-24">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-16 lg:pt-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Editorial Copy */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -90,46 +91,41 @@ export default function HeroSection({ profile }: HeroSectionProps) {
             </div>
           </motion.div>
 
-          {/* Editorial Portrait Frame */}
+          {/* Interactive 3D Member ID Card Stage */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
-            <div className="mx-auto max-w-sm lg:ml-auto lg:mr-0">
-              <div className="cover-texture relative rounded-2xl border border-[#DED8CC] p-4 shadow-[0_24px_50px_-20px_rgba(37,33,24,0.2)] sm:p-5">
-                <div className="mb-3 flex items-center justify-between border-b border-[#DED8CC] pb-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#77736D]">
-                  <span>Edisi Portofolio</span>
-                  <span>The Journey</span>
-                </div>
-
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#DED8CC] bg-[#E8E0D2]">
-                  <img
-                    src={profile.profileImage}
-                    alt={`Potret profesional ${profile.name}`}
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-
-                <div className="mt-4 flex items-end justify-between border-t border-[#DED8CC] pt-3.5">
-                  <div>
-                    <p className="font-serif text-base font-medium text-[#252525]">
-                      {profile.name}
-                    </p>
-                    <p className="font-sans text-xs text-[#77736D]">
-                      {profile.professionalTitle}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={scrollToStorybook}
-                    className="font-sans text-[11px] font-medium text-[#2563EB] underline-offset-4 hover:underline"
-                  >
-                    Buka Buku →
-                  </button>
-                </div>
+            <div className="hero-city hero-id-card-stage cover-texture rounded-2xl border border-[#DED8CC] shadow-[0_24px_50px_-22px_rgba(37,33,24,0.18)]">
+              {/* Subtle editorial backdrop grid inside card frame */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl opacity-35"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(37, 99, 235, 0.08) 1px, transparent 1px)",
+                  backgroundSize: "28px 28px",
+                }}
+              />
+              <div className="pointer-events-none absolute left-4 top-3.5 z-10 flex items-center gap-2 font-sans text-[10px] font-medium uppercase tracking-[0.2em] text-[#77736D]">
+                <span>ID Card Interaktif</span>
               </div>
+              <div className="pointer-events-none absolute right-4 top-3.5 z-10 font-serif text-[11px] italic text-[#77736D]">
+                The Journey
+              </div>
+
+              <ProfileIdCard
+                name={profile.name}
+                role={profile.professionalTitle}
+                location={profile.location}
+                openToWork={profile.openToWork ?? true}
+                openLabel="TERSEDIA UNTUK PELUANG"
+                photoUrl={profile.profileImage}
+                hintTitle="Tarik & Putar Kartu ID 3D"
+                hintBody="Seret kartu untuk melihat efek tali & rotasi"
+              />
             </div>
           </motion.div>
         </div>

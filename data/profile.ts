@@ -28,6 +28,7 @@ export const profileData: Profile = {
   linkedin: "https://linkedin.com/in/bagusandrenathanael",
   github: "https://github.com/bagusandrenathanael",
   location: "Jakarta Barat, Indonesia",
+  openToWork: true,
   cvUrl: "/Andre-Nathanael-CV.pdf",
 };
 

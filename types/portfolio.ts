@@ -13,6 +13,7 @@ export interface Profile {
   github: string;
   whatsapp?: string;
   location: string;
+  openToWork?: boolean;
   cvUrl: string;
 }
 

@@ -97,17 +97,14 @@ test("public page and anonymous admin render", async () => {
   document = await (await request("/api/content")).json();
   assert.ok(document.profile.name);
 });
-test("language preference changes the rendered copy and document language", async () => {
-  const expected = new Map([["en", ["en", "View case studies", "Projects"]], ["ko", ["ko", "사례 연구 보기", "프로젝트"]], ["ja", ["ja", "事例を見る", "事例"]], ["zh", ["zh-CN", "查看案例", "项目"]], ["id", ["id", "Lihat Studi Kasus", "Proyek"]]]);
-  for (const [language, [htmlLanguage, translatedText, tabLabel]] of expected) {
-    const response = await request("/", { session: `site-language=${language}` });
-    assert.equal(response.status, 200);
-    const html = await response.text();
-    assert.match(html, new RegExp(`<html lang="${htmlLanguage}"(?:\\s|>)`), `document language for ${language}`);
-    assert.ok(html.includes(translatedText), `translated text for ${language}`);
-    assert.ok(html.includes("mobile-tab-bar"), "mobile navigation renders");
-    assert.ok(html.includes(tabLabel), `mobile tab translation for ${language}`);
-  }
+test("storybook portfolio renders editorial Bahasa Indonesia experience", async () => {
+  const response = await request("/", { session: "" });
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<html lang="id"(?:\s|>)/, "document language is Indonesian");
+  assert.ok(html.includes("Jelajahi Perjalanan Saya"), "hero CTA renders");
+  assert.ok(html.includes("The Journey"), "storybook concept title renders");
+  assert.ok(html.includes("Keahlian Teknis"), "technical skills section renders");
 });
 test("unauthenticated save and cross-origin login are blocked", async () => {
   assert.equal((await request("/api/admin/content", { method: "PUT", body: document, session: "" })).status, 401);

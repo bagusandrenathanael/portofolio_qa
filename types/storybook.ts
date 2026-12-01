@@ -1,0 +1,44 @@
+export type StoryPageType =
+  | "cover"
+  | "chapter-opener"
+  | "experience-detail"
+  | "project-detail"
+  | "project-visual"
+  | "chapter-closing"
+  | "epilogue";
+
+export interface StoryPageContent {
+  eyebrow?: string;
+  sectionName: string;
+  quote?: string;
+  paragraphs?: string[];
+  highlights?: string[];
+  calloutTitle?: string;
+  calloutBody?: string;
+  closingTransition?: string;
+  nextChapterHint?: string;
+  goals?: { title: string; description: string }[];
+}
+
+export interface Chapter {
+  id: string;
+  chapterNumber: string;
+  chapterLabel: string;
+  title: string;
+  subtitle: string;
+  period: string;
+  type: StoryPageType;
+  experienceId?: string;
+  projectId?: string;
+  pageContent: StoryPageContent;
+  pageOrder: number;
+}
+
+export interface ChapterIndexEntry {
+  id: string;
+  chapterNumber: string;
+  title: string;
+  subtitle: string;
+  period: string;
+  startPage: number;
+}

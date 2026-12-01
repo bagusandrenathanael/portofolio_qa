@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useSyncExternalStore } from "react";
-import { AlertCircle, Music, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import { AlertCircle, Music, Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
 import {
   CHAPTER_MUSIC_MAP,
   resolveMusicKeyForChapter,
@@ -18,8 +18,11 @@ interface MusicControllerProps {
 const SERVER_SNAPSHOT: AudioManagerState = {
   currentTrack: CHAPTER_MUSIC_MAP.opening,
   isPlaying: false,
+  isPaused: false,
+  isStopped: true,
   isMuted: false,
-  volume: 0.45,
+  volume: 0.65,
+  awaitingUnlock: false,
   hasUserActivated: false,
   isTransitioning: false,
   error: null,
@@ -28,9 +31,10 @@ const SERVER_SNAPSHOT: AudioManagerState = {
 /**
  * Minimalist Pure White × Neon Cyan Global Chapter BGM Controller.
  * Connected to the single global `audioManager` singleton.
- * - Never autoplays before explicit Play click.
+ * - Auto-plays on initial load (with automatic first-gesture unlock if Chrome defers autoplay).
+ * - Dedicated Pause / Resume and Stop controls + Mute/Unmute + Volume slider.
  * - Switches track smoothly with fade-out/fade-in when chapter changes while active.
- * - Preserves Pause, Mute, and Volume across chapter navigation.
+ * - Preserves Pause, Stop, Mute, and Volume across chapter navigation.
  */
 export default function MusicController({
   currentChapter,
@@ -48,34 +52,73 @@ export default function MusicController({
     : undefined;
 
   useEffect(() => {
+    audioManager.initAutoplay();
+  }, []);
+
+  useEffect(() => {
     audioManager.setChapter(activeKey, nextKey);
   }, [activeKey, nextKey]);
 
   const isAudible = audioState.isPlaying && !audioState.isMuted && audioState.volume > 0;
   const volumePercent = Math.round((audioState.isMuted ? 0 : audioState.volume) * 100);
 
+  const statusText = audioState.isPlaying
+    ? audioState.isMuted
+      ? "Muted"
+      : "Now Playing"
+    : audioState.isPaused
+      ? "Paused"
+      : audioState.awaitingUnlock
+        ? "Auto-Play Siap · Klik layar / Play"
+        : "Stopped";
+
+  const playButtonLabel = audioState.isPlaying
+    ? "Jeda musik latar"
+    : audioState.isPaused
+      ? "Lanjutkan musik latar"
+      : "Putar musik latar";
+
+  const playButtonShortText = audioState.isPlaying
+    ? "Pause"
+    : audioState.isPaused
+      ? "Resume"
+      : "Play";
+
   return (
     <section
       aria-label="Pengontrol musik latar buku portofolio"
       data-testid="bgm-controller"
-      className="relative z-30 mt-3 w-full"
+      className="relative z-30 mb-3 w-full"
     >
-      <div className="card-3d flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-4">
-        {/* Left: Play/Pause + Audio Visualizer + Track & Chapter Indicator */}
-        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+      <div className="card-3d flex flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2">
+        {/* Top Row (Mobile) / Left (Desktop): Play/Resume/Pause + Stop + Equalizer + Track & Chapter Indicator */}
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
             type="button"
             data-testid="bgm-play-btn"
             onClick={() => void audioManager.togglePlay()}
-            aria-label={audioState.isPlaying ? "Jeda musik latar" : "Putar musik latar"}
+            aria-label={playButtonLabel}
             aria-pressed={audioState.isPlaying}
-            className="btn-3d-primary h-9 w-9 shrink-0 rounded-full p-0"
+            className="btn-3d-primary h-8 shrink-0 rounded-full px-3 font-sans text-[11px] font-bold"
           >
             {audioState.isPlaying ? (
-              <Pause className="h-4 w-4 text-[#171717]" />
+              <Pause className="h-3.5 w-3.5 text-[#171717]" />
             ) : (
-              <Play className="ml-0.5 h-4 w-4 text-[#171717]" />
+              <Play className="h-3.5 w-3.5 text-[#171717]" />
             )}
+            <span>{playButtonShortText}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="bgm-stop-btn"
+            onClick={() => audioManager.stop()}
+            disabled={audioState.isStopped && !audioState.isPlaying && !audioState.isPaused}
+            aria-label="Hentikan musik latar"
+            title="Stop musik"
+            className="btn-3d-secondary h-8 w-8 shrink-0 rounded-full p-0"
+          >
+            <Square className="h-3 w-3 fill-current text-[#171717]" />
           </button>
 
           {/* Subtle Equalizer Visualization */}
@@ -108,19 +151,18 @@ export default function MusicController({
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex items-center gap-1.5">
               <span
                 data-testid="bgm-chapter-label"
-                className="rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-[#171717]"
+                className="shrink-0 whitespace-nowrap rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-[#171717]"
               >
                 {audioState.currentTrack.chapterLabel}
               </span>
-              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.08em] text-[#737373]">
-                {audioState.isPlaying
-                  ? audioState.isMuted
-                    ? "Muted"
-                    : "Now Playing"
-                  : "Ambient BGM"}
+              <span
+                data-testid="bgm-status-label"
+                className="truncate font-sans text-[10px] font-semibold uppercase tracking-[0.06em] text-[#737373]"
+              >
+                {statusText}
               </span>
             </div>
             <p
@@ -132,8 +174,8 @@ export default function MusicController({
           </div>
         </div>
 
-        {/* Right: Mute / Unmute + Volume Slider */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Bottom Row (Mobile) / Right (Desktop): Mute / Unmute + Volume Slider */}
+        <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[#EEEEEE] pt-2 sm:justify-end sm:border-t-0 sm:pt-0">
           <button
             type="button"
             data-testid="bgm-mute-btn"
@@ -149,7 +191,7 @@ export default function MusicController({
             )}
           </button>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-1 items-center gap-2 sm:flex-initial">
             <input
               type="range"
               min={0}
@@ -162,11 +204,11 @@ export default function MusicController({
                 const pct = Number(e.target.value);
                 audioManager.setVolume(pct / 100);
               }}
-              className="bgm-range h-1.5 w-20 cursor-pointer rounded-full bg-[#EEEEEE] sm:w-24"
+              className="bgm-range h-1.5 flex-1 cursor-pointer rounded-full bg-[#EEEEEE] sm:w-24 sm:flex-initial"
             />
             <span
               data-testid="bgm-volume-value"
-              className="w-8 text-right font-sans text-[11px] font-semibold tabular-nums text-[#525252]"
+              className="w-8 shrink-0 text-right font-sans text-[11px] font-semibold tabular-nums text-[#525252]"
             >
               {volumePercent}%
             </span>
@@ -174,12 +216,12 @@ export default function MusicController({
         </div>
       </div>
 
-      {/* Graceful Error Fallback (never blocks reading or navigation) */}
+      {/* Graceful Error Fallback */}
       {audioState.error && (
         <p
           role="status"
           data-testid="bgm-error-fallback"
-          className="mt-1.5 flex items-center gap-1.5 px-2 font-sans text-[11px] font-medium text-[#525252]"
+          className="mt-1 flex items-center gap-1.5 px-2 font-sans text-[11px] font-medium text-[#525252]"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
           <span>{audioState.error}</span>

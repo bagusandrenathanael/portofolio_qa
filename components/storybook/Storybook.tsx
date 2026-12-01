@@ -123,8 +123,8 @@ export default function Storybook({
         // Desktop (1280x720, 1366x768, 1440x900, 1600x900, 1920x1080)
         const maxBookW = isFullscreen ? 860 : 820;
         width = Math.max(660, Math.min(stageWidth - 48, maxBookW));
-        const verticalChrome = isFullscreen ? 148 : 206;
-        height = Math.max(500, Math.min(vh - verticalChrome, isFullscreen ? 760 : 680));
+        const verticalChrome = isFullscreen ? 196 : 254;
+        height = Math.max(480, Math.min(vh - verticalChrome, isFullscreen ? 720 : 640));
       }
 
       setBookSize((prev) =>
@@ -467,11 +467,19 @@ export default function Storybook({
       </header>
 
       {/* Main Full-Book Reading Desk */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-3 py-4 sm:px-6 sm:py-6">
+      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-3 py-3 sm:px-6 sm:py-4">
+        {/* Global Chapter BGM Controller — immediately visible above the book */}
+        <div className="relative z-30 w-full" style={{ maxWidth: Math.max(bookSize.width + 14, 300) }}>
+          <MusicController
+            currentChapter={chapters[currentPage]}
+            nextChapter={chapters[currentPage + 1]}
+          />
+        </div>
+
         {/* Single-Page Realistic 3D White Book Stage (z-10, isolated below z-30 nav controls) */}
         <div
           ref={stageRef}
-          className="relative z-10 flex w-full flex-col items-center justify-center pt-2"
+          className="relative z-10 flex w-full flex-col items-center justify-center pt-1"
         >
           <FlipBookCanvas
             key={flipKey}
@@ -507,7 +515,7 @@ export default function Storybook({
           />
         </div>
 
-        {/* Bottom Book Pagination, Progress Bar & Global Chapter BGM Controller (z-30) */}
+        {/* Bottom Book Pagination & Progress Bar (z-30, NEVER blocked by flipbook shadows!) */}
         <div className="relative z-30 w-full" style={{ maxWidth: Math.max(bookSize.width + 14, 300) }}>
           <BookNavigation
             currentPage={currentPage}
@@ -515,10 +523,6 @@ export default function Storybook({
             isFlipping={isFlipping}
             onPrev={handlePrev}
             onNext={handleNext}
-          />
-          <MusicController
-            currentChapter={chapters[currentPage]}
-            nextChapter={chapters[currentPage + 1]}
           />
         </div>
       </main>

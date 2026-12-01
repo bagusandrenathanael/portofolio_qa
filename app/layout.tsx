@@ -1,51 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { getPortfolioContent } from "../lib/portfolio-store";
+import { profileData } from "@/data/profile";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const content = await getPortfolioContent();
-  const settings = content.siteSettings;
-  const configuredPhoto = content.profile.photoUrl.trim();
-  const isIllustration =
-    /^\/(?:andre-avatar(?:-manga)?\.(?:png|jpe?g)|andre-favicon\.svg|favicon\.svg)$/i.test(
-      configuredPhoto,
-    );
-  const favicon =
-    /^(https:\/\/|\/(?!\/)|data:image\/(?:png|jpeg|webp);base64,)/i.test(
-      configuredPhoto,
-    ) && !isIllustration
-      ? configuredPhoto
-      : "/andre-id-photo.png";
+export const metadata: Metadata = {
+  title: `${profileData.name} — ${profileData.professionalTitle} | The Journey`,
+  description:
+    "The Journey — Anime Manga Storybook Portfolio. Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.",
+  icons: {
+    icon: profileData.profileImage,
+    shortcut: profileData.profileImage,
+    apple: profileData.profileImage,
+  },
+};
 
-  return {
-    title:
-      settings.seoTitle ||
-      "The Journey — Bagus Andre Nathanael | Software Quality Assurance Engineer",
-    description:
-      settings.seoDescription ||
-      "The Journey — A Career Storybook. Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.",
-    icons: { icon: favicon, shortcut: favicon, apple: favicon },
-  };
-}
+export const viewport: Viewport = {
+  themeColor: "#FFFFFF",
+};
 
-export async function generateViewport(): Promise<Viewport> {
-  return { themeColor: "#FFFFFF" };
-}
-
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const content = await getPortfolioContent();
-
   return (
     <html
       lang="id"
       className="scroll-smooth"
       style={
         {
-          "--site-theme": content.siteSettings.themeColor || "#2563EB",
+          "--site-theme": "#2563EB",
           "--font-playfair": '"Playfair Display", Georgia, Cambria, serif',
           "--font-jakarta":
             '"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif',

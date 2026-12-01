@@ -1,4 +1,4 @@
-import type { Education, Profile } from "@/types/portfolio";
+import type { Profile } from "@/types/portfolio";
 
 export const profileData: Profile = {
   name: "Bagus Andre Nathanael",
@@ -24,28 +24,12 @@ export const profileData: Profile = {
     "Kolaborasi Lintas Tim Berbasis Kualitas",
   ],
   profileImage: "/andre-id-photo.png",
+  heroCharacterImage: "/assets/storybook/characters/01_hero_character.png",
+  contactCharacterImage: "/assets/storybook/characters/08_contact.png",
   email: "bagusandrenathanael@gmail.com",
   linkedin: "https://linkedin.com/in/bagusandrenathanael",
   github: "https://github.com/bagusandrenathanael",
   location: "Jakarta Barat, Indonesia",
   openToWork: true,
   cvUrl: "/Andre-Nathanael-CV.pdf",
-};
-
-export const educationData: Education = {
-  id: "unisbank-2023",
-  degree: "S1 Sistem Informasi",
-  institution: "Universitas Stikubank Semarang",
-  graduationYear: "2023",
-  period: "2019 – 2023",
-  description:
-    "Menyelesaikan pendidikan sarjana di bidang Sistem Informasi yang membentuk fondasi kuat dalam analisis proses bisnis, basis data, siklus pengembangan perangkat lunak, serta pemecahan masalah secara sistematis.",
-  highlights: [
-    "Mempelajari analisis kebutuhan sistem, perancangan alur bisnis, dan pengelolaan basis data relasional.",
-    "Memahami siklus hidup pengembangan perangkat lunak (SDLC) sebagai pijakan penting dalam penjaminan mutu.",
-    "Melatih ketelitian analitis dan komunikasi teknis yang menjadi bekal utama saat memasuki dunia industri.",
-  ],
-  transitionStory:
-    "Kelulusan pada tahun 2023 menjadi titik awal transisi dari ruang kelas menuju sistem produksi nyata. Pemahaman menyeluruh mengenai bagaimana bisnis, data, dan aplikasi saling terhubung membuka jalan menuju peran profesional pertama di dunia teknologi enterprise.",
-  logo: "/unisb-logo.png",
 };

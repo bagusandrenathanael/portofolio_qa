@@ -1,5 +1,10 @@
 import type { Experience } from "@/types/portfolio";
 
+/**
+ * Pengelolaan riwayat pengalaman kerja melalui source code.
+ * Ubah atau tambahkan entri baru secara langsung di array ini.
+ * Catatan: Hanya masukkan pengalaman yang tanggal & detailnya sudah terkonfirmasi.
+ */
 export const experiencesData: Experience[] = [
   {
     id: "metrodata",
@@ -27,6 +32,7 @@ export const experiencesData: Experience[] = [
       "Memahami betapa krusialnya keandalan sistem di balik layar sebelum layanan dapat dirasakan oleh pengguna akhir.",
       "Membiasakan disiplin dokumentasi insiden, verifikasi langkah demi langkah, dan ketelitian membaca log sistem.",
     ],
+    characterImage: "/assets/storybook/characters/04_experience_team.png",
   },
   {
     id: "ideaco",
@@ -60,6 +66,7 @@ export const experiencesData: Experience[] = [
       "Kualitas perangkat lunak bukan hanya terlihat di antarmuka, tetapi juga tercermin dari integritas data di basis data.",
       "Pengujian terstruktur membantu mengurangi risiko kesalahan data pada sistem keuangan dengan tingkat ketergantungan tinggi.",
     ],
+    characterImage: "/assets/storybook/characters/05_qa_testing.png",
   },
   {
     id: "nexsoft",
@@ -102,6 +109,7 @@ export const experiencesData: Experience[] = [
       "Keterlacakan antara FSD, test case, dan defect report mempercepat koordinasi antara QA, developer, dan tim bisnis.",
       "Kombinasi pengujian manual yang tajam dan otomasi terarah menjaga stabilitas aplikasi enterprise yang terus berkembang.",
     ],
+    characterImage: "/assets/storybook/characters/05_qa_testing.png",
   },
   {
     id: "pgi",
@@ -109,10 +117,8 @@ export const experiencesData: Experience[] = [
     companyLogo: "/pusat-gadai-logo.png",
     position: "Software Quality Assurance Engineer",
     startDate: "April 2025",
-    endDate: "November 2026",
-    periodLabel: "April 2025 – November 2026*",
-    periodConfirmationNote:
-      "Catatan: Periode akhir riwayat pekerjaan ini ditandai untuk konfirmasi pembaruan riwayat terbaru.",
+    endDate: "Sekarang",
+    periodLabel: "April 2025 – Sekarang",
     location: "Jakarta, Indonesia",
     companyIntro:
       "Perusahaan layanan keuangan dan gadai berskala nasional dengan ekosistem aplikasi operasional web serta aplikasi mobile bagi nasabah.",
@@ -153,28 +159,19 @@ export const experiencesData: Experience[] = [
       "Menjaga kualitas pada produk lintas web dan mobile menuntut konsistensi skenario bisnis dari sisi antarmuka hingga backend.",
       "Otomasi Playwright dengan arsitektur Page Object Model membuat pemeriksaan regression lebih stabil, bersih, dan mudah dikembangkan.",
     ],
-  },
-  {
-    id: "reddog",
-    company: "PT Bighot Restaurant Indonesia (REDDOG)",
-    position: "Software Quality Assurance Engineer Specialist",
-    startDate: "Menunggu konfirmasi",
-    endDate: "Menunggu konfirmasi",
-    periodLabel: "Periode menunggu konfirmasi",
-    periodConfirmationNote:
-      "Tanggal pekerjaan dan posisi kronologis akan dikonfirmasi terlebih dahulu sebelum dipublikasikan secara penuh.",
-    location: "Indonesia",
-    companyIntro:
-      "Pengalaman tambahan sebagai Software Quality Assurance Engineer Specialist.",
-    description:
-      "Catatan pengalaman tambahan yang disiapkan dalam arsip perjalanan karier. Detail periode, kronologi, serta ruang lingkup proyek akan dilengkapi setelah konfirmasi data final agar seluruh informasi portofolio tetap akurat dan faktual.",
-    responsibilities: [
-      "Detail tanggung jawab spesifik akan diperbarui setelah konfirmasi riwayat pekerjaan melalui CMS.",
-    ],
-    tools: ["Manual Testing", "Automation Testing", "API Testing"],
-    projectIds: [],
-    images: [],
-    learnings: [],
-    isAdditionalUnconfirmed: true,
+    characterImage: "/assets/storybook/characters/04_experience_team.png",
   },
 ];
+
+/*
+ * Template Pengalaman Tambahan (Tambahkan ke experiencesData setelah tanggal & kronologi terkonfirmasi):
+ * {
+ *   id: "reddog",
+ *   company: "PT Bighot Restaurant Indonesia (REDDOG)",
+ *   position: "Software Quality Assurance Engineer Specialist",
+ *   startDate: "...",
+ *   endDate: "...",
+ *   periodLabel: "...",
+ *   ...
+ * }
+ */

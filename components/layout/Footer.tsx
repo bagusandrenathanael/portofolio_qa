@@ -1,4 +1,4 @@
-import { ArrowUp, Settings } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import type { Profile } from "@/types/portfolio";
 
 interface FooterProps {
@@ -35,13 +35,6 @@ export default function Footer({ profile }: FooterProps) {
               className="transition-colors hover:text-[#2563EB]"
             >
               Buka Buku Perjalanan
-            </a>
-            <a
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#DED8CC] bg-[#F7F4ED] px-3.5 py-1.5 text-[#252525] transition-colors hover:border-[#2563EB] hover:text-[#2563EB]"
-            >
-              <Settings className="h-3.5 w-3.5" />
-              <span>Kelola CMS</span>
             </a>
           </div>
         </div>

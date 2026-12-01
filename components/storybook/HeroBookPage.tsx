@@ -19,48 +19,64 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
       <BookPage
         ref={ref}
         chapterNumber="BERANDA"
-        sectionName="The Journey — A Career Storybook"
+        sectionName="The Journey — Anime Manga Storybook"
         period="Edisi Editorial"
         authorName={profile.name}
         pageNumber={pageNumber}
         totalPages={totalPages}
         density="hard"
       >
-        <div className="grid h-full items-center gap-6 lg:grid-cols-12">
-          {/* Left: Editorial Hero Typography & CTAs */}
-          <div className="lg:col-span-7">
-            <div className="mb-4 inline-flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#EAF1FC] px-3 py-1 font-sans text-[11px] font-semibold text-[#173B70]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
-                {profile.professionalTitle}
-              </span>
-              {profile.location && (
-                <span className="inline-flex items-center gap-1 font-sans text-[11px] text-[#697386]">
-                  <MapPin className="h-3 w-3 text-[#2563EB]" />
-                  {profile.location}
+        <div className="grid h-full items-center gap-5 lg:grid-cols-12">
+          {/* Left: Editorial Hero Copy + Supporting Anime Hero Companion + Existing CTAs */}
+          <div className="flex flex-col justify-between gap-4 lg:col-span-7">
+            <div>
+              <div className="mb-3 inline-flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#173B70]/15 bg-[#EAF1FC] px-3 py-1 font-sans text-[10px] font-semibold text-[#173B70]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                  {profile.professionalTitle}
                 </span>
-              )}
+                {profile.location && (
+                  <span className="inline-flex items-center gap-1 font-sans text-[10px] text-[#697386]">
+                    <MapPin className="h-3 w-3 text-[#2563EB]" />
+                    {profile.location}
+                  </span>
+                )}
+              </div>
+
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.22em] text-[#697386]">
+                {profile.name}
+              </p>
+
+              <h1 className="mt-1.5 font-serif text-2xl font-medium leading-[1.15] tracking-tight text-[#172033] sm:text-[1.95rem]">
+                {profile.headline}
+              </h1>
+
+              {/* Balanced Manga Editorial Companion Row: Quote + 01_hero_character.png */}
+              <div className="mt-3.5 flex items-center gap-3.5 rounded-xl border border-[#173B70]/15 bg-white p-3 shadow-xs">
+                <div className="h-24 w-28 shrink-0 overflow-hidden sm:h-28 sm:w-32">
+                  <img
+                    src={profile.heroCharacterImage}
+                    alt={`Ilustrasi karakter anime ${profile.name}`}
+                    className="h-full w-full object-contain object-bottom"
+                  />
+                </div>
+                <div className="min-w-0 flex-1 border-l border-[#E5E7EB] pl-3">
+                  <span className="inline-block rounded-full bg-[#EAF1FC] px-2 py-0.5 font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-[#173B70]">
+                    Prolog Karier
+                  </span>
+                  <p className="mt-1.5 font-serif text-xs italic leading-relaxed text-[#172033] sm:text-[13px]">
+                    “Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.”
+                  </p>
+                  <p className="mt-1 font-sans text-[11px] leading-relaxed text-[#697386] line-clamp-3">
+                    {profile.introduction}
+                  </p>
+                </div>
+              </div>
             </div>
 
-            <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-[#697386]">
-              {profile.name}
-            </p>
-
-            <h1 className="mt-2 font-serif text-2xl font-medium leading-[1.15] tracking-tight text-[#172033] sm:text-3xl lg:text-[2.15rem]">
-              {profile.headline}
-            </h1>
-
-            <p className="mt-3 border-l-2 border-[#2563EB] pl-3.5 font-serif text-sm italic leading-relaxed text-[#173B70]">
-              “Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.”
-            </p>
-
-            <p className="mt-3 font-sans text-xs leading-[1.75] text-[#697386] sm:text-[13px]">
-              {profile.introduction}
-            </p>
-
-            {/* Interactive Buttons — stopPropagation so clicking never triggers unintended flip drag */}
+            {/* Existing CTAs preserved */}
             <div
-              className="mt-5 flex flex-wrap items-center gap-2.5"
+              className="flex flex-wrap items-center gap-2.5"
               onMouseDown={(e) => e.stopPropagation()}
               onPointerDown={(e) => e.stopPropagation()}
               onTouchStart={(e) => e.stopPropagation()}
@@ -99,14 +115,14 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
             </div>
           </div>
 
-          {/* Right: Interactive 3D Member ID Card preserved intact! */}
+          {/* Right: Unobstructed Interactive 3D Profile ID Card (Priority #1 Preserved!) */}
           <div
             className="lg:col-span-5"
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
           >
-            <div className="hero-city hero-id-card-stage rounded-2xl border border-[#E5E7EB] bg-[#FAFAF8] shadow-xs">
+            <div className="hero-city hero-id-card-stage rounded-2xl border border-[#173B70]/15 bg-[#FAFAF8] shadow-[0_14px_34px_-16px_rgba(23,59,112,0.18)]">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 rounded-2xl opacity-50"
@@ -116,10 +132,11 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                   backgroundSize: "24px 24px",
                 }}
               />
-              <div className="pointer-events-none absolute left-3.5 top-3 z-10 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#697386]">
-                ID Card 3D
+              <div className="pointer-events-none absolute left-3.5 top-3 z-10 flex items-center gap-1.5 font-sans text-[9px] font-semibold uppercase tracking-[0.18em] text-[#173B70]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
+                <span>Profile ID Card</span>
               </div>
-              <div className="pointer-events-none absolute right-3.5 top-3 z-10 font-serif text-[10px] italic text-[#173B70]">
+              <div className="pointer-events-none absolute right-3.5 top-3 z-10 font-serif text-[10px] italic text-[#697386]">
                 The Journey
               </div>
 
@@ -130,7 +147,7 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 openToWork={profile.openToWork ?? true}
                 openLabel="TERSEDIA UNTUK PELUANG"
                 photoUrl={profile.profileImage}
-                hintTitle="Tarik & Putar Kartu ID 3D"
+                hintTitle="Tarik & Putar ID Card 3D"
                 hintBody="Seret kartu untuk interaksi pegas"
               />
             </div>

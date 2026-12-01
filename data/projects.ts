@@ -1,5 +1,9 @@
 import type { Project } from "@/types/portfolio";
 
+/**
+ * Pengelolaan dokumentasi proyek melalui source code.
+ * Setiap proyek dapat dihubungkan ke perusahaan melalui companyId.
+ */
 export const projectsData: Project[] = [
   {
     id: "pugindo-web-app",
@@ -62,6 +66,8 @@ export const projectsData: Project[] = [
       "Memperkuat keterlacakan kasus uji serta menghadirkan skrip Playwright POM yang dapat digunakan ulang pada siklus rilis berikutnya.",
     learnings:
       "Menggabungkan kejelian pengujian eksploratori manual dengan stabilitas otomasi POM menghasilkan umpan balik kualitas yang lebih cepat bagi tim pengembang.",
+    characterImage: "/assets/storybook/characters/06_project_documentation.png",
+    qaCharacterImage: "/assets/storybook/characters/05_qa_testing.png",
   },
   {
     id: "gaol-mobile",
@@ -124,6 +130,8 @@ export const projectsData: Project[] = [
       "Memberikan bukti pengujian yang lebih lengkap dari sisi UI mobile hingga respons layanan backend sebelum rilis produksi.",
     learnings:
       "Pengujian aplikasi mobile yang matang tidak cukup hanya memeriksa tampilan layar, tetapi juga perilaku API dan ketahanan layanan di belakangnya.",
+    characterImage: "/assets/storybook/characters/06_project_documentation.png",
+    qaCharacterImage: "/assets/storybook/characters/05_qa_testing.png",
   },
   {
     id: "nd6-nexchief",
@@ -187,6 +195,8 @@ export const projectsData: Project[] = [
       "Mempercepat penelusuran akar masalah melalui kombinasi bukti UI, payload API, log JBoss, dan hasil query SQL.",
     learnings:
       "Membaca spesifikasi fungsional secara mendalam dan memvalidasi langsung ke lapisan database membuat kualitas temuan QA jauh lebih bernilai bagi developer.",
+    characterImage: "/assets/storybook/characters/06_project_documentation.png",
+    qaCharacterImage: "/assets/storybook/characters/05_qa_testing.png",
   },
   {
     id: "maverick-ods",
@@ -248,5 +258,7 @@ export const projectsData: Project[] = [
       "Meningkatkan keyakinan terhadap akurasi data operasional melalui pengecekan rekonsiliasi SQL yang sistematis.",
     learnings:
       "Presisi pada lapisan data adalah fondasi kepercayaan sistem perbankan; pengujian berbasis SQL memberi bukti objektif yang tak terbantahkan.",
+    characterImage: "/assets/storybook/characters/06_project_documentation.png",
+    qaCharacterImage: "/assets/storybook/characters/05_qa_testing.png",
   },
 ];

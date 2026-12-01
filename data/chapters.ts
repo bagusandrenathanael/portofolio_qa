@@ -1,7 +1,7 @@
 import type { Chapter } from "@/types/storybook";
 
 export const baseChapters: Chapter[] = [
-  // SAMPUL BUKU
+  // SAMPUL BUKU KARIER
   {
     id: "cover",
     chapterNumber: "SAMPUL",
@@ -11,7 +11,7 @@ export const baseChapters: Chapter[] = [
     period: "2023 – Sekarang",
     type: "cover",
     pageContent: {
-      eyebrow: "THE JOURNEY — A CAREER STORYBOOK",
+      eyebrow: "THE JOURNEY — ANIME MANGA STORYBOOK",
       sectionName: "Sampul Buku",
       quote: "Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.",
     },
@@ -34,7 +34,7 @@ export const baseChapters: Chapter[] = [
         "Setiap langkah besar di dunia profesional selalu berawal dari rasa ingin tahu dan dasar keilmuan yang kokoh.",
       paragraphs: [
         "Perjalanan profesional ini dimulai dari penyelesaian pendidikan S1 Sistem Informasi di Universitas Stikubank Semarang pada tahun 2023.",
-        "Di bangku kuliah, saya tidak hanya mempelajari teknologi sebagai kode semata, tetapi memahami bagaimana sistem informasi melayani proses bisnis, menjaga ketepatan data, dan memudahkan manusia dalam mengambil keputusan.",
+        "Di bangku kuliah, saya mempelajari bagaimana sistem informasi melayani proses bisnis, menjaga ketepatan data, dan membantu organisasi mengambil keputusan secara akurat.",
       ],
       calloutTitle: "Universitas Stikubank Semarang",
       calloutBody: "S1 Sistem Informasi · Tahun Kelulusan 2023",
@@ -54,7 +54,7 @@ export const baseChapters: Chapter[] = [
       sectionName: "Pembelajaran & Transisi",
       paragraphs: [
         "Pemahaman terhadap siklus hidup pengembangan perangkat lunak (SDLC), perancangan basis data relasional, serta analisis alur bisnis menjadi modal utama ketika melangkah ke dunia industri.",
-        "Transisi dari akademis ke profesional mengajarkan satu hal penting: perangkat lunak yang baik tidak selesai saat kode berhasil dijalankan, melainkan saat sistem benar-benar andal di tangan pengguna.",
+        "Transisi dari akademis ke profesional mengajarkan satu prinsip penting: perangkat lunak yang baik tidak selesai saat kode berjalan, melainkan saat sistem benar-benar andal di tangan pengguna.",
       ],
       highlights: [
         "Analisis kebutuhan sistem dan pemetaan proses bisnis yang terstruktur.",
@@ -163,7 +163,7 @@ export const baseChapters: Chapter[] = [
         "Mengubah dokumen spesifikasi yang kompleks menjadi skenario pengujian yang jelas adalah seni menjaga kualitas produk.",
       paragraphs: [
         "Di PT Paramadaksa Teknologi Nusantara (nexSoft), saya memfokuskan langkah sepenuhnya sebagai Software Quality Assurance Engineer.",
-        "Tantangan utamanya adalah mengawal kualitas aplikasi Distribution Management System enterprise yang digunakan secara luas, dengan menyeimbangkan pengujian manual, validasi teknis, dan otomasi.",
+        "Tantangan utamanya adalah mengawal kualitas aplikasi Distribution Management System enterprise dengan menyeimbangkan pengujian manual, validasi teknis, dan otomasi.",
       ],
     },
     pageOrder: 7,
@@ -185,14 +185,14 @@ export const baseChapters: Chapter[] = [
     pageOrder: 8,
   },
 
-  // BAB 05 — ENTERPRISE QUALITY ENGINEERING (PGI + Catatan Tambahan REDDOG)
+  // BAB 05 — ENTERPRISE QUALITY ENGINEERING (PGI)
   {
     id: "bab-05-opener",
     chapterNumber: "BAB 05",
     chapterLabel: "Enterprise Quality Engineering",
     title: "Enterprise Quality Engineering",
     subtitle: "Web, Mobile Android & iOS, API, dan Otomasi Modern",
-    period: "April 2025 – November 2026*",
+    period: "April 2025 – Sekarang",
     type: "chapter-opener",
     experienceId: "pgi",
     pageContent: {
@@ -213,31 +213,15 @@ export const baseChapters: Chapter[] = [
     chapterLabel: "Enterprise Quality Engineering",
     title: "Software Quality Assurance Engineer",
     subtitle: "PT Pusat Gadai Indonesia (PGI)",
-    period: "April 2025 – November 2026*",
+    period: "April 2025 – Sekarang",
     type: "experience-detail",
     experienceId: "pgi",
     pageContent: {
       eyebrow: "BAB 05 · DETAIL PENGALAMAN",
       sectionName: "Cakupan QA Lintas Platform",
-      nextChapterHint: "Dilanjutkan dengan Catatan Pengalaman Tambahan & Bab 06",
-    },
-    pageOrder: 10,
-  },
-  {
-    id: "bab-05-additional",
-    chapterNumber: "BAB 05",
-    chapterLabel: "Pengalaman Tambahan",
-    title: "Catatan Pengalaman Tambahan",
-    subtitle: "PT Bighot Restaurant Indonesia (REDDOG)",
-    period: "Menunggu Konfirmasi Kronologis",
-    type: "experience-detail",
-    experienceId: "reddog",
-    pageContent: {
-      eyebrow: "CATATAN PENGALAMAN TAMBAHAN",
-      sectionName: "Arsip Menunggu Konfirmasi",
       nextChapterHint: "Berlanjut ke Bab 06 — Dokumentasi Proyek",
     },
-    pageOrder: 11,
+    pageOrder: 10,
   },
 
   // BAB 06 — DOKUMENTASI PROYEK
@@ -256,7 +240,7 @@ export const baseChapters: Chapter[] = [
         "Setiap proyek meninggalkan jejak pembelajaran — mulai dari memahami risiko bisnis hingga memverifikasi perbaikan dengan bukti nyata.",
       paragraphs: [
         "Bab ini mendokumentasikan proyek-proyek nyata yang pernah saya tangani secara terstruktur: konteks bisnis, tujuan pengujian, ruang lingkup, skenario positif dan negatif, teknologi, serta pembelajaran yang diperoleh.",
-        "Demi menghormati kerahasiaan data perusahaan, seluruh visual telah disanitasi dan informasi internal sensitif seperti kredensial, data pelanggan, maupun URL internal tidak ditampilkan.",
+        "Seluruh visual telah disanitasi dan informasi internal sensitif seperti kredensial, data pelanggan, maupun URL internal tidak ditampilkan.",
       ],
       highlights: [
         "Pugindo Web App — PT Pusat Gadai Indonesia (PGI)",
@@ -265,11 +249,8 @@ export const baseChapters: Chapter[] = [
         "Maverick Operational Data Store — Ideaco – BNI",
       ],
     },
-    pageOrder: 12,
+    pageOrder: 11,
   },
-
-  // Project pages will be dynamically generated in lib/storybook-utils.ts right after pageOrder 12,
-  // followed by BAB 07 — LANGKAH SELANJUTNYA at the end!
 ];
 
 export const epilogueChapter: Chapter = {
@@ -287,7 +268,7 @@ export const epilogueChapter: Chapter = {
       "Kualitas bukan hanya tentang menemukan kesalahan, tetapi tentang membangun kepercayaan dalam setiap proses pengembangan perangkat lunak.",
     paragraphs: [
       "Perjalanan ini terus berlanjut. Dari fondasi akademis, keandalan infrastruktur, validasi data perbankan, hingga pengujian lintas platform web dan mobile, setiap bab memperkuat komitmen saya pada rekayasa kualitas perangkat lunak.",
-      "Ke depan, saya terus mengasah keahlian di bidang Software Quality Engineering, arsitektur Automation Testing yang mudah dirawat, serta integrasi pengujian berkelanjutan agar tim produk dapat merilis fitur dengan lebih cepat dan percaya diri.",
+      "Ke depan, saya terus mengasah keahlian di bidang Software Quality Engineering, arsitektur Automation Testing yang mudah dirawat, serta integrasi pengujian berkelanjutan.",
     ],
     goals: [
       {

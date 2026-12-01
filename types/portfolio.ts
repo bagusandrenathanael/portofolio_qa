@@ -8,6 +8,8 @@ export interface Profile {
   expertiseFocus: string[];
   professionalInterests: string[];
   profileImage: string;
+  heroCharacterImage: string;
+  contactCharacterImage: string;
   email: string;
   linkedin: string;
   github: string;
@@ -27,6 +29,7 @@ export interface Education {
   highlights: string[];
   transitionStory: string;
   logo?: string;
+  characterImage: string;
 }
 
 export interface SkillCategory {
@@ -59,7 +62,7 @@ export interface Experience {
   projectIds: string[];
   images: MediaAsset[];
   learnings: string[];
-  isAdditionalUnconfirmed?: boolean;
+  characterImage: string;
 }
 
 export interface Project {
@@ -82,6 +85,8 @@ export interface Project {
   defectsFound?: string;
   improvements: string;
   learnings: string;
+  characterImage: string;
+  qaCharacterImage: string;
   demoUrl?: string;
   repoUrl?: string;
 }

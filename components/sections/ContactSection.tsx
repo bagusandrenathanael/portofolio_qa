@@ -15,46 +15,33 @@ export default function ContactSection({ profile }: ContactSectionProps) {
     null,
   );
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSending(true);
     setFeedback(null);
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const body = {
-      name: String(formData.get("name") || ""),
-      email: String(formData.get("email") || ""),
-      message: String(formData.get("message") || ""),
-      website: String(formData.get("website") || ""),
-    };
+    const name = String(formData.get("name") || "").trim();
+    const senderEmail = String(formData.get("email") || "").trim();
+    const message = String(formData.get("message") || "").trim();
 
-    try {
-      const response = await fetch("/api/messages", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      const result = await response.json();
-      if (!response.ok) {
-        throw new Error(result.error || "Pesan belum dapat dikirim.");
-      }
-      form.reset();
-      setFeedback({
-        type: "success",
-        text: "Pesan Anda telah tersimpan dan diterima. Terima kasih telah menghubungi saya.",
-      });
-    } catch (error) {
-      setFeedback({
-        type: "error",
-        text:
-          error instanceof Error
-            ? error.message
-            : "Terjadi kendala saat mengirim pesan. Silakan coba kembali.",
-      });
-    } finally {
+    if (!name || !senderEmail || !message) {
       setSending(false);
+      return;
     }
+
+    const subject = encodeURIComponent(`Diskusi Portofolio — ${name}`);
+    const body = encodeURIComponent(
+      `Halo ${profile.name},\n\n${message}\n\nSalam,\n${name} (${senderEmail})`,
+    );
+    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    form.reset();
+    setFeedback({
+      type: "success",
+      text: "Aplikasi email Anda dibuka dengan pesan yang sudah disiapkan.",
+    });
+    setSending(false);
   }
 
   return (

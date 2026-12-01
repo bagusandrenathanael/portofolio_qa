@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { BookOpen, Download, List, Menu, Settings, X } from "lucide-react";
+import { BookOpen, Download, List, Menu, X } from "lucide-react";
 import BookNavigation from "@/components/storybook/BookNavigation";
 import ChapterIndex from "@/components/storybook/ChapterIndex";
 import FullscreenControl from "@/components/storybook/FullscreenControl";
@@ -486,30 +486,30 @@ export default function Storybook({
         </div>
       </main>
 
-      {/* Subtle Editorial Footer / CMS Access */}
+      {/* Subtle Editorial Footer */}
       {!isFullscreen && (
         <footer className="border-t border-[#E5E7EB] bg-white/80">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 text-[11px] text-[#697386] sm:px-6">
             <p className="font-sans">
               © {new Date().getFullYear()}{" "}
               <strong className="font-medium text-[#172033]">{profile.name}</strong> ·{" "}
-              <span className="font-serif italic">The Journey — A Career Storybook</span>
+              <span className="font-serif italic">The Journey — Anime Manga Storybook Portfolio</span>
             </p>
             <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => handleSelectPage(sectionPages.hero)}
+                className="font-sans font-medium text-[#697386] hover:text-[#173B70]"
+              >
+                Kembali ke Beranda
+              </button>
               <button
                 type="button"
                 onClick={() => handleSelectPage(sectionPages.contact)}
                 className="font-sans font-medium text-[#173B70] hover:text-[#2563EB] hover:underline"
               >
-                Kontak
+                Hubungi Saya
               </button>
-              <a
-                href="/admin"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E7EB] bg-[#FAFAF8] px-3 py-1 font-sans font-medium text-[#172033] transition-colors hover:border-[#2563EB] hover:text-[#173B70]"
-              >
-                <Settings className="h-3 w-3" />
-                <span>Kelola CMS</span>
-              </a>
             </div>
           </div>
         </footer>

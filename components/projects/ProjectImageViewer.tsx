@@ -32,15 +32,15 @@ export default function ProjectImageViewer({
       role="dialog"
       aria-modal="true"
       aria-label={image.alt}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#252525]/85 p-4 backdrop-blur-sm sm:p-8"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#172033]/80 p-4 backdrop-blur-sm sm:p-8"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-[#DED8CC] bg-[#F7F4ED] shadow-2xl"
+        className="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#DED8CC] bg-[#EDE7DA] px-5 py-3.5">
-          <div className="flex items-center gap-2 text-xs font-medium text-[#77736D]">
+        <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#FAFAF8] px-5 py-3.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#173B70]">
             <ShieldCheck className="h-4 w-4 text-[#2563EB]" />
             <span>Dokumentasi Visual Disanitasi</span>
           </div>
@@ -48,23 +48,23 @@ export default function ProjectImageViewer({
             type="button"
             onClick={onClose}
             aria-label="Tutup pratinjau gambar"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DED8CC] bg-[#F7F4ED] text-[#252525] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E7EB] bg-white text-[#172033] transition-colors hover:border-[#2563EB] hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#E8E0D2]/50 p-4 sm:p-6">
+        <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#F3F5F8] p-4 sm:p-6">
           <img
             src={image.src}
             alt={image.alt}
-            className="max-h-[68vh] w-auto rounded-lg border border-[#DED8CC] object-contain shadow-sm"
+            className="max-h-[68vh] w-auto rounded-lg border border-[#E5E7EB] object-contain shadow-xs"
           />
         </div>
 
         {image.caption && (
-          <div className="border-t border-[#DED8CC] bg-[#F7F4ED] px-5 py-3.5">
-            <p className="font-serif text-sm italic text-[#252525]">
+          <div className="border-t border-[#E5E7EB] bg-white px-5 py-3.5">
+            <p className="font-serif text-sm italic text-[#172033]">
               {image.caption}
             </p>
           </div>

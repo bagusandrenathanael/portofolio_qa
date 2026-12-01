@@ -41,43 +41,42 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
         pageNumber={pageNumber}
         totalPages={totalPages}
       >
-        {/* TEMPLATE C: HALAMAN DOKUMENTASI PROYEK (GAMBARAN, RUANG LINGKUP, METODOLOGI) */}
         {!isVisualAndResultsPage ? (
           <div className="space-y-4">
             <div>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
                 {project.category}
               </p>
-              <h3 className="mt-1 font-serif text-2xl font-medium leading-tight text-[#252525]">
+              <h3 className="mt-1 font-serif text-2xl font-medium leading-tight text-[#172033]">
                 {project.title}
               </h3>
-              <p className="mt-0.5 font-sans text-xs text-[#77736D]">
+              <p className="mt-0.5 font-sans text-xs text-[#697386]">
                 Konteks: {project.companyName}
               </p>
             </div>
 
             <div className="space-y-2.5">
               <div>
-                <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77736D]">
+                <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#697386]">
                   Gambaran Umum Proyek
                 </h4>
-                <p className="mt-1 font-sans text-xs leading-[1.75] text-[#252525]/90 sm:text-[13px]">
+                <p className="mt-1 font-sans text-xs leading-[1.75] text-[#172033] sm:text-[13px]">
                   {project.overview}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/85 p-3.5">
-                <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+                <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173B70]">
                   Permasalahan Bisnis & Tujuan Pengujian
                 </h4>
-                <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#77736D]">
+                <p className="mt-1.5 font-sans text-xs leading-relaxed text-[#697386]">
                   {project.businessProblem}
                 </p>
-                <ul className="mt-2.5 space-y-1.5 border-t border-[#DED8CC] pt-2.5">
+                <ul className="mt-2.5 space-y-1.5 border-t border-[#E5E7EB] pt-2.5">
                   {project.objectives.map((obj, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 font-sans text-xs text-[#252525]"
+                      className="flex items-start gap-2 font-sans text-xs text-[#172033]"
                     >
                       <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
                       <span>{obj}</span>
@@ -88,8 +87,8 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/70 p-3.5">
-                <h4 className="mb-2 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#252525]">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+                <h4 className="mb-2 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173B70]">
                   <Layers className="h-3.5 w-3.5 text-[#2563EB]" />
                   <span>Ruang Lingkup & Modul</span>
                 </h4>
@@ -97,7 +96,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                   {project.scope.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-1.5 font-sans text-[11px] leading-relaxed text-[#77736D]"
+                      className="flex items-start gap-1.5 font-sans text-[11px] leading-relaxed text-[#697386]"
                     >
                       <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#2563EB]" />
                       <span>{item}</span>
@@ -106,17 +105,17 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/70 p-3.5">
-                <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#252525]">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
+                <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173B70]">
                   Metodologi Pengujian
                 </h4>
                 <ul className="space-y-1.5">
                   {project.methodology.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-1.5 font-sans text-[11px] leading-relaxed text-[#77736D]"
+                      className="flex items-start gap-1.5 font-sans text-[11px] leading-relaxed text-[#697386]"
                     >
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#77736D]" />
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#173B70]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -125,14 +124,14 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
             </div>
 
             <div>
-              <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#77736D]">
+              <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#697386]">
                 Tools & Teknologi
               </h4>
               <div className="flex flex-wrap gap-1.5">
                 {project.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-full border border-[#DED8CC] bg-[#F7F4ED] px-2.5 py-1 font-sans text-[11px] font-medium text-[#252525]"
+                    className="rounded-full border border-[#E5E7EB] bg-[#EAF1FC]/75 px-2.5 py-1 font-sans text-[11px] font-medium text-[#173B70]"
                   >
                     {tool}
                   </span>
@@ -141,10 +140,9 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
             </div>
           </div>
         ) : (
-          /* TEMPLATE D: HALAMAN VISUAL, SKENARIO POSITIF/NEGATIF, HASIL & PEMBELAJARAN */
           <div className="space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-serif text-xl font-medium text-[#252525]">
+              <h3 className="font-serif text-xl font-medium text-[#172033]">
                 {project.title} — Bukti & Skenario
               </h3>
               {(project.demoUrl || project.repoUrl) && (
@@ -180,7 +178,6 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
               )}
             </div>
 
-            {/* Sanitized Project Visual with Lightbox */}
             {project.images.length > 0 && (
               <ProjectGallery
                 images={project.images}
@@ -189,10 +186,9 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
               />
             )}
 
-            {/* Positive & Negative Test Scenarios */}
             <div className="grid gap-2.5 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/85 p-3">
-                <p className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-800">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3">
+                <p className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   <span>Positive Test Scenario</span>
                 </p>
@@ -200,7 +196,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                   {project.positiveScenarios.map((sc, idx) => (
                     <li
                       key={idx}
-                      className="font-sans text-[11px] leading-relaxed text-[#252525]/85"
+                      className="font-sans text-[11px] leading-relaxed text-[#172033]"
                     >
                       • {sc}
                     </li>
@@ -208,8 +204,8 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/85 p-3">
-                <p className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-800">
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3">
+                <p className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-700">
                   <ShieldAlert className="h-3.5 w-3.5" />
                   <span>Negative Test Scenario</span>
                 </p>
@@ -217,7 +213,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                   {project.negativeScenarios.map((sc, idx) => (
                     <li
                       key={idx}
-                      className="font-sans text-[11px] leading-relaxed text-[#252525]/85"
+                      className="font-sans text-[11px] leading-relaxed text-[#172033]"
                     >
                       • {sc}
                     </li>
@@ -226,31 +222,29 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
               </div>
             </div>
 
-            {/* Results, Defect Governance & Improvements */}
-            <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/80 p-3.5 space-y-2">
+            <div className="space-y-2 rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5">
               <div>
-                <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#252525]">
+                <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173B70]">
                   Hasil Pengujian & Perbaikan
                 </h4>
-                <p className="mt-1 font-sans text-[11px] leading-relaxed text-[#77736D]">
+                <p className="mt-1 font-sans text-[11px] leading-relaxed text-[#697386]">
                   {project.results}
                 </p>
               </div>
               {project.defectsFound && (
-                <p className="border-t border-[#DED8CC] pt-2 font-sans text-[11px] leading-relaxed text-[#77736D]">
-                  <strong className="font-medium text-[#252525]">Catatan Defect:</strong>{" "}
+                <p className="border-t border-[#E5E7EB] pt-2 font-sans text-[11px] leading-relaxed text-[#697386]">
+                  <strong className="font-medium text-[#172033]">Catatan Defect:</strong>{" "}
                   {project.defectsFound}
                 </p>
               )}
             </div>
 
-            {/* Learnings */}
-            <div className="rounded-xl border border-[#DED8CC] bg-[#E8E0D2]/60 p-3">
-              <p className="mb-1 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.15em] text-[#2563EB]">
-                <Sparkles className="h-3 w-3" />
+            <div className="rounded-xl border border-[#E5E7EB] bg-[#EAF1FC]/50 p-3">
+              <p className="mb-1 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.15em] text-[#173B70]">
+                <Sparkles className="h-3 w-3 text-[#2563EB]" />
                 <span>Pembelajaran yang Diperoleh</span>
               </p>
-              <p className="font-serif text-xs italic leading-relaxed text-[#252525]">
+              <p className="font-serif text-xs italic leading-relaxed text-[#172033]">
                 {project.learnings}
               </p>
             </div>

@@ -45,15 +45,15 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2563EB]">
                 {experience.company}
               </p>
-              <h3 className="mt-1 font-serif text-xl font-medium leading-snug text-[#252525] sm:text-2xl">
+              <h3 className="mt-1 font-serif text-xl font-medium leading-snug text-[#172033] sm:text-2xl">
                 {experience.position}
               </h3>
-              <p className="mt-0.5 font-sans text-xs text-[#77736D]">
+              <p className="mt-0.5 font-sans text-xs text-[#697386]">
                 {experience.periodLabel} · {experience.location}
               </p>
             </div>
             {experience.companyLogo && (
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#DED8CC] bg-white p-1.5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#E5E7EB] bg-white p-1.5">
                 <img
                   src={experience.companyLogo}
                   alt={`Logo ${experience.company}`}
@@ -64,9 +64,9 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
             )}
           </div>
 
-          {/* Transparent Confirmation Notice if applicable (PGI end date / REDDOG unconfirmed) */}
+          {/* Transparent Confirmation Notice if applicable */}
           {experience.periodConfirmationNote && (
-            <div className="flex items-start gap-2.5 rounded-xl border border-amber-300/70 bg-amber-50/70 px-3.5 py-2.5 text-amber-900">
+            <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-amber-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
               <p className="font-sans text-[11px] leading-relaxed">
                 {experience.periodConfirmationNote}
@@ -75,20 +75,20 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
           )}
 
           {/* Narrative */}
-          <p className="font-sans text-xs leading-[1.75] text-[#77736D] sm:text-[13px]">
+          <p className="font-sans text-xs leading-[1.75] text-[#697386] sm:text-[13px]">
             {experience.description}
           </p>
 
           {/* Responsibilities */}
-          <div className="rounded-xl border border-[#DED8CC] bg-[#F7F4ED]/80 p-3.5 sm:p-4">
-            <h4 className="mb-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#252525]">
+          <div className="rounded-xl border border-[#E5E7EB] bg-[#FAFAF8] p-3.5 sm:p-4">
+            <h4 className="mb-2.5 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#173B70]">
               Tanggung Jawab Utama
             </h4>
             <ul className="space-y-2">
               {experience.responsibilities.map((item, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2 font-sans text-xs leading-relaxed text-[#252525]/90"
+                  className="flex items-start gap-2 font-sans text-xs leading-relaxed text-[#172033]"
                 >
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
                   <span>{item}</span>
@@ -99,14 +99,14 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
 
           {/* Tools & Technology */}
           <div>
-            <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#77736D]">
+            <h4 className="mb-2 font-sans text-[10px] font-semibold uppercase tracking-[0.18em] text-[#697386]">
               Tools & Teknologi
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {experience.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full border border-[#DED8CC] bg-[#F7F4ED] px-2.5 py-1 font-sans text-[11px] font-medium text-[#252525]"
+                  className="rounded-full border border-[#E5E7EB] bg-[#EAF1FC]/75 px-2.5 py-1 font-sans text-[11px] font-medium text-[#173B70]"
                 >
                   {tool}
                 </span>
@@ -127,19 +127,19 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
 
           {/* Learnings */}
           {experience.learnings.length > 0 && (
-            <div className="rounded-xl border border-[#DED8CC] bg-[#E8E0D2]/55 p-3.5">
-              <div className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2563EB]">
-                <Sparkles className="h-3 w-3" />
+            <div className="rounded-xl border border-[#E5E7EB] bg-[#EAF1FC]/45 p-3.5">
+              <div className="mb-1.5 flex items-center gap-1.5 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-[#173B70]">
+                <Sparkles className="h-3 w-3 text-[#2563EB]" />
                 <span>Pembelajaran Penting</span>
               </div>
-              <p className="font-serif text-xs italic leading-relaxed text-[#252525] sm:text-[13px]">
+              <p className="font-serif text-xs italic leading-relaxed text-[#172033] sm:text-[13px]">
                 {experience.learnings[0]}
               </p>
             </div>
           )}
 
           {chapter.pageContent.nextChapterHint && (
-            <p className="inline-flex items-center gap-1.5 pt-1 font-sans text-[11px] font-medium text-[#77736D]">
+            <p className="inline-flex items-center gap-1.5 pt-1 font-sans text-[11px] font-medium text-[#697386]">
               <span>{chapter.pageContent.nextChapterHint}</span>
               <ArrowRight className="h-3 w-3 text-[#2563EB]" />
             </p>

@@ -6,7 +6,7 @@ import { skillCategories } from "@/data/skills";
 import type { PortfolioContent } from "@/lib/portfolio-content";
 import type { PublicContentRecord } from "@/lib/public-content-records";
 import type { Education, Experience, Profile, Project, SkillCategory } from "@/types/portfolio";
-import type { Chapter, ChapterIndexEntry } from "@/types/storybook";
+import type { BookSectionPages, Chapter, ChapterIndexEntry } from "@/types/storybook";
 
 const safeUrl = (value: string | undefined, fallback: string) => {
   if (!value) return fallback;
@@ -52,12 +52,72 @@ export interface ResolvedStorybookBundle {
   projects: Project[];
   chapters: Chapter[];
   chapterIndex: ChapterIndexEntry[];
+  sectionPages: BookSectionPages;
 }
 
+const frontMatterPages: Chapter[] = [
+  {
+    id: "book-hero",
+    chapterNumber: "BERANDA",
+    chapterLabel: "Beranda",
+    title: "Beranda & Identitas",
+    subtitle: "The Journey — A Career Storybook",
+    period: "Edisi Portofolio",
+    type: "hero",
+    pageContent: {
+      eyebrow: "WHITE ELEGANT EDITORIAL",
+      sectionName: "Beranda",
+    },
+    pageOrder: 0,
+  },
+  {
+    id: "book-about",
+    chapterNumber: "TENTANG",
+    chapterLabel: "Tentang Saya",
+    title: "Tentang Saya",
+    subtitle: "Latar Belakang Profesional & Pendidikan",
+    period: "Profil",
+    type: "about",
+    pageContent: {
+      eyebrow: "PROFIL PROFESIONAL",
+      sectionName: "Tentang Saya",
+    },
+    pageOrder: 1,
+  },
+  {
+    id: "book-skills",
+    chapterNumber: "KEAHLIAN",
+    chapterLabel: "Keahlian Teknis",
+    title: "Keahlian Teknis",
+    subtitle: "Tools, Teknologi & Metodologi Pengujian",
+    period: "Kompetensi",
+    type: "skills",
+    pageContent: {
+      eyebrow: "KOMPETENSI TEKNIS",
+      sectionName: "Keahlian Teknis",
+    },
+    pageOrder: 2,
+  },
+];
+
+const contactPage: Chapter = {
+  id: "book-contact",
+  chapterNumber: "KONTAK",
+  chapterLabel: "Kontak",
+  title: "Kontak & Kolaborasi",
+  subtitle: "Mari Berdiskusi Tentang Kualitas Produk",
+  period: "Hubungi Saya",
+  type: "contact",
+  pageContent: {
+    eyebrow: "KONTAK & KOLABORASI",
+    sectionName: "Kontak",
+  },
+  pageOrder: 1000,
+};
+
 /**
- * Merges the structured Indonesian Editorial Storybook data with live CMS data
- * (from Prisma/Turso) so CMS updates to profile, CV, photo, links, and newly
- * published projects work seamlessly without losing the storybook structure.
+ * Merges the structured Indonesian Full Book Portfolio data with live CMS data
+ * (from Prisma/Turso) without changing database, routing, or API contracts.
  */
 export function buildStorybookBundle(
   cmsContent?: PortfolioContent | null,
@@ -82,7 +142,6 @@ export function buildStorybookBundle(
         : profileData.openToWork,
   };
 
-  // Start with our verified authentic projects and enrich/append any additional published CMS projects
   const projects: Project[] = projectsData.map((item) => ({ ...item }));
   const existingTitles = new Set(projects.map((p) => p.title.toLowerCase()));
 
@@ -157,9 +216,9 @@ export function buildStorybookBundle(
     }
   }
 
-  // Assemble the full single-page sequence:
-  // Cover -> Bab 01..05 -> Bab 06 Opener -> (2 pages per project: Overview/Scope + Scenarios/Visual/Results) -> Bab 07 Epilogue
-  const assembled: Chapter[] = [...baseChapters];
+  // Assemble the full single-book sequence:
+  // Hero -> About -> Skills -> Career Cover & Bab 01..05 -> Bab 06 Projects -> Bab 07 Epilogue -> Contact
+  const assembled: Chapter[] = [...frontMatterPages, ...baseChapters];
 
   projects.forEach((project, idx) => {
     const projectNum = String(idx + 1).padStart(2, "0");
@@ -196,10 +255,8 @@ export function buildStorybookBundle(
     });
   });
 
-  assembled.push({
-    ...epilogueChapter,
-    pageOrder: 999,
-  });
+  assembled.push({ ...epilogueChapter, pageOrder: 998 });
+  assembled.push({ ...contactPage, pageOrder: 999 });
 
   const chapters = assembled.map((chapter, index) => ({
     ...chapter,
@@ -207,6 +264,20 @@ export function buildStorybookBundle(
   }));
 
   const chapterIndex = buildChapterIndex(chapters);
+
+  const findPage = (predicate: (c: Chapter) => boolean, fallback = 0) => {
+    const idx = chapters.findIndex(predicate);
+    return idx >= 0 ? idx : fallback;
+  };
+
+  const sectionPages: BookSectionPages = {
+    hero: findPage((c) => c.type === "hero", 0),
+    about: findPage((c) => c.type === "about", 1),
+    skills: findPage((c) => c.type === "skills", 2),
+    experience: findPage((c) => c.type === "cover", 3),
+    projects: findPage((c) => c.id === "bab-06-opener", 10),
+    contact: findPage((c) => c.type === "contact", chapters.length - 1),
+  };
 
   return {
     profile,
@@ -216,6 +287,7 @@ export function buildStorybookBundle(
     projects,
     chapters,
     chapterIndex,
+    sectionPages,
   };
 }
 
@@ -231,7 +303,7 @@ export function buildChapterIndex(chapters: Chapter[]): ChapterIndexEntry[] {
     entries.push({
       id: chapter.id,
       chapterNumber: chapter.chapterNumber,
-      title: chapter.type === "cover" ? "Sampul Buku" : chapter.title,
+      title: chapter.type === "cover" ? "Sampul Buku Karier" : chapter.title,
       subtitle: chapter.subtitle,
       period: chapter.period,
       startPage: pageIdx,

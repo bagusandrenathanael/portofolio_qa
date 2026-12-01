@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  return { themeColor: "#F7F4ED" };
+  return { themeColor: "#FFFFFF" };
 }
 
 export default async function RootLayout({
@@ -64,7 +64,7 @@ export default async function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-[#F7F4ED] text-[#252525] font-sans selection:bg-[#2563EB]/15 selection:text-[#252525]">
+      <body className="antialiased bg-[#F3F5F8] text-[#172033] font-sans selection:bg-[#EAF1FC] selection:text-[#173B70]">
         {children}
       </body>
     </html>

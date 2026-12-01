@@ -1,11 +1,15 @@
 export type StoryPageType =
+  | "hero"
+  | "about"
+  | "skills"
   | "cover"
   | "chapter-opener"
   | "experience-detail"
   | "project-detail"
   | "project-visual"
   | "chapter-closing"
-  | "epilogue";
+  | "epilogue"
+  | "contact";
 
 export interface StoryPageContent {
   eyebrow?: string;
@@ -41,4 +45,13 @@ export interface ChapterIndexEntry {
   subtitle: string;
   period: string;
   startPage: number;
+}
+
+export interface BookSectionPages {
+  hero: number;
+  about: number;
+  skills: number;
+  experience: number;
+  projects: number;
+  contact: number;
 }

@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { X, ShieldCheck } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import type { MediaAsset } from "@/types/portfolio";
 
 interface ProjectImageViewerProps {
@@ -13,6 +14,8 @@ export default function ProjectImageViewer({
   image,
   onClose,
 }: ProjectImageViewerProps) {
+  const { t } = useLanguage();
+
   useEffect(() => {
     if (!image) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -44,12 +47,12 @@ export default function ProjectImageViewer({
             <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#00FFFF]">
               <ShieldCheck className="h-3.5 w-3.5" />
             </span>
-            <span>Dokumentasi Visual Disanitasi</span>
+            <span>{t.lightbox.sanitizedHeader}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup pratinjau gambar"
+            aria-label={t.lightbox.closeLabel}
             className="btn-3d-secondary h-8 w-8 rounded-full p-0"
           >
             <X className="h-4 w-4" />

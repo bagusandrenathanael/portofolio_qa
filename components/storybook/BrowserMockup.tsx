@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import type { ExternalLink as ExternalLinkType, MediaAsset } from "@/types/portfolio";
 
 interface BrowserMockupProps {
@@ -42,6 +43,7 @@ export default function BrowserMockup({
   fallbackHighlights,
   badgeLabel,
 }: BrowserMockupProps) {
+  const { t } = useLanguage();
   const [liveModalOpen, setLiveModalOpen] = useState(false);
   const [iframeLoaded, setIframeLoaded] = useState(false);
 
@@ -99,7 +101,7 @@ export default function BrowserMockup({
                 className="btn-3d-secondary rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold"
               >
                 <Monitor className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                <span>Live Preview</span>
+                <span>{t.showcase.livePreview}</span>
               </button>
             )}
 
@@ -127,7 +129,7 @@ export default function BrowserMockup({
                 e.stopPropagation();
                 onPreviewImage?.(previewImage);
               }}
-              aria-label={`Perbesar gambar: ${previewImage.alt}`}
+              aria-label={`${t.showcase.zoom}: ${previewImage.alt}`}
               className="group relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
             >
               <div className="relative aspect-[16/9] w-full overflow-hidden bg-white">
@@ -146,7 +148,7 @@ export default function BrowserMockup({
                 {onPreviewImage && (
                   <span className="btn-3d-primary absolute bottom-2.5 right-2.5 rounded-full px-3 py-1 font-sans text-[11px] font-bold">
                     <Maximize2 className="h-3 w-3 text-[#171717]" />
-                    <span>Perbesar</span>
+                    <span>{t.showcase.zoom}</span>
                   </span>
                 )}
               </div>
@@ -166,7 +168,7 @@ export default function BrowserMockup({
                 </span>
                 <div>
                   <p className="font-chapter text-[10px] uppercase text-[#737373]">
-                    Website Publik Perusahaan
+                    {t.showcase.publicWebsiteLabel}
                   </p>
                   <h4 className="font-serif text-base font-semibold leading-snug text-[#171717]">
                     {title}
@@ -196,7 +198,7 @@ export default function BrowserMockup({
             )}
 
             <p className="font-sans text-[11px] text-[#737373]">
-              Klik <strong>Live Preview</strong> untuk membuka pratinjau langsung di jendela pratinjau, atau <strong>{externalLink?.label || "Buka Website"}</strong> untuk membuka di tab baru.
+              {t.showcase.publicPreviewHint}
             </p>
           </div>
         )}
@@ -211,7 +213,7 @@ export default function BrowserMockup({
           <div
             role="dialog"
             aria-modal="true"
-            aria-label={`Live Preview ${title}`}
+            aria-label={`${t.showcase.livePreview} ${title}`}
             data-testid="live-preview-modal"
             className="fixed inset-0 z-[100] flex items-center justify-center bg-[#171717]/75 p-4 backdrop-blur-sm sm:p-8"
             onClick={() => setLiveModalOpen(false)}
@@ -242,14 +244,14 @@ export default function BrowserMockup({
                     rel="noreferrer"
                     className="btn-3d-primary rounded-full px-3.5 py-1.5 font-sans text-xs font-bold"
                   >
-                    <span>Buka di Tab Baru</span>
+                    <span>{t.showcase.openNewTab}</span>
                     <ExternalLink className="h-3.5 w-3.5 text-[#171717]" />
                   </a>
                   <button
                     type="button"
                     data-testid="close-live-preview-btn"
                     onClick={() => setLiveModalOpen(false)}
-                    aria-label="Tutup live preview"
+                    aria-label={t.lightbox.closeLabel}
                     className="btn-3d-secondary h-8 w-8 rounded-full p-0"
                   >
                     <X className="h-4 w-4" />
@@ -262,7 +264,7 @@ export default function BrowserMockup({
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white px-4 text-center">
                     <Globe className="h-6 w-6 animate-pulse text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
                     <p className="font-sans text-xs font-semibold text-[#171717]">
-                      Memuat website {externalLink.url}...
+                      {externalLink.url}...
                     </p>
                   </div>
                 )}

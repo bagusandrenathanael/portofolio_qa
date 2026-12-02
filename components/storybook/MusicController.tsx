@@ -2,6 +2,7 @@
 
 import React, { useEffect, useSyncExternalStore } from "react";
 import { AlertCircle, Music, Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import {
   CHAPTER_MUSIC_MAP,
   resolveMusicKeyForChapter,
@@ -28,18 +29,12 @@ const SERVER_SNAPSHOT: AudioManagerState = {
   error: null,
 };
 
-/**
- * Minimalist Pure White × Neon Cyan Global Chapter BGM Controller.
- * Connected to the single global `audioManager` singleton.
- * - Auto-plays on initial load (with automatic first-gesture unlock if Chrome defers autoplay).
- * - Dedicated Pause / Resume and Stop controls + Mute/Unmute + Volume slider.
- * - Switches track smoothly with fade-out/fade-in when chapter changes while active.
- * - Preserves Pause, Stop, Mute, and Volume across chapter navigation.
- */
 export default function MusicController({
   currentChapter,
   nextChapter,
 }: MusicControllerProps) {
+  const { t } = useLanguage();
+
   const audioState = useSyncExternalStore(
     audioManager.subscribe,
     audioManager.getSnapshot,
@@ -64,40 +59,37 @@ export default function MusicController({
 
   const statusText = audioState.isPlaying
     ? audioState.isMuted
-      ? "Muted"
-      : "Now Playing"
+      ? t.bgm.muted
+      : t.bgm.nowPlaying
     : audioState.isPaused
-      ? "Paused"
+      ? t.bgm.paused
       : audioState.awaitingUnlock
-        ? "Auto-Play Siap · Klik layar / Play"
-        : "Stopped";
-
-  const playButtonLabel = audioState.isPlaying
-    ? "Jeda musik latar"
-    : audioState.isPaused
-      ? "Lanjutkan musik latar"
-      : "Putar musik latar";
+        ? t.bgm.autoReady
+        : t.bgm.stopped;
 
   const playButtonShortText = audioState.isPlaying
-    ? "Pause"
+    ? t.bgm.pause
     : audioState.isPaused
-      ? "Resume"
-      : "Play";
+      ? t.bgm.resume
+      : t.bgm.play;
+
+  const localizedChapterLabel =
+    t.bgm.chapters[audioState.currentTrack.id] || audioState.currentTrack.chapterLabel;
 
   return (
     <section
-      aria-label="Pengontrol musik latar buku portofolio"
+      aria-label="Background Music Controller"
       data-testid="bgm-controller"
       className="relative z-30 mb-3 w-full"
     >
       <div className="card-3d flex flex-col gap-2 px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2">
-        {/* Top Row (Mobile) / Left (Desktop): Play/Resume/Pause + Stop + Equalizer + Track & Chapter Indicator */}
+        {/* Top Row (Mobile) / Left (Desktop) */}
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
             type="button"
             data-testid="bgm-play-btn"
             onClick={() => audioManager.togglePlay()}
-            aria-label={playButtonLabel}
+            aria-label={playButtonShortText}
             aria-pressed={audioState.isPlaying}
             className="btn-3d-primary h-8 shrink-0 rounded-full px-3 font-sans text-[11px] font-bold"
           >
@@ -114,14 +106,13 @@ export default function MusicController({
             data-testid="bgm-stop-btn"
             onClick={() => audioManager.stop()}
             disabled={audioState.isStopped && !audioState.isPlaying && !audioState.isPaused}
-            aria-label="Hentikan musik latar"
-            title="Stop musik"
+            aria-label={t.bgm.stop}
+            title={t.bgm.stop}
             className="btn-3d-secondary h-8 w-8 shrink-0 rounded-full p-0"
           >
             <Square className="h-3 w-3 fill-current text-[#171717]" />
           </button>
 
-          {/* Subtle Equalizer Visualization */}
           <div
             aria-hidden="true"
             className="flex h-7 w-7 shrink-0 items-end justify-center gap-[2px] rounded-lg border border-[#EEEEEE] bg-[#171717] px-1.5 pb-1.5 pt-1"
@@ -156,7 +147,7 @@ export default function MusicController({
                 data-testid="bgm-chapter-label"
                 className="shrink-0 whitespace-nowrap rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-[#171717]"
               >
-                {audioState.currentTrack.chapterLabel}
+                {localizedChapterLabel}
               </span>
               <span
                 data-testid="bgm-status-label"
@@ -169,18 +160,18 @@ export default function MusicController({
               data-testid="bgm-track-name"
               className="mt-0.5 truncate font-sans text-xs font-semibold text-[#171717]"
             >
-              {audioState.currentTrack.title}
+              {t.bgm.trackTitle}
             </p>
           </div>
         </div>
 
-        {/* Bottom Row (Mobile) / Right (Desktop): Mute / Unmute + Volume Slider */}
+        {/* Bottom Row (Mobile) / Right (Desktop) */}
         <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[#EEEEEE] pt-2 sm:justify-end sm:border-t-0 sm:pt-0">
           <button
             type="button"
             data-testid="bgm-mute-btn"
             onClick={() => audioManager.toggleMute()}
-            aria-label={audioState.isMuted ? "Aktifkan suara musik" : "Bisukan musik"}
+            aria-label={audioState.isMuted ? "Unmute" : "Mute"}
             aria-pressed={audioState.isMuted}
             className="btn-3d-secondary h-8 w-8 shrink-0 rounded-full p-0"
           >
@@ -199,7 +190,7 @@ export default function MusicController({
               step={1}
               value={volumePercent}
               data-testid="bgm-volume-slider"
-              aria-label="Volume musik latar"
+              aria-label="Volume"
               onChange={(e) => {
                 const pct = Number(e.target.value);
                 audioManager.setVolume(pct / 100);
@@ -216,7 +207,6 @@ export default function MusicController({
         </div>
       </div>
 
-      {/* Graceful Error Fallback */}
       {audioState.error && (
         <p
           role="status"

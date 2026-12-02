@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowRight, BookOpen, Download, MapPin } from "lucide-react";
 import ProfileIdCard from "@/app/profile-id-card";
 import BookPage from "@/components/storybook/BookPage";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import type { Profile } from "@/types/portfolio";
 
 interface HeroBookPageProps {
@@ -15,12 +16,14 @@ interface HeroBookPageProps {
 
 const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
   ({ profile, pageNumber, totalPages, onExploreJourney }, ref) => {
+    const { t } = useLanguage();
+
     return (
       <BookPage
         ref={ref}
-        chapterNumber="BERANDA"
+        chapterNumber={t.hero.chapterNumber}
         sectionName="The Journey — Anime Manga Storybook"
-        period="Edisi Editorial"
+        period={t.hero.period}
         authorName={profile.name}
         pageNumber={pageNumber}
         totalPages={totalPages}
@@ -65,10 +68,10 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 </div>
                 <div className="min-w-0 flex-1 sm:border-l sm:border-[#EEEEEE] sm:pl-3">
                   <span className="font-chapter inline-block rounded-full bg-[#00FFFF] px-2.5 py-0.5 text-[10px] uppercase text-[#171717]">
-                    Prolog Karier
+                    {t.hero.prologueBadge}
                   </span>
                   <p className="mt-1 font-serif text-[13px] italic leading-snug text-[#171717]">
-                    “Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.”
+                    {t.hero.tagline}
                   </p>
                   <p className="font-body mt-0.5 text-[13px] leading-snug text-[#525252]">
                     {profile.introduction}
@@ -95,7 +98,7 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 className="btn-3d-primary min-h-[42px] rounded-full px-5 py-2.5 font-sans text-xs font-bold"
               >
                 <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
-                <span>Jelajahi Perjalanan Saya</span>
+                <span>{t.hero.exploreBtn}</span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               </button>
 
@@ -115,7 +118,7 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 className="btn-3d-secondary min-h-[42px] rounded-full px-4 py-2.5 font-sans text-xs font-semibold"
               >
                 <Download className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                <span>Unduh CV</span>
+                <span>{t.nav.downloadCv}</span>
               </a>
             </div>
           </div>
@@ -151,10 +154,10 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 role={profile.professionalTitle}
                 location={profile.location}
                 openToWork={profile.openToWork ?? true}
-                openLabel="TERSEDIA UNTUK PELUANG"
+                openLabel={t.hero.openToWork}
                 photoUrl={profile.profileImage}
-                hintTitle="Tarik & Putar ID Card 3D"
-                hintBody="Seret kartu untuk interaksi pegas"
+                hintTitle={t.hero.idHintTitle}
+                hintBody={t.hero.idHintBody}
               />
             </div>
           </div>

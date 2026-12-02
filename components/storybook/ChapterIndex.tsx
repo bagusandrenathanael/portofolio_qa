@@ -1,6 +1,7 @@
 "use client";
 
 import { BookMarked, X } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import type { ChapterIndexEntry } from "@/types/storybook";
 
 interface ChapterIndexProps {
@@ -18,6 +19,8 @@ export default function ChapterIndex({
   onClose,
   onSelectPage,
 }: ChapterIndexProps) {
+  const { t } = useLanguage();
+
   if (!isOpen) return null;
 
   return (
@@ -26,7 +29,7 @@ export default function ChapterIndex({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Daftar Isi Buku Portofolio"
+      aria-label={t.toc.title}
     >
       <div
         className="flex h-full w-full max-w-sm flex-col border-l border-[#EEEEEE] bg-white shadow-2xl"
@@ -39,17 +42,17 @@ export default function ChapterIndex({
             </span>
             <div>
               <h3 className="font-serif text-base font-semibold text-[#171717]">
-                Daftar Isi Buku
+                {t.toc.title}
               </h3>
               <p className="font-sans text-[11px] text-[#737373]">
-                Pilih bagian atau bab untuk berpindah langsung
+                {t.toc.subtitle}
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Tutup daftar isi"
+            aria-label={t.toc.close}
             className="btn-3d-secondary h-8 w-8 rounded-full p-0"
           >
             <X className="h-4 w-4" />
@@ -57,7 +60,7 @@ export default function ChapterIndex({
         </div>
 
         <nav
-          aria-label="Navigasi daftar isi buku"
+          aria-label={t.toc.title}
           className="book-scroll flex-1 overflow-y-auto bg-white p-4"
         >
           <ul className="space-y-2">
@@ -104,7 +107,7 @@ export default function ChapterIndex({
                           : "border-[#EEEEEE] bg-white text-[#737373]"
                       }`}
                     >
-                      Hal. {String(entry.startPage + 1).padStart(2, "0")}
+                      {t.pagination.pageShort} {String(entry.startPage + 1).padStart(2, "0")}
                     </span>
                   </button>
                 </li>

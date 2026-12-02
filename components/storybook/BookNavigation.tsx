@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 
 interface BookNavigationProps {
   currentPage: number;
@@ -17,6 +18,7 @@ export default function BookNavigation({
   onPrev,
   onNext,
 }: BookNavigationProps) {
+  const { t } = useLanguage();
   const isFirst = currentPage <= 0;
   const isLast = currentPage >= totalPages - 1;
   const progress =
@@ -32,18 +34,18 @@ export default function BookNavigation({
           type="button"
           onClick={onPrev}
           disabled={isFirst || isFlipping}
-          aria-label="Halaman sebelumnya"
+          aria-label={t.pagination.prev}
           data-testid="book-prev-btn"
           className="btn-3d-secondary min-h-[42px] rounded-full px-4 py-2 font-sans text-xs font-semibold sm:px-5"
         >
           <ChevronLeft className="h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-          <span>Sebelumnya</span>
+          <span>{t.pagination.prev}</span>
         </button>
 
         <div className="flex min-w-[130px] flex-1 flex-col items-center px-2">
           <div className="flex items-center gap-2 font-sans text-xs font-medium tabular-nums text-[#171717]">
             <span data-testid="book-page-counter">
-              Halaman <strong>{currentPage + 1}</strong> / {totalPages}
+              {t.pagination.page} <strong>{currentPage + 1}</strong> / {totalPages}
             </span>
             <span className="text-[#EEEEEE]">·</span>
             <span className="rounded-full bg-[#00FFFF] px-2 py-0.5 text-[11px] font-bold text-[#171717]">
@@ -56,7 +58,7 @@ export default function BookNavigation({
             aria-valuenow={progress}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Progres membaca buku portofolio"
+            aria-label="Reading progress"
           >
             <div
               className="h-full rounded-full bg-[#00FFFF] transition-all duration-300"
@@ -64,7 +66,7 @@ export default function BookNavigation({
             />
           </div>
           <span className="mt-1 hidden font-sans text-[11px] text-[#737373] md:inline">
-            Geser layar sentuh, klik tombol navigasi, atau gunakan tombol ← →
+            {t.pagination.hint}
           </span>
         </div>
 
@@ -72,11 +74,11 @@ export default function BookNavigation({
           type="button"
           onClick={onNext}
           disabled={isLast || isFlipping}
-          aria-label="Halaman berikutnya"
+          aria-label={t.pagination.next}
           data-testid="book-next-btn"
           className="btn-3d-primary min-h-[42px] rounded-full px-4 py-2 font-sans text-xs font-bold sm:px-5"
         >
-          <span>Berikutnya</span>
+          <span>{t.pagination.next}</span>
           <ChevronRight className="h-4 w-4 shrink-0 text-[#171717]" />
         </button>
       </div>

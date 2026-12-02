@@ -2,6 +2,7 @@
 
 import React from "react";
 import { CheckCircle2, ExternalLink, Maximize2, ShieldCheck, Smartphone } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import type { ExternalLink as ExternalLinkType, MediaAsset } from "@/types/portfolio";
 
 interface SmartphoneMockupProps {
@@ -30,6 +31,8 @@ export default function SmartphoneMockup({
   externalLink,
   onPreviewImage,
 }: SmartphoneMockupProps) {
+  const { t } = useLanguage();
+
   return (
     <div
       data-no-flip="true"
@@ -51,7 +54,7 @@ export default function SmartphoneMockup({
               e.stopPropagation();
               onPreviewImage?.(previewImage);
             }}
-            aria-label={`Perbesar pratinjau ${appName}`}
+            aria-label={`${t.showcase.zoom}: ${appName}`}
             className="group relative block w-full overflow-hidden rounded-[18px] bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FFFF]"
           >
             <div className="aspect-[4/5] w-full overflow-hidden bg-white">
@@ -65,7 +68,7 @@ export default function SmartphoneMockup({
             {onPreviewImage && (
               <span className="btn-3d-primary absolute bottom-2 right-2 rounded-full px-2.5 py-1 font-sans text-[10px] font-bold">
                 <Maximize2 className="h-2.5 w-2.5 text-[#171717]" />
-                <span>Perbesar</span>
+                <span>{t.showcase.zoom}</span>
               </span>
             )}
           </button>
@@ -101,14 +104,14 @@ export default function SmartphoneMockup({
               {appName}
             </h4>
             <p className="font-sans text-xs font-medium text-[#737373]">
-              Developer: {developer}
+              {t.showcase.developerLabel}: {developer}
             </p>
           </div>
         </div>
 
         <div className="border-t border-[#EEEEEE] pt-2.5">
           <p className="font-chapter mb-2 text-[10px] uppercase text-[#171717]">
-            Fitur Publik Aplikasi
+            {t.showcase.publicFeatures}
           </p>
           <ul className="grid gap-1.5 sm:grid-cols-2">
             {publicFeatures.map((feature) => (

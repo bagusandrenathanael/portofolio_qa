@@ -6,9 +6,12 @@ import { BookOpen, Download, List, Menu, X } from "lucide-react";
 import BookNavigation from "@/components/storybook/BookNavigation";
 import ChapterIndex from "@/components/storybook/ChapterIndex";
 import FullscreenControl from "@/components/storybook/FullscreenControl";
+import { LanguageProvider, useLanguage } from "@/components/storybook/LanguageContext";
+import LanguageSwitcher from "@/components/storybook/LanguageSwitcher";
 import MusicController from "@/components/storybook/MusicController";
 import ProjectImageViewer from "@/components/projects/ProjectImageViewer";
 import type { FlipBookHandle } from "@/components/storybook/FlipBookCanvas";
+import { localizeStorybookContent } from "@/data/localized-content";
 import { getActiveChapterForPage } from "@/lib/storybook-utils";
 import type {
   CertificationItem,
@@ -24,21 +27,26 @@ import type {
 } from "@/types/portfolio";
 import type { BookSectionPages, Chapter, ChapterIndexEntry } from "@/types/storybook";
 
+function BookLoadingFallback() {
+  const { t } = useLanguage();
+  return (
+    <div className="book-3d-shell cover-texture mx-auto flex h-[560px] w-full max-w-[780px] flex-col items-center justify-center rounded-r-xl border border-[#EEEEEE] p-8 text-center">
+      <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
+        <span className="h-2 w-2 rounded-full bg-[#00FFFF]" />
+        The Journey — Pure White Editorial
+      </p>
+      <p className="mt-2 font-serif text-2xl font-semibold text-[#171717]">
+        {t.loading.openingBook}
+      </p>
+    </div>
+  );
+}
+
 const FlipBookCanvas = dynamic(
   () => import("@/components/storybook/FlipBookCanvas"),
   {
     ssr: false,
-    loading: () => (
-      <div className="book-3d-shell cover-texture mx-auto flex h-[560px] w-full max-w-[780px] flex-col items-center justify-center rounded-r-xl border border-[#EEEEEE] p-8 text-center">
-        <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
-          <span className="h-2 w-2 rounded-full bg-[#00FFFF]" />
-          The Journey — Pure White Editorial
-        </p>
-        <p className="mt-2 font-serif text-2xl font-semibold text-[#171717]">
-          Membuka Buku Portofolio...
-        </p>
-      </div>
-    ),
+    loading: () => <BookLoadingFallback />,
   },
 );
 
@@ -57,7 +65,15 @@ interface StorybookProps {
   sectionPages: BookSectionPages;
 }
 
-export default function Storybook({
+export default function Storybook(props: StorybookProps) {
+  return (
+    <LanguageProvider>
+      <StorybookInner {...props} />
+    </LanguageProvider>
+  );
+}
+
+function StorybookInner({
   profile,
   education,
   skills,
@@ -71,6 +87,36 @@ export default function Storybook({
   chapterIndex,
   sectionPages,
 }: StorybookProps) {
+  const { locale, t } = useLanguage();
+
+  const localized = useMemo(
+    () =>
+      localizeStorybookContent(
+        {
+          profile,
+          education,
+          hardSkills,
+          softSkills,
+          experiences,
+          showcases,
+          chapters,
+          chapterIndex,
+        },
+        locale,
+      ),
+    [
+      profile,
+      education,
+      hardSkills,
+      softSkills,
+      experiences,
+      showcases,
+      chapters,
+      chapterIndex,
+      locale,
+    ],
+  );
+
   const containerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const flipBookRef = useRef<FlipBookHandle | null>(null);
@@ -85,7 +131,7 @@ export default function Storybook({
   const [previewImage, setPreviewImage] = useState<MediaAsset | null>(null);
   const [bookSize, setBookSize] = useState({ width: 780, height: 600, startPage: 0 });
 
-  const totalPages = chapters.length;
+  const totalPages = localized.chapters.length;
 
   useEffect(() => {
     currentPageRef.current = currentPage;
@@ -286,21 +332,21 @@ export default function Storybook({
   ]);
 
   const activeChapter = useMemo(
-    () => getActiveChapterForPage(currentPage, chapters, chapterIndex),
-    [currentPage, chapters, chapterIndex],
+    () => getActiveChapterForPage(currentPage, localized.chapters, localized.chapterIndex),
+    [currentPage, localized.chapters, localized.chapterIndex],
   );
 
   const navSections = useMemo(
     () => [
-      { id: "hero", label: "Beranda", page: sectionPages.hero },
-      { id: "about", label: "Tentang", page: sectionPages.about },
-      { id: "skills", label: "Keahlian", page: sectionPages.skills },
-      { id: "certifications", label: "Sertifikasi", page: sectionPages.certifications },
-      { id: "experience", label: "Pengalaman", page: sectionPages.experience },
-      { id: "projects", label: "Proyek", page: sectionPages.projects },
-      { id: "contact", label: "Kontak", page: sectionPages.contact },
+      { id: "hero", label: t.nav.hero, page: sectionPages.hero },
+      { id: "about", label: t.nav.about, page: sectionPages.about },
+      { id: "skills", label: t.nav.skills, page: sectionPages.skills },
+      { id: "certifications", label: t.nav.certifications, page: sectionPages.certifications },
+      { id: "experience", label: t.nav.experience, page: sectionPages.experience },
+      { id: "projects", label: t.nav.projects, page: sectionPages.projects },
+      { id: "contact", label: t.nav.contact, page: sectionPages.contact },
     ],
-    [sectionPages],
+    [sectionPages, t],
   );
 
   const activeNavId = useMemo(() => {
@@ -313,7 +359,7 @@ export default function Storybook({
     return "experience";
   }, [currentPage, sectionPages]);
 
-  const shortBrand = profile.name.split(" ").slice(0, 2).join(" ");
+  const shortBrand = localized.profile.name.split(" ").slice(0, 2).join(" ");
   const flipKey = `${bookSize.width}x${bookSize.height}-${reducedMotion ? "r" : "n"}`;
 
   return (
@@ -328,26 +374,26 @@ export default function Storybook({
       {/* Semantic SSR summary */}
       <div className="sr-only">
         <h1>
-          {profile.name} — {profile.professionalTitle}
+          {localized.profile.name} — {localized.profile.professionalTitle}
         </h1>
         <p>The Journey — Anime Manga Storybook Portfolio</p>
-        <p>Jelajahi Perjalanan Saya</p>
-        <p>Keahlian Teknis</p>
+        <p>{t.hero.exploreBtn}</p>
+        <p>{t.hardSkills.sectionName}</p>
       </div>
 
       {/* Pure White Editorial Top Navigation Bar (z-40, never overlapped) */}
       <header className="sticky top-0 z-40 border-b border-[#EEEEEE] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
           <button
             type="button"
             onClick={() => handleSelectPage(sectionPages.hero)}
-            className="group flex min-w-0 shrink items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
+            className="group flex shrink-0 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EEEEEE] bg-[#171717] text-[#00FFFF] transition-all group-hover:bg-[#00FFFF] group-hover:text-[#171717]">
               <BookOpen className="h-4 w-4" strokeWidth={1.9} />
             </span>
-            <span className="flex min-w-0 flex-col leading-none">
-              <span className="truncate whitespace-nowrap font-serif text-sm font-semibold tracking-tight text-[#171717] sm:text-base">
+            <span className="flex flex-col leading-none">
+              <span className="whitespace-nowrap font-serif text-sm font-semibold tracking-tight text-[#171717] sm:text-base">
                 {shortBrand}
               </span>
               <span className="mt-0.5 whitespace-nowrap font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#737373]">
@@ -357,7 +403,7 @@ export default function Storybook({
           </button>
 
           {/* Desktop Section Tabs (Synced with Book Pages — lg+ to prevent Tablet 768px clipping) */}
-          <nav aria-label="Navigasi bagian portofolio" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Navigasi bagian portofolio" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
             {navSections.map((item) => {
               const isActive = activeNavId === item.id;
               return (
@@ -367,7 +413,7 @@ export default function Storybook({
                   onClick={() => handleSelectPage(item.page)}
                   aria-current={isActive ? "page" : undefined}
                   data-testid={`nav-${item.id}`}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] xl:px-3 ${
                     isActive
                       ? "bg-[#00FFFF] text-[#171717] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
                       : "text-[#525252] hover:bg-white hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
@@ -379,17 +425,19 @@ export default function Storybook({
             })}
           </nav>
 
-          {/* Right Controls: Daftar Isi, Fullscreen, Unduh CV, Mobile/Tablet Menu */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* Right Controls: Language Switcher, Daftar Isi, Fullscreen, Unduh CV, Mobile/Tablet Menu */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LanguageSwitcher />
+
             <button
               type="button"
               onClick={() => setChapterDrawerOpen(true)}
-              aria-label="Buka daftar isi buku"
+              aria-label={t.nav.toc}
               data-testid="book-toc-btn"
-              className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-semibold"
+              className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold sm:px-3"
             >
               <List className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-              <span className="hidden sm:inline">Daftar Isi</span>
+              <span className="hidden sm:inline">{t.nav.toc}</span>
             </button>
 
             <FullscreenControl
@@ -398,28 +446,28 @@ export default function Storybook({
             />
 
             <a
-              href={profile.cvUrl}
-              download={profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
+              href={localized.profile.cvUrl}
+              download={localized.profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
               target={
-                profile.cvUrl.startsWith("http") || profile.cvUrl.startsWith("data:")
+                localized.profile.cvUrl.startsWith("http") || localized.profile.cvUrl.startsWith("data:")
                   ? "_blank"
                   : undefined
               }
               rel={
-                profile.cvUrl.startsWith("http") || profile.cvUrl.startsWith("data:")
+                localized.profile.cvUrl.startsWith("http") || localized.profile.cvUrl.startsWith("data:")
                   ? "noreferrer"
                   : undefined
               }
-              className="btn-3d-primary hidden min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 font-sans text-xs font-bold sm:inline-flex"
+              className="btn-3d-primary hidden min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-sans text-xs font-bold sm:inline-flex xl:px-3.5"
             >
               <Download className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
-              <span>Unduh CV</span>
+              <span>{t.nav.downloadCv}</span>
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileMenuOpen}
               data-testid="mobile-menu-btn"
               className="btn-3d-secondary h-9 w-9 shrink-0 rounded-full p-0 lg:hidden"
@@ -455,12 +503,12 @@ export default function Storybook({
               })}
             </nav>
             <a
-              href={profile.cvUrl}
-              download={profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
+              href={localized.profile.cvUrl}
+              download={localized.profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
               className="btn-3d-primary mt-3 flex min-h-[42px] w-full rounded-full px-4 py-2.5 font-sans text-xs font-bold"
             >
               <Download className="h-3.5 w-3.5 text-[#171717]" />
-              <span>Unduh CV</span>
+              <span>{t.nav.downloadCv}</span>
             </a>
           </div>
         )}
@@ -471,8 +519,8 @@ export default function Storybook({
         {/* Global Chapter BGM Controller — immediately visible above the book */}
         <div className="relative z-30 w-full" style={{ maxWidth: Math.max(bookSize.width + 14, 300) }}>
           <MusicController
-            currentChapter={chapters[currentPage]}
-            nextChapter={chapters[currentPage + 1]}
+            currentChapter={localized.chapters[currentPage]}
+            nextChapter={localized.chapters[currentPage + 1]}
           />
         </div>
 
@@ -488,16 +536,16 @@ export default function Storybook({
             height={bookSize.height}
             startPage={bookSize.startPage}
             flippingTime={reducedMotion ? 120 : 680}
-            profile={profile}
-            education={education}
+            profile={localized.profile}
+            education={localized.education}
             skills={skills}
-            hardSkills={hardSkills}
-            softSkills={softSkills}
+            hardSkills={localized.hardSkills}
+            softSkills={localized.softSkills}
             certifications={certifications}
-            experiences={experiences}
+            experiences={localized.experiences}
             projects={projects}
-            showcases={showcases}
-            chapters={chapters}
+            showcases={localized.showcases}
+            chapters={localized.chapters}
             onFlip={(pageIndex) => {
               setCurrentPage(pageIndex);
             }}
@@ -533,7 +581,7 @@ export default function Storybook({
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 text-xs text-[#737373] sm:px-6">
             <p className="font-sans">
               © {new Date().getFullYear()}{" "}
-              <strong className="font-semibold text-[#171717]">{profile.name}</strong> ·{" "}
+              <strong className="font-semibold text-[#171717]">{localized.profile.name}</strong> ·{" "}
               <span className="font-serif italic text-[#525252]">The Journey — Anime Manga Storybook Portfolio</span>
             </p>
             <div className="flex items-center gap-4">
@@ -542,7 +590,7 @@ export default function Storybook({
                 onClick={() => handleSelectPage(sectionPages.hero)}
                 className="font-sans font-medium text-[#525252] transition-colors hover:text-[#171717] hover:underline hover:decoration-[#00FFFF] hover:decoration-2 hover:underline-offset-4"
               >
-                Kembali ke Beranda
+                {t.nav.backToHome}
               </button>
             </div>
           </div>
@@ -551,7 +599,7 @@ export default function Storybook({
 
       {/* Daftar Isi / Chapter Index Drawer */}
       <ChapterIndex
-        entries={chapterIndex}
+        entries={localized.chapterIndex}
         activeChapterNumber={activeChapter.chapterNumber}
         isOpen={chapterDrawerOpen}
         onClose={() => setChapterDrawerOpen(false)}

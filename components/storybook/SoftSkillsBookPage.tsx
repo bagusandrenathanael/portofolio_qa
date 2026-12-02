@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import { STORYBOOK_CHARACTERS } from "@/lib/storybook-utils";
 import type { SoftSkillIconKey, SoftSkillItem } from "@/types/portfolio";
 
@@ -35,12 +36,14 @@ const softSkillIcons: Record<SoftSkillIconKey, LucideIcon> = {
 
 const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPageProps>(
   ({ authorName, softSkills, pageNumber, totalPages }, ref) => {
+    const { t } = useLanguage();
+
     return (
       <BookPage
         ref={ref}
-        chapterNumber="SOFT SKILLS"
-        sectionName="Kompetensi Profesional"
-        period="Cara Kerja"
+        chapterNumber={t.softSkills.chapterNumber}
+        sectionName={t.softSkills.sectionName}
+        period={t.softSkills.period}
         authorName={authorName}
         pageNumber={pageNumber}
         totalPages={totalPages}
@@ -51,14 +54,14 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                 <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
-                Bagian 03 — Soft Skills
+                {t.softSkills.eyebrow}
               </span>
               <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
                 TEAMWORK & MINDSET!
               </span>
             </div>
             <h2 className="mt-1 font-serif text-xl font-semibold leading-tight text-[#171717] sm:text-2xl">
-              Kolaborasi, Analisis & Komunikasi Kualitas
+              {t.softSkills.heading}
             </h2>
           </div>
 
@@ -67,7 +70,7 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
             pose="explaining"
             customSrc={STORYBOOK_CHARACTERS.experienceTeam}
             customAlt="Karakter anime berdiskusi, berkolaborasi, dan menyelesaikan masalah bersama tim engineering"
-            speech="Keahlian teknis perlu ditopang pola pikir analitis, komunikasi bug report yang jelas, dan kolaborasi aktif bersama tim developer maupun bisnis."
+            speech={t.softSkills.speech}
             compact
           />
 
@@ -98,7 +101,7 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
 
                   <div className="rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#00FFFF] bg-white px-2.5 py-1.5">
                     <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#171717]">
-                      Contoh Penerapan Nyata
+                      {t.softSkills.exampleLabel}
                     </p>
                     <p className="font-body mt-0.5 text-[12px] leading-snug text-[#525252]">
                       {skill.workExample}

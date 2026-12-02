@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import { STORYBOOK_CHARACTERS } from "@/lib/storybook-utils";
 import type {
   HardSkillCategoryId,
@@ -37,19 +38,20 @@ const fallbackIconMap: Record<HardSkillFallbackIcon, LucideIcon> = {
 
 type FilterKey = "all" | HardSkillCategoryId;
 
-const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
-  { key: "all", label: "Semua" },
-  { key: "automation-testing", label: "Automation" },
-  { key: "api-testing", label: "API" },
-  { key: "performance-testing", label: "Performance" },
-  { key: "programming", label: "Programming" },
-  { key: "web-backend", label: "Web & Backend" },
-  { key: "database", label: "Database" },
-  { key: "workflow", label: "Workflow" },
+const FILTER_KEYS: FilterKey[] = [
+  "all",
+  "automation-testing",
+  "api-testing",
+  "performance-testing",
+  "programming",
+  "web-backend",
+  "database",
+  "workflow",
 ];
 
 const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
   ({ authorName, hardSkills, pageNumber, totalPages }, ref) => {
+    const { t } = useLanguage();
     const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
 
     const filteredSkills = useMemo(() => {
@@ -60,9 +62,9 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
     return (
       <BookPage
         ref={ref}
-        chapterNumber="HARD SKILLS"
-        sectionName="Teknologi & Perangkat QA"
-        period="Tech Stack"
+        chapterNumber={t.hardSkills.chapterNumber}
+        sectionName={t.hardSkills.sectionName}
+        period={t.hardSkills.period}
         authorName={authorName}
         pageNumber={pageNumber}
         totalPages={totalPages}
@@ -73,14 +75,14 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                 <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
-                Bagian 02 — Hard Skills
+                {t.hardSkills.eyebrow}
               </span>
               <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
                 TECH ARSENAL!
               </span>
             </div>
             <h2 className="mt-1 font-serif text-xl font-semibold leading-tight text-[#171717] sm:text-2xl">
-              Perangkat Otomasi, API, Performa & Database
+              {t.hardSkills.heading}
             </h2>
           </div>
 
@@ -89,7 +91,7 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
             pose="working"
             customSrc={STORYBOOK_CHARACTERS.skillsProgramming}
             customAlt="Karakter anime QA Engineer menggunakan laptop untuk automation testing, API testing, dan validasi database"
-            speech="Setiap teknologi di bawah ini benar-benar saya gunakan langsung dalam pengujian proyek—mulai dari otomasi Playwright, validasi API Postman, uji performa JMeter, hingga query SQL."
+            speech={t.hardSkills.speech}
             compact
           />
 
@@ -97,26 +99,26 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
           <div
             data-no-flip="true"
             role="group"
-            aria-label="Filter kategori Hard Skills"
+            aria-label={t.hardSkills.sectionName}
             className="flex flex-wrap gap-1.5"
             onMouseDown={(e) => e.stopPropagation()}
             onPointerDown={(e) => e.stopPropagation()}
             onTouchStart={(e) => e.stopPropagation()}
           >
-            {FILTER_OPTIONS.map((opt) => {
-              const isActive = activeFilter === opt.key;
+            {FILTER_KEYS.map((key) => {
+              const isActive = activeFilter === key;
               const count =
-                opt.key === "all"
+                key === "all"
                   ? hardSkills.length
-                  : hardSkills.filter((s) => s.categoryId === opt.key).length;
+                  : hardSkills.filter((s) => s.categoryId === key).length;
               return (
                 <button
-                  key={opt.key}
+                  key={key}
                   type="button"
-                  data-testid={`hard-skill-filter-${opt.key}`}
+                  data-testid={`hard-skill-filter-${key}`}
                   onClick={(e) => {
                     e.stopPropagation();
-                    setActiveFilter(opt.key);
+                    setActiveFilter(key);
                   }}
                   className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
                     isActive
@@ -124,7 +126,7 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
                       : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#00FFFF] hover:text-[#171717]"
                   }`}
                 >
-                  {opt.label}{" "}
+                  {t.hardSkills.filters[key]}{" "}
                   <span className="ml-0.5 opacity-75">({count})</span>
                 </button>
               );
@@ -180,7 +182,7 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
                     <div className="mt-2 rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#00FFFF] bg-white px-2.5 py-1.5">
                       <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#171717] flex items-center gap-1">
                         <Briefcase className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                        <span>Penerapan di Pekerjaan</span>
+                        <span>{t.hardSkills.workExampleLabel}</span>
                       </p>
                       <p className="font-body mt-0.5 text-[12px] leading-snug text-[#525252]">
                         {skill.workExample}

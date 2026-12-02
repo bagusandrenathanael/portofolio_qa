@@ -10,42 +10,17 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 
-const PILLARS = [
-  {
-    icon: Database,
-    title: "Database Layer",
-    desc: "Rekonsiliasi tabel & struktur data relasional",
-  },
-  {
-    icon: Server,
-    title: "API & Backend",
-    desc: "Integrasi layanan & validasi respons",
-  },
-  {
-    icon: CheckSquare,
-    title: "Data Validation",
-    desc: "Cek null, duplikasi & source-to-target SQL",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Software Testing",
-    desc: "Functional, integration, performance & security",
-  },
-];
-
-const PIPELINE = [
-  { step: "01", label: "Source Systems", sub: "Data Operasional" },
-  { step: "02", label: "ETL Pipeline", sub: "Extract · Transform" },
-  { step: "03", label: "SQL Validation", sub: "QA Reconciliation" },
-  { step: "04", label: "Verified ODS", sub: "Data Siap Pakai" },
-];
+const PILLAR_ICONS = [Database, Server, CheckSquare, ShieldCheck];
 
 /**
  * Diagram Proses Generik & Ilustrasi Teknis untuk BNI / Ideaco Confidential Case Study.
  * Strictly zero internal screenshots, zero customer data, zero internal URLs, zero credentials.
  */
 export default function ConfidentialArchitectureDiagram() {
+  const { t } = useLanguage();
+
   return (
     <div className="card-3d space-y-3.5 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEEEEE] pb-2.5">
@@ -55,10 +30,10 @@ export default function ConfidentialArchitectureDiagram() {
           </span>
           <div>
             <p className="font-chapter text-[11px] uppercase text-[#171717]">
-              Diagram Proses Generik · QA & Data Engineering
+              {t.showcase.confidentialTitle}
             </p>
             <p className="font-sans text-[11px] text-[#737373]">
-              Ilustrasi konseptual tanpa data internal maupun screenshot sistem
+              {t.showcase.confidentialSub}
             </p>
           </div>
         </div>
@@ -70,8 +45,8 @@ export default function ConfidentialArchitectureDiagram() {
 
       {/* 4 Conceptual Technical Illustration Pillars */}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        {PILLARS.map((pillar) => {
-          const Icon = pillar.icon;
+        {t.showcase.pillars.map((pillar, index) => {
+          const Icon = PILLAR_ICONS[index] || Database;
           return (
             <div
               key={pillar.title}
@@ -94,14 +69,14 @@ export default function ConfidentialArchitectureDiagram() {
       {/* Generic ETL + QA Flow Diagram */}
       <div className="rounded-xl border border-[#EEEEEE] bg-white p-3">
         <p className="font-chapter mb-2 text-[10px] uppercase text-[#737373]">
-          Alur Validasi Data Generik (Source-to-Target)
+          {t.showcase.genericFlowTitle}
         </p>
         <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:items-center sm:justify-between">
-          {PIPELINE.map((node, index) => (
+          {t.showcase.pipeline.map((node, index) => (
             <React.Fragment key={node.step}>
               <div className="flex flex-1 flex-col rounded-lg border border-[#EEEEEE] bg-white px-2.5 py-2 shadow-[inset_0_-2px_0_#00FFFF]">
                 <span className="font-sans text-[10px] font-bold text-[#737373]">
-                  TAHAP {node.step}
+                  {t.showcase.stageLabel} {node.step}
                 </span>
                 <span className="font-sans text-xs font-bold text-[#171717]">
                   {node.label}
@@ -110,7 +85,7 @@ export default function ConfidentialArchitectureDiagram() {
                   {node.sub}
                 </span>
               </div>
-              {index < PIPELINE.length - 1 && (
+              {index < t.showcase.pipeline.length - 1 && (
                 <ArrowRight
                   aria-hidden="true"
                   className="hidden h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)] sm:block"

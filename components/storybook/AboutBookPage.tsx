@@ -3,6 +3,7 @@
 import React from "react";
 import { Compass, GraduationCap, Layers } from "lucide-react";
 import BookPage from "@/components/storybook/BookPage";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import MangaCharacterPanel from "@/components/storybook/MangaCharacterPanel";
 import type { Education, Profile } from "@/types/portfolio";
 
@@ -15,12 +16,14 @@ interface AboutBookPageProps {
 
 const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
   ({ profile, education, pageNumber, totalPages }, ref) => {
+    const { t } = useLanguage();
+
     return (
       <BookPage
         ref={ref}
-        chapterNumber="TENTANG SAYA"
-        sectionName="Profil & Pendidikan"
-        period="Latar Belakang"
+        chapterNumber={t.about.chapterNumber}
+        sectionName={t.about.sectionName}
+        period={t.about.period}
         authorName={profile.name}
         pageNumber={pageNumber}
         totalPages={totalPages}
@@ -31,10 +34,10 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
             <div className="min-w-0 sm:col-span-7">
               <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
                 <span className="h-2.5 w-2.5 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
-                Bagian 01 — Tentang Saya
+                {t.about.eyebrow}
               </p>
               <h2 className="mt-1.5 font-serif text-2xl font-semibold leading-tight text-[#171717] sm:text-[28px]">
-                Latar Belakang Profesional & Fondasi Kualitas
+                {t.about.heading}
               </h2>
               <p className="font-body mt-2 text-[14px] leading-[1.75] text-[#525252] sm:text-[15px]">
                 {profile.aboutSummary}
@@ -44,7 +47,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
               <MangaCharacterPanel
                 src={education.characterImage}
                 alt="Ilustrasi anime belajar dan pendidikan sarjana Sistem Informasi"
-                speech="Fondasi Sistem Informasi!"
+                speech={t.about.speech}
                 size="sm"
               />
             </div>
@@ -73,10 +76,10 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                   <GraduationCap className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                  Riwayat Pendidikan
+                  {t.about.educationBadge}
                 </span>
                 <span className="rounded-full bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[11px] font-bold text-[#171717]">
-                  Lulus {education.graduationYear}
+                  {t.about.graduated} {education.graduationYear}
                 </span>
               </div>
               <h3 className="mt-1 font-serif text-lg font-semibold text-[#171717]">
@@ -96,7 +99,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                   <Layers className="h-3.5 w-3.5" />
                 </span>
                 <h3 className="font-chapter text-xs uppercase text-[#171717]">
-                  Bidang Keahlian
+                  {t.about.expertiseTitle}
                 </h3>
               </div>
               <ul className="space-y-1.5">
@@ -118,7 +121,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                   <Compass className="h-3.5 w-3.5" />
                 </span>
                 <h3 className="font-chapter text-xs uppercase text-[#171717]">
-                  Minat Profesional
+                  {t.about.interestsTitle}
                 </h3>
               </div>
               <ul className="space-y-1.5">

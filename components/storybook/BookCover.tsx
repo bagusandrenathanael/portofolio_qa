@@ -2,6 +2,7 @@
 
 import React from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import { STORYBOOK_CHARACTERS } from "@/lib/storybook-utils";
 
 interface BookCoverProps {
@@ -12,6 +13,8 @@ interface BookCoverProps {
 
 const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
   ({ authorName, profession, onStartReading }, ref) => {
+    const { t } = useLanguage();
+
     return (
       <div
         ref={ref}
@@ -57,7 +60,7 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
               </span>
 
               <h3 className="mt-1.5 font-serif text-3xl font-semibold leading-[1.1] tracking-tight text-[#171717] sm:text-4xl">
-                Perjalanan Karier Saya
+                {t.cover.title}
               </h3>
 
               <div className="my-3 flex items-center justify-center gap-3">
@@ -67,7 +70,7 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
               </div>
 
               <p className="max-w-sm font-serif text-sm italic leading-relaxed text-[#525252] sm:text-base">
-                “Dari Pembelajaran Menuju Membangun Kualitas.”
+                {t.cover.quote}
               </p>
 
               {/* Editorial Manga Cover Illustration (04_experience_team.png) */}
@@ -96,7 +99,7 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
                   }}
                   className="btn-3d-primary min-h-[44px] rounded-full px-7 py-2.5 font-sans text-xs font-bold tracking-wide"
                 >
-                  <span>Mulai Membaca Bab 01</span>
+                  <span>{t.cover.startBtn}</span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-[#171717]" />
                 </button>
               </div>

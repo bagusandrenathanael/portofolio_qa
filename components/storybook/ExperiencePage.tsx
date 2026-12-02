@@ -4,6 +4,7 @@ import React from "react";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import type { Experience, MediaAsset } from "@/types/portfolio";
 import type { Chapter } from "@/types/storybook";
@@ -29,6 +30,8 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
     },
     ref,
   ) => {
+    const { t } = useLanguage();
+
     return (
       <BookPage
         ref={ref}
@@ -87,7 +90,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
           {/* 3D Card: Responsibilities */}
           <div className="card-3d p-4">
             <h4 className="font-chapter mb-2.5 text-[11px] uppercase text-[#171717]">
-              Tanggung Jawab Utama
+              {t.experience.responsibilities}
             </h4>
             <ul className="space-y-2">
               {experience.responsibilities.map((item, idx) => (
@@ -105,7 +108,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
           {/* Tools & Technology */}
           <div>
             <h4 className="font-chapter mb-2 text-[11px] uppercase text-[#737373]">
-              Tools & Teknologi
+              {t.experience.tools}
             </h4>
             <div className="flex flex-wrap gap-1.5">
               {experience.tools.map((tool) => (
@@ -133,7 +136,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
             <div className="card-3d border-l-4 border-l-[#00FFFF] p-3.5">
               <div className="font-chapter mb-1 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                 <Sparkles className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                <span>Pembelajaran Penting</span>
+                <span>{t.experience.keyLearning}</span>
               </div>
               <p className="font-serif text-sm italic leading-relaxed text-[#171717]">
                 {experience.learnings[0]}

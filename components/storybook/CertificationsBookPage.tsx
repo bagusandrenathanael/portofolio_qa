@@ -4,6 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Award, Calendar, ExternalLink, Maximize2 } from "lucide-react";
 import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import { STORYBOOK_CHARACTERS } from "@/lib/storybook-utils";
 import type { CertificationItem, MediaAsset } from "@/types/portfolio";
 
@@ -15,18 +16,20 @@ interface CertificationsBookPageProps {
   onPreviewImage: (image: MediaAsset) => void;
 }
 
-function categoryForCertification(item: CertificationItem) {
+type CertCategoryKey = "qa" | "automation" | "development" | "other";
+
+function categoryKeyForCertification(item: CertificationItem): CertCategoryKey {
   const text = `${item.title} ${item.issuer}`.toLowerCase();
   if (/playwright|appium|automation|selenium|devops|github actions/.test(text)) {
-    return "Otomasi";
+    return "automation";
   }
   if (/testing|software testing|qa|quality assurance|bug writing/.test(text)) {
-    return "QA & Pengujian";
+    return "qa";
   }
   if (/development|java|spring|programming|databricks|machine learning/.test(text)) {
-    return "Pengembangan";
+    return "development";
   }
-  return "Lainnya";
+  return "other";
 }
 
 function resolveCertificateLogo(item: CertificationItem): string {
@@ -41,32 +44,34 @@ const CertificationsBookPage = React.forwardRef<
   HTMLDivElement,
   CertificationsBookPageProps
 >(({ authorName, certifications, pageNumber, totalPages, onPreviewImage }, ref) => {
-  const [activeCategory, setActiveCategory] = useState<string>("Semua");
+  const { t } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState<"all" | CertCategoryKey>("all");
 
   const categories = useMemo(() => {
-    const order = ["QA & Pengujian", "Otomasi", "Pengembangan", "Lainnya"];
+    const order: CertCategoryKey[] = ["qa", "automation", "development", "other"];
     return order
-      .map((label) => ({
-        label,
-        count: certifications.filter((item) => categoryForCertification(item) === label)
+      .map((key) => ({
+        key,
+        label: t.certifications.categories[key],
+        count: certifications.filter((item) => categoryKeyForCertification(item) === key)
           .length,
       }))
       .filter((group) => group.count > 0);
-  }, [certifications]);
+  }, [certifications, t]);
 
   const filteredCertifications = useMemo(() => {
-    if (activeCategory === "Semua") return certifications;
+    if (activeCategory === "all") return certifications;
     return certifications.filter(
-      (item) => categoryForCertification(item) === activeCategory,
+      (item) => categoryKeyForCertification(item) === activeCategory,
     );
   }, [activeCategory, certifications]);
 
   return (
     <BookPage
       ref={ref}
-      chapterNumber="SERTIFIKASI"
-      sectionName="Kredensial & Pelatihan"
-      period={`${certifications.length} Kredensial`}
+      chapterNumber={t.certifications.chapterNumber}
+      sectionName={t.certifications.sectionName}
+      period={`${certifications.length} ${t.certifications.periodUnit}`}
       authorName={authorName}
       pageNumber={pageNumber}
       totalPages={totalPages}
@@ -77,14 +82,14 @@ const CertificationsBookPage = React.forwardRef<
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
               <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
-              Bagian 04 — Sertifikasi & Kredensial
+              {t.certifications.eyebrow}
             </span>
             <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
               VERIFIED LEARNING!
             </span>
           </div>
           <h2 className="mt-1 font-serif text-xl font-semibold leading-tight text-[#171717] sm:text-2xl">
-            Sertifikasi Profesional & Pembelajaran Berkelanjutan
+            {t.certifications.heading}
           </h2>
         </div>
 
@@ -93,7 +98,7 @@ const CertificationsBookPage = React.forwardRef<
           pose="explaining"
           customSrc={STORYBOOK_CHARACTERS.projectDocumentation}
           customAlt="Karakter anime memperlihatkan dokumentasi sertifikasi dan kredensial profesional"
-          speech="Berikut seluruh sertifikasi dan kredensial pelatihan yang saya miliki untuk memperkuat keahlian QA, otomasi pengujian, pengembangan, dan kompetensi profesional. Klik gambar sertifikat untuk memperbesar."
+          speech={t.certifications.speech}
           compact
         />
 
@@ -101,7 +106,7 @@ const CertificationsBookPage = React.forwardRef<
         <div
           data-no-flip="true"
           role="group"
-          aria-label="Filter kategori sertifikasi"
+          aria-label={t.certifications.sectionName}
           className="flex flex-wrap gap-1.5"
           onMouseDown={(e) => e.stopPropagation()}
           onPointerDown={(e) => e.stopPropagation()}
@@ -112,27 +117,27 @@ const CertificationsBookPage = React.forwardRef<
             data-testid="cert-filter-all"
             onClick={(e) => {
               e.stopPropagation();
-              setActiveCategory("Semua");
+              setActiveCategory("all");
             }}
             className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
-              activeCategory === "Semua"
+              activeCategory === "all"
                 ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
                 : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#00FFFF] hover:text-[#171717]"
             }`}
           >
-            Semua Kredensial ({certifications.length})
+            {t.certifications.allFilter} ({certifications.length})
           </button>
 
           {categories.map((group) => {
-            const isActive = activeCategory === group.label;
+            const isActive = activeCategory === group.key;
             return (
               <button
-                key={group.label}
+                key={group.key}
                 type="button"
-                data-testid={`cert-filter-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                data-testid={`cert-filter-${group.key}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setActiveCategory(group.label);
+                  setActiveCategory(group.key);
                 }}
                 className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
                   isActive
@@ -156,7 +161,8 @@ const CertificationsBookPage = React.forwardRef<
         >
           {filteredCertifications.map((cert, index) => {
             const logoSrc = resolveCertificateLogo(cert);
-            const category = categoryForCertification(cert);
+            const categoryKey = categoryKeyForCertification(cert);
+            const category = t.certifications.categories[categoryKey];
 
             return (
               <article
@@ -231,7 +237,7 @@ const CertificationsBookPage = React.forwardRef<
                       className="btn-3d-secondary rounded-full px-2.5 py-0.5 font-sans text-[10px] font-semibold"
                     >
                       <Maximize2 className="h-2.5 w-2.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                      <span>Perbesar</span>
+                      <span>{t.certifications.zoom}</span>
                     </button>
 
                     {cert.url && (
@@ -242,7 +248,7 @@ const CertificationsBookPage = React.forwardRef<
                         data-testid={`cert-verify-${index}`}
                         className="btn-3d-primary rounded-full px-2.5 py-0.5 font-sans text-[10px] font-bold"
                       >
-                        <span>Verifikasi</span>
+                        <span>{t.certifications.verify}</span>
                         <ExternalLink className="h-2.5 w-2.5 text-[#171717]" />
                       </a>
                     )}

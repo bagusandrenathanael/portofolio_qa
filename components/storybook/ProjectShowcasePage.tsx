@@ -21,7 +21,9 @@ import AnimePresenter from "@/components/storybook/AnimePresenter";
 import BookPage from "@/components/storybook/BookPage";
 import BrowserMockup from "@/components/storybook/BrowserMockup";
 import ConfidentialArchitectureDiagram from "@/components/storybook/ConfidentialArchitectureDiagram";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import SmartphoneMockup from "@/components/storybook/SmartphoneMockup";
+import type { SupportedLocale } from "@/lib/storybook-i18n";
 import type {
   MediaAsset,
   ProjectShowcaseData,
@@ -46,15 +48,42 @@ const toolCategoryIcons: Record<ToolUsage["category"], LucideIcon> = {
   infra: Server,
 };
 
-const PGI_PUBLIC_HIGHLIGHTS = [
-  "Layanan Gadai Elektronik (HP, Laptop, Kamera, TV)",
-  "Layanan Gadai BPKB Kendaraan (Motor & Mobil)",
-  "Layanan Gadai Emas & Logam Mulia",
-  "Terintegrasi dengan Aplikasi Mobile GAOL (OJK)",
-];
+const PGI_PUBLIC_HIGHLIGHTS: Record<SupportedLocale, string[]> = {
+  id: [
+    "Layanan Gadai Elektronik (HP, Laptop, Kamera, TV)",
+    "Layanan Gadai BPKB Kendaraan (Motor & Mobil)",
+    "Layanan Gadai Emas & Logam Mulia",
+    "Terintegrasi dengan Aplikasi Mobile GAOL (OJK)",
+  ],
+  en: [
+    "Electronics Pawn Services (Phones, Laptops, Cameras, TVs)",
+    "Vehicle BPKB Pawn Services (Motorcycles & Cars)",
+    "Gold & Precious Metals Pawn Services",
+    "Integrated with GAOL Mobile App (OJK Supervised)",
+  ],
+  zh: [
+    "电子产品典当服务（手机、笔记本、相机、电视）",
+    "车辆所有权证（BPKB）典当服务（摩托车与汽车）",
+    "黄金与贵金属典当服务",
+    "与 GAOL 移动应用集成（OJK 监管）",
+  ],
+  ja: [
+    "電子機器の質預かりサービス（スマホ・PC・カメラ・TV）",
+    "車両 BPKB 担保サービス（バイク・自動車）",
+    "金・貴金属の質預かりサービス",
+    "GAOL モバイルアプリと連携（OJK 監督下）",
+  ],
+  ko: [
+    "전자제품 전당 서비스 (스마트폰, 노트북, 카메라, TV)",
+    "차량 BPKB 담보 서비스 (오토바이 및 자동차)",
+    "금 및 귀금속 전당 서비스",
+    "GAOL 모바일 앱과 연동 (OJK 감독)",
+  ],
+};
 
 const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePageProps>(
   ({ showcase, authorName, pageNumber, totalPages, onPreviewImage }, ref) => {
+    const { locale, t } = useLanguage();
     const isPgiPublicWeb = showcase.id === "pgi-public-web";
     const isPgiGaolMobile = showcase.id === "pgi-gaol-mobile";
     const isPgiInternalQa = showcase.id === "pgi-internal-qa";
@@ -135,12 +164,12 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           {/* D. PROJECT PREVIEW (Tailored strictly per product type!) */}
           {isPgiPublicWeb && showcase.externalLink && (
             <BrowserMockup
-              title="Pusat Gadai Indonesia — Website Publik"
+              title={`Pusat Gadai Indonesia — ${t.showcase.publicWebsiteLabel}`}
               urlDisplay="https://www.pusatgadaiindonesia.id/"
               externalLink={showcase.externalLink}
               iframeSupported={Boolean(showcase.iframeSupported)}
-              fallbackHighlights={PGI_PUBLIC_HIGHLIGHTS}
-              badgeLabel="Live Website Publik · OJK"
+              fallbackHighlights={PGI_PUBLIC_HIGHLIGHTS[locale]}
+              badgeLabel="Live Website · OJK"
             />
           )}
 
@@ -162,12 +191,12 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
 
           {isPgiInternalQa && showcase.previewImage && (
             <BrowserMockup
-              title="Pugindo Web App (Aplikasi Internal)"
-              urlDisplay="internal://pugindo-web-app · Akses Terbatas Perusahaan"
+              title="Pugindo Web App"
+              urlDisplay="internal://pugindo-web-app"
               iframeSupported={false}
               previewImage={showcase.previewImage}
               onPreviewImage={onPreviewImage}
-              badgeLabel="Dokumentasi Internal Aman"
+              badgeLabel="Internal QA Preview"
             />
           )}
 
@@ -179,7 +208,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               iframeSupported={false}
               previewImage={showcase.previewImage}
               onPreviewImage={onPreviewImage}
-              badgeLabel="Portal Login · Tanpa Kredensial"
+              badgeLabel="Login Portal · Public Preview"
             />
           )}
 
@@ -210,7 +239,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           {showcase.responsibilities && showcase.responsibilities.length > 0 && (
             <div className="card-3d p-3.5">
               <h4 className="font-chapter mb-2 text-[11px] uppercase text-[#171717]">
-                Kontribusi & Tanggung Jawab QA Saya
+                {t.showcase.responsibilities}
               </h4>
               <ul className="space-y-1.5">
                 {showcase.responsibilities.map((item, idx) => (
@@ -231,7 +260,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
             <div className="card-3d p-3.5">
               <h4 className="font-chapter mb-2 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                 <Layers className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                <span>Modul & Area yang Diuji</span>
+                <span>{t.showcase.modules}</span>
               </h4>
               <ul className="space-y-1.5">
                 {showcase.modulesTested.map((mod, idx) => (
@@ -254,7 +283,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
                 <div className="card-3d p-3.5">
                   <p className="font-chapter mb-1.5 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                    <span>Positive Test Case</span>
+                    <span>{t.showcase.positiveCase}</span>
                   </p>
                   <ul className="space-y-1.5">
                     {showcase.positiveScenarios.map((sc, idx) => (
@@ -273,7 +302,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
                 <div className="card-3d p-3.5">
                   <p className="font-chapter mb-1.5 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                     <ShieldAlert className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                    <span>Negative Test Case</span>
+                    <span>{t.showcase.negativeCase}</span>
                   </p>
                   <ul className="space-y-1.5">
                     {showcase.negativeScenarios.map((sc, idx) => (
@@ -294,7 +323,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           {showcase.toolsWithUsage && showcase.toolsWithUsage.length > 0 && (
             <div className="space-y-2">
               <h4 className="font-chapter text-[11px] uppercase text-[#737373]">
-                Tools & Teknologi yang Digunakan
+                {t.showcase.tools}
               </h4>
               <div className="grid gap-2 sm:grid-cols-2">
                 {showcase.toolsWithUsage.map((tool) => {
@@ -328,7 +357,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               {showcase.results && (
                 <div>
                   <h4 className="font-chapter text-[11px] uppercase text-[#171717]">
-                    Hasil Pengujian Terverifikasi
+                    {t.showcase.verifiedResults}
                   </h4>
                   <p className="font-body mt-1 text-[13px] leading-relaxed text-[#525252]">
                     {showcase.results}
@@ -338,7 +367,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               {showcase.defectPolicy && (
                 <p className="font-body border-t border-[#EEEEEE] pt-2 text-[12.5px] leading-relaxed text-[#525252]">
                   <strong className="font-semibold text-[#171717]">
-                    Pengelolaan Defect:
+                    {t.showcase.defectManagement}
                   </strong>{" "}
                   {showcase.defectPolicy}
                 </p>
@@ -350,7 +379,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
             <div className="card-3d border-l-4 border-l-[#00FFFF] p-3.5">
               <p className="font-chapter mb-1 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
                 <Sparkles className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-                <span>Pembelajaran Profesional</span>
+                <span>{t.showcase.learning}</span>
               </p>
               <p className="font-serif text-sm italic leading-relaxed text-[#171717]">
                 {showcase.learnings}

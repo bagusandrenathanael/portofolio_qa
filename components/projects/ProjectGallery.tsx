@@ -1,6 +1,7 @@
 "use client";
 
 import { Maximize2 } from "lucide-react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 import type { MediaAsset } from "@/types/portfolio";
 
 interface ProjectGalleryProps {
@@ -14,6 +15,7 @@ export default function ProjectGallery({
   onPreview,
   compact = false,
 }: ProjectGalleryProps) {
+  const { t } = useLanguage();
   if (!images.length) return null;
 
   return (
@@ -35,7 +37,7 @@ export default function ProjectGallery({
               e.stopPropagation();
               onPreview(img);
             }}
-            aria-label={`Perbesar gambar: ${img.alt}`}
+            aria-label={`${t.showcase.zoom}: ${img.alt}`}
             className="relative block w-full overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
           >
             <div
@@ -51,7 +53,7 @@ export default function ProjectGallery({
               />
               <span className="btn-3d-primary absolute bottom-2.5 right-2.5 rounded-full px-3 py-1 font-sans text-[11px] font-bold">
                 <Maximize2 className="h-3 w-3 text-[#171717]" />
-                <span>Perbesar</span>
+                <span>{t.showcase.zoom}</span>
               </span>
             </div>
           </button>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/components/storybook/LanguageContext";
 
 interface BookPageProps {
   chapterNumber: string;
@@ -36,6 +37,7 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
     },
     ref,
   ) => {
+    const { t } = useLanguage();
     const formattedPage = String(pageNumber).padStart(2, "0");
     const formattedTotal = String(totalPages).padStart(2, "0");
     const showSectionName =
@@ -110,7 +112,7 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
             <div className="flex shrink-0 items-center gap-2.5">
               <span className="hidden h-0.5 w-7 rounded-full bg-[#00FFFF] sm:inline-block" />
               <span className="font-sans text-xs font-medium tabular-nums text-[#737373]">
-                Hal. <strong className="font-semibold text-[#171717]">{formattedPage}</strong> / {formattedTotal}
+                {t.pagination.pageShort} <strong className="font-semibold text-[#171717]">{formattedPage}</strong> / {formattedTotal}
               </span>
             </div>
           </footer>

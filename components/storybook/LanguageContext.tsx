@@ -7,7 +7,8 @@ import {
   type SupportedLocale,
 } from "@/lib/storybook-i18n";
 
-const LOCALE_STORAGE_KEY = "storybook-locale";
+const DEFAULT_LOCALE: SupportedLocale = "en";
+const LOCALE_STORAGE_KEY = "storybook-locale-v2";
 
 interface LanguageContextValue {
   locale: SupportedLocale;
@@ -16,9 +17,9 @@ interface LanguageContextValue {
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
-  locale: "id",
+  locale: DEFAULT_LOCALE,
   setLocale: () => {},
-  t: UI_TEXT.id,
+  t: UI_TEXT[DEFAULT_LOCALE],
 });
 
 const localeListeners = new Set<() => void>();
@@ -28,14 +29,14 @@ function isValidLocale(value: string | null): value is SupportedLocale {
 }
 
 function getClientLocale(): SupportedLocale {
-  if (typeof window === "undefined") return "id";
+  if (typeof window === "undefined") return DEFAULT_LOCALE;
   try {
     const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
     if (isValidLocale(saved)) return saved;
   } catch {
     // Ignore storage errors
   }
-  return "id";
+  return DEFAULT_LOCALE;
 }
 
 function subscribeLocale(listener: () => void) {
@@ -55,7 +56,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const locale = useSyncExternalStore(
     subscribeLocale,
     getClientLocale,
-    () => "id" as SupportedLocale,
+    () => DEFAULT_LOCALE,
   );
 
   useEffect(() => {

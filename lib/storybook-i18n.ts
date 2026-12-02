@@ -8,11 +8,11 @@ export interface LocaleOption {
 }
 
 export const LOCALE_OPTIONS: LocaleOption[] = [
-  { code: "id", shortLabel: "ID", nativeLabel: "Bahasa Indonesia", englishLabel: "Indonesian" },
   { code: "en", shortLabel: "EN", nativeLabel: "English", englishLabel: "English" },
+  { code: "id", shortLabel: "ID", nativeLabel: "Bahasa Indonesia", englishLabel: "Indonesian" },
   { code: "zh", shortLabel: "中文", nativeLabel: "中文", englishLabel: "Chinese" },
-  { code: "ja", shortLabel: "日本語", nativeLabel: "日本語", englishLabel: "Japanese" },
   { code: "ko", shortLabel: "한국어", nativeLabel: "한국어", englishLabel: "Korean" },
+  { code: "ja", shortLabel: "日本語", nativeLabel: "日本語", englishLabel: "Japanese" },
 ];
 
 export interface StorybookUiText {

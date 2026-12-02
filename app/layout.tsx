@@ -5,7 +5,7 @@ import { profileData } from "@/data/profile";
 export const metadata: Metadata = {
   title: `${profileData.name} — ${profileData.professionalTitle} | The Journey`,
   description:
-    "The Journey — Anime Manga Storybook Portfolio. Setiap Pengalaman Memiliki Cerita, Setiap Proyek Meninggalkan Jejak.",
+    "The Journey — Anime Manga Storybook Portfolio. Every Experience Tells a Story, Every Project Leaves a Mark.",
   icons: {
     icon: profileData.profileImage,
     shortcut: profileData.profileImage,
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="id"
+      lang="en"
       className="scroll-smooth"
       style={
         {

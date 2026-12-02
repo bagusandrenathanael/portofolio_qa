@@ -133,7 +133,6 @@ function StorybookInner({
   const flipBookRef = useRef<FlipBookHandle | null>(null);
   const flipTimeoutRef = useRef<number | null>(null);
   const currentPageRef = useRef(0);
-  const mobileTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [currentPage, setCurrentPage] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
@@ -169,13 +168,13 @@ function StorybookInner({
       let height: number;
 
       if (vw < 640) {
-        // Mobile (360–430+): single full-width comfortable reading page, leaves room for 3D spine + bottom tab bar
+        // Mobile (360–430+): single full-width comfortable reading page, leaves room for 3D spine + stack
         width = Math.max(280, Math.min(stageWidth - 26, 420));
-        height = Math.max(460, Math.min(vh - (isFullscreen ? 140 : 250), 590));
+        height = Math.max(500, Math.min(vh - (isFullscreen ? 140 : 195), 620));
       } else if (vw < 1024) {
-        // Tablet (768–1023): well-proportioned single editorial page above mobile/tablet tab bar
+        // Tablet (768–1023): well-proportioned single editorial page
         width = Math.max(520, Math.min(stageWidth - 44, 700));
-        height = Math.max(500, Math.min(vh - (isFullscreen ? 140 : 250), 690));
+        height = Math.max(540, Math.min(vh - (isFullscreen ? 140 : 195), 720));
       } else {
         // Desktop (1280x720, 1366x768, 1440x900, 1600x900, 1920x1080)
         const maxBookW = isFullscreen ? 860 : 820;
@@ -365,18 +364,6 @@ function StorybookInner({
     return "experience";
   }, [currentPage, sectionPages]);
 
-  // Keep active mobile tab smoothly centered when turning book pages on mobile/tablet
-  useEffect(() => {
-    const activeEl = mobileTabRefs.current[activeNavId];
-    if (activeEl && window.innerWidth < 1024) {
-      activeEl.scrollIntoView({
-        behavior: reducedMotion ? "auto" : "smooth",
-        inline: "center",
-        block: "nearest",
-      });
-    }
-  }, [activeNavId, reducedMotion]);
-
   const shortBrand = localized.profile.name.split(" ").slice(0, 2).join(" ");
   const flipKey = `${bookSize.width}x${bookSize.height}-${reducedMotion ? "r" : "n"}`;
 
@@ -386,7 +373,7 @@ function StorybookInner({
       className={
         isFullscreen
           ? "fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#FFFFFF] text-[#171717]"
-          : "flex min-h-screen flex-col bg-[#FFFFFF] pb-[72px] text-[#171717] lg:pb-0"
+          : "flex min-h-screen flex-col bg-[#FFFFFF] text-[#171717]"
       }
     >
       {/* Semantic SSR summary */}
@@ -575,50 +562,6 @@ function StorybookInner({
             </div>
           </div>
         </footer>
-      )}
-
-      {/* Mobile & Tablet Fixed Bottom Tab Menu (< lg) with Lucide Icons */}
-      {!isFullscreen && (
-        <nav
-          aria-label="Navigasi tab seluler"
-          data-testid="mobile-tab-nav"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#EEEEEE] bg-white/95 shadow-[0_-6px_20px_-10px_rgba(23,23,23,0.12)] backdrop-blur-md lg:hidden"
-          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-        >
-          <div className="scrollbar-none mx-auto flex max-w-3xl items-center gap-1 overflow-x-auto px-2 py-1.5 sm:justify-center sm:gap-1.5 sm:px-4">
-            {navSections.map((item) => {
-              const isActive = activeNavId === item.id;
-              const NavIcon = item.Icon;
-              return (
-                <button
-                  key={item.id}
-                  ref={(el) => {
-                    mobileTabRefs.current[item.id] = el;
-                  }}
-                  type="button"
-                  onClick={() => handleSelectPage(item.page)}
-                  aria-current={isActive ? "page" : undefined}
-                  data-testid={`mobile-nav-${item.id}`}
-                  className={`flex min-h-[50px] min-w-[66px] flex-1 max-w-[110px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 font-sans transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
-                    isActive
-                      ? "bg-[#00FFFF] font-bold text-[#171717] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
-                      : "bg-white font-medium text-[#525252] hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
-                  }`}
-                >
-                  <NavIcon
-                    className={`h-4 w-4 shrink-0 ${
-                      isActive ? "text-[#171717]" : "text-[#737373]"
-                    }`}
-                    strokeWidth={isActive ? 2.2 : 1.9}
-                  />
-                  <span className="max-w-full truncate whitespace-nowrap text-[10px] leading-tight">
-                    {item.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
       )}
 
       {/* Daftar Isi / Chapter Index Drawer */}

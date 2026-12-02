@@ -2,7 +2,18 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { BookOpen, Download, List, Menu, X } from "lucide-react";
+import {
+  Award,
+  BookOpen,
+  Briefcase,
+  Code2,
+  Download,
+  FolderKanban,
+  Home,
+  List,
+  Mail,
+  User,
+} from "lucide-react";
 import BookNavigation from "@/components/storybook/BookNavigation";
 import ChapterIndex from "@/components/storybook/ChapterIndex";
 import FullscreenControl from "@/components/storybook/FullscreenControl";
@@ -122,11 +133,11 @@ function StorybookInner({
   const flipBookRef = useRef<FlipBookHandle | null>(null);
   const flipTimeoutRef = useRef<number | null>(null);
   const currentPageRef = useRef(0);
+  const mobileTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [currentPage, setCurrentPage] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
   const [chapterDrawerOpen, setChapterDrawerOpen] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [previewImage, setPreviewImage] = useState<MediaAsset | null>(null);
   const [bookSize, setBookSize] = useState({ width: 780, height: 600, startPage: 0 });
@@ -158,13 +169,13 @@ function StorybookInner({
       let height: number;
 
       if (vw < 640) {
-        // Mobile (360–430+): single full-width comfortable reading page, leaves room for 3D spine + stack
+        // Mobile (360–430+): single full-width comfortable reading page, leaves room for 3D spine + bottom tab bar
         width = Math.max(280, Math.min(stageWidth - 26, 420));
-        height = Math.max(500, Math.min(vh - (isFullscreen ? 140 : 195), 620));
+        height = Math.max(460, Math.min(vh - (isFullscreen ? 140 : 250), 590));
       } else if (vw < 1024) {
-        // Tablet (768–1023): well-proportioned single editorial page
+        // Tablet (768–1023): well-proportioned single editorial page above mobile/tablet tab bar
         width = Math.max(520, Math.min(stageWidth - 44, 700));
-        height = Math.max(540, Math.min(vh - (isFullscreen ? 140 : 195), 720));
+        height = Math.max(500, Math.min(vh - (isFullscreen ? 140 : 250), 690));
       } else {
         // Desktop (1280x720, 1366x768, 1440x900, 1600x900, 1920x1080)
         const maxBookW = isFullscreen ? 860 : 820;
@@ -300,10 +311,6 @@ function StorybookInner({
           setChapterDrawerOpen(false);
           return;
         }
-        if (mobileMenuOpen) {
-          setMobileMenuOpen(false);
-          return;
-        }
         if (isFullscreen) {
           void handleToggleFullscreen();
         }
@@ -323,7 +330,6 @@ function StorybookInner({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [
     chapterDrawerOpen,
-    mobileMenuOpen,
     isFullscreen,
     previewImage,
     handleNext,
@@ -338,13 +344,13 @@ function StorybookInner({
 
   const navSections = useMemo(
     () => [
-      { id: "hero", label: t.nav.hero, page: sectionPages.hero },
-      { id: "about", label: t.nav.about, page: sectionPages.about },
-      { id: "skills", label: t.nav.skills, page: sectionPages.skills },
-      { id: "certifications", label: t.nav.certifications, page: sectionPages.certifications },
-      { id: "experience", label: t.nav.experience, page: sectionPages.experience },
-      { id: "projects", label: t.nav.projects, page: sectionPages.projects },
-      { id: "contact", label: t.nav.contact, page: sectionPages.contact },
+      { id: "hero", label: t.nav.hero, page: sectionPages.hero, Icon: Home },
+      { id: "about", label: t.nav.about, page: sectionPages.about, Icon: User },
+      { id: "skills", label: t.nav.skills, page: sectionPages.skills, Icon: Code2 },
+      { id: "certifications", label: t.nav.certifications, page: sectionPages.certifications, Icon: Award },
+      { id: "experience", label: t.nav.experience, page: sectionPages.experience, Icon: Briefcase },
+      { id: "projects", label: t.nav.projects, page: sectionPages.projects, Icon: FolderKanban },
+      { id: "contact", label: t.nav.contact, page: sectionPages.contact, Icon: Mail },
     ],
     [sectionPages, t],
   );
@@ -359,6 +365,18 @@ function StorybookInner({
     return "experience";
   }, [currentPage, sectionPages]);
 
+  // Keep active mobile tab smoothly centered when turning book pages on mobile/tablet
+  useEffect(() => {
+    const activeEl = mobileTabRefs.current[activeNavId];
+    if (activeEl && window.innerWidth < 1024) {
+      activeEl.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [activeNavId, reducedMotion]);
+
   const shortBrand = localized.profile.name.split(" ").slice(0, 2).join(" ");
   const flipKey = `${bookSize.width}x${bookSize.height}-${reducedMotion ? "r" : "n"}`;
 
@@ -368,7 +386,7 @@ function StorybookInner({
       className={
         isFullscreen
           ? "fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#FFFFFF] text-[#171717]"
-          : "flex min-h-screen flex-col bg-[#FFFFFF] text-[#171717]"
+          : "flex min-h-screen flex-col bg-[#FFFFFF] pb-[72px] text-[#171717] lg:pb-0"
       }
     >
       {/* Semantic SSR summary */}
@@ -402,10 +420,11 @@ function StorybookInner({
             </span>
           </button>
 
-          {/* Desktop Section Tabs (Synced with Book Pages — lg+ to prevent Tablet 768px clipping) */}
+          {/* Desktop Section Tabs with Lucide Icons (lg+ single-row) */}
           <nav aria-label="Navigasi bagian portofolio" className="hidden items-center gap-0.5 lg:flex xl:gap-1">
             {navSections.map((item) => {
               const isActive = activeNavId === item.id;
+              const NavIcon = item.Icon;
               return (
                 <button
                   key={item.id}
@@ -413,19 +432,27 @@ function StorybookInner({
                   onClick={() => handleSelectPage(item.page)}
                   aria-current={isActive ? "page" : undefined}
                   data-testid={`nav-${item.id}`}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] xl:px-3 ${
+                  className={`group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 font-sans text-[11px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] xl:gap-1.5 xl:px-2.5 xl:text-xs ${
                     isActive
                       ? "bg-[#00FFFF] text-[#171717] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
                       : "text-[#525252] hover:bg-white hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
                   }`}
                 >
-                  {item.label}
+                  <NavIcon
+                    className={`h-3.5 w-3.5 shrink-0 transition-colors ${
+                      isActive
+                        ? "text-[#171717]"
+                        : "text-[#737373] group-hover:text-[#171717]"
+                    }`}
+                    strokeWidth={2}
+                  />
+                  <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
 
-          {/* Right Controls: Language Switcher, Daftar Isi, Fullscreen, Unduh CV, Mobile/Tablet Menu */}
+          {/* Right Controls: Language Switcher, Daftar Isi, Fullscreen, Unduh CV */}
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <LanguageSwitcher />
 
@@ -437,7 +464,7 @@ function StorybookInner({
               className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold sm:px-3"
             >
               <List className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
-              <span className="hidden sm:inline">{t.nav.toc}</span>
+              <span className="hidden sm:inline lg:hidden xl:inline">{t.nav.toc}</span>
             </button>
 
             <FullscreenControl
@@ -463,55 +490,8 @@ function StorybookInner({
               <Download className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               <span>{t.nav.downloadCv}</span>
             </a>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileMenuOpen}
-              data-testid="mobile-menu-btn"
-              className="btn-3d-secondary h-9 w-9 shrink-0 rounded-full p-0 lg:hidden"
-            >
-              {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
           </div>
         </div>
-
-        {/* Mobile & Tablet Menu Dropdown */}
-        {mobileMenuOpen && (
-          <div className="border-t border-[#EEEEEE] bg-white px-4 py-4 shadow-md lg:hidden">
-            <nav aria-label="Navigasi seluler" className="grid grid-cols-2 gap-2">
-              {navSections.map((item) => {
-                const isActive = activeNavId === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      handleSelectPage(item.page);
-                      setMobileMenuOpen(false);
-                    }}
-                    className={`rounded-xl border px-3 py-2.5 text-left font-sans text-xs font-semibold ${
-                      isActive
-                        ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
-                        : "border-[#EEEEEE] bg-white text-[#171717] hover:border-[#00FFFF]"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
-            <a
-              href={localized.profile.cvUrl}
-              download={localized.profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
-              className="btn-3d-primary mt-3 flex min-h-[42px] w-full rounded-full px-4 py-2.5 font-sans text-xs font-bold"
-            >
-              <Download className="h-3.5 w-3.5 text-[#171717]" />
-              <span>{t.nav.downloadCv}</span>
-            </a>
-          </div>
-        )}
       </header>
 
       {/* Main Full-Book Reading Desk */}
@@ -595,6 +575,50 @@ function StorybookInner({
             </div>
           </div>
         </footer>
+      )}
+
+      {/* Mobile & Tablet Fixed Bottom Tab Menu (< lg) with Lucide Icons */}
+      {!isFullscreen && (
+        <nav
+          aria-label="Navigasi tab seluler"
+          data-testid="mobile-tab-nav"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#EEEEEE] bg-white/95 shadow-[0_-6px_20px_-10px_rgba(23,23,23,0.12)] backdrop-blur-md lg:hidden"
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <div className="scrollbar-none mx-auto flex max-w-3xl items-center gap-1 overflow-x-auto px-2 py-1.5 sm:justify-center sm:gap-1.5 sm:px-4">
+            {navSections.map((item) => {
+              const isActive = activeNavId === item.id;
+              const NavIcon = item.Icon;
+              return (
+                <button
+                  key={item.id}
+                  ref={(el) => {
+                    mobileTabRefs.current[item.id] = el;
+                  }}
+                  type="button"
+                  onClick={() => handleSelectPage(item.page)}
+                  aria-current={isActive ? "page" : undefined}
+                  data-testid={`mobile-nav-${item.id}`}
+                  className={`flex min-h-[50px] min-w-[66px] flex-1 max-w-[110px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl px-2 py-1.5 font-sans transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
+                    isActive
+                      ? "bg-[#00FFFF] font-bold text-[#171717] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
+                      : "bg-white font-medium text-[#525252] hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
+                  }`}
+                >
+                  <NavIcon
+                    className={`h-4 w-4 shrink-0 ${
+                      isActive ? "text-[#171717]" : "text-[#737373]"
+                    }`}
+                    strokeWidth={isActive ? 2.2 : 1.9}
+                  />
+                  <span className="max-w-full truncate whitespace-nowrap text-[10px] leading-tight">
+                    {item.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
       )}
 
       {/* Daftar Isi / Chapter Index Drawer */}

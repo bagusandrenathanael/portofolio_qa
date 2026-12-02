@@ -1,3 +1,4 @@
+import SplashScreen from "@/components/storybook/SplashScreen";
 import Storybook from "@/components/storybook/Storybook";
 import { buildStorybookBundle } from "@/lib/storybook-utils";
 
@@ -18,19 +19,22 @@ export default function Home() {
   } = buildStorybookBundle();
 
   return (
-    <Storybook
-      profile={profile}
-      education={education}
-      skills={skills}
-      hardSkills={hardSkills}
-      softSkills={softSkills}
-      certifications={certifications}
-      experiences={experiences}
-      projects={projects}
-      showcases={showcases}
-      chapters={chapters}
-      chapterIndex={chapterIndex}
-      sectionPages={sectionPages}
-    />
+    <>
+      <SplashScreen />
+      <Storybook
+        profile={profile}
+        education={education}
+        skills={skills}
+        hardSkills={hardSkills}
+        softSkills={softSkills}
+        certifications={certifications}
+        experiences={experiences}
+        projects={projects}
+        showcases={showcases}
+        chapters={chapters}
+        chapterIndex={chapterIndex}
+        sectionPages={sectionPages}
+      />
+    </>
   );
 }

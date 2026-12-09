@@ -38,7 +38,7 @@ export default function BookNavigation({
           data-testid="book-prev-btn"
           className="btn-3d-secondary min-h-[42px] rounded-full px-4 py-2 font-sans text-xs font-semibold sm:px-5"
         >
-          <ChevronLeft className="h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+          <ChevronLeft className="h-4 w-4 shrink-0 text-[#171717]" />
           <span>{t.pagination.prev}</span>
         </button>
 
@@ -48,7 +48,7 @@ export default function BookNavigation({
               {t.pagination.page} <strong>{currentPage + 1}</strong> / {totalPages}
             </span>
             <span className="text-[#EEEEEE]">·</span>
-            <span className="rounded-full bg-[#00FFFF] px-2 py-0.5 text-[11px] font-bold text-[#171717]">
+            <span className="rounded-full bg-[#171717] px-2 py-0.5 text-[11px] font-bold text-[#FFFFFF]">
               {progress}%
             </span>
           </div>
@@ -61,7 +61,7 @@ export default function BookNavigation({
             aria-label="Reading progress"
           >
             <div
-              className="h-full rounded-full bg-[#00FFFF] transition-all duration-300"
+              className="h-full rounded-full bg-[#171717] transition-all duration-300"
               style={{ width: `${Math.max(4, progress)}%` }}
             />
           </div>

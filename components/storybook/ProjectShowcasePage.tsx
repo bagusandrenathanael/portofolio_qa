@@ -105,7 +105,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           <div className="flex items-start justify-between gap-3 border-b border-[#EEEEEE] pb-3">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-manga inline-block rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+                <span className="font-manga inline-block rounded-md bg-[#171717] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
                   {showcase.mangaStamp}
                 </span>
                 <span className="font-sans text-[11px] font-semibold text-[#525252]">
@@ -152,8 +152,8 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               </p>
             )}
             {showcase.disclaimer && (
-              <div className="flex items-start gap-2 rounded-xl border border-[#EEEEEE] border-l-4 border-l-[#00FFFF] bg-white px-3 py-2">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <div className="flex items-start gap-2 rounded-xl border border-[#EEEEEE] border-l-4 border-l-[#171717] bg-white px-3 py-2">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#171717]" />
                 <p className="font-sans text-[11px] leading-relaxed text-[#525252]">
                   {showcase.disclaimer}
                 </p>
@@ -220,7 +220,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               {showcase.confidentialSteps.map((item) => (
                 <div key={item.step} className="card-3d p-3.5">
                   <div className="mb-1.5 flex items-center gap-2">
-                    <span className="rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold text-[#171717]">
+                    <span className="rounded-full bg-[#171717] px-2 py-0.5 font-sans text-[10px] font-bold text-[#FFFFFF]">
                       {item.step}
                     </span>
                     <h4 className="font-chapter text-[11px] uppercase text-[#171717]">
@@ -247,7 +247,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
                     key={idx}
                     className="font-body flex items-start gap-2 text-[13px] leading-relaxed text-[#171717]"
                   >
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#171717]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -259,7 +259,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           {showcase.modulesTested && showcase.modulesTested.length > 0 && (
             <div className="card-3d p-3.5">
               <h4 className="font-chapter mb-2 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <Layers className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <Layers className="h-3.5 w-3.5 text-[#171717]" />
                 <span>{t.showcase.modules}</span>
               </h4>
               <ul className="space-y-1.5">
@@ -268,7 +268,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
                     key={idx}
                     className="font-body flex items-start gap-2 text-[13px] leading-relaxed text-[#525252]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                     <span>{mod}</span>
                   </li>
                 ))}
@@ -282,7 +282,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               {showcase.positiveScenarios && showcase.positiveScenarios.length > 0 && (
                 <div className="card-3d p-3.5">
                   <p className="font-chapter mb-1.5 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#171717]" />
                     <span>{t.showcase.positiveCase}</span>
                   </p>
                   <ul className="space-y-1.5">
@@ -301,7 +301,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
               {showcase.negativeScenarios && showcase.negativeScenarios.length > 0 && (
                 <div className="card-3d p-3.5">
                   <p className="font-chapter mb-1.5 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                    <ShieldAlert className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <ShieldAlert className="h-3.5 w-3.5 text-[#171717]" />
                     <span>{t.showcase.negativeCase}</span>
                   </p>
                   <ul className="space-y-1.5">
@@ -333,7 +333,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
                       key={tool.name}
                       className="card-3d flex items-start gap-2.5 p-2.5"
                     >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#00FFFF]">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFFFFF]">
                         <Icon className="h-3.5 w-3.5" />
                       </span>
                       <div className="min-w-0">
@@ -376,9 +376,9 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           )}
 
           {showcase.learnings && (
-            <div className="card-3d border-l-4 border-l-[#00FFFF] p-3.5">
+            <div className="card-3d border-l-4 border-l-[#171717] p-3.5">
               <p className="font-chapter mb-1 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <Sparkles className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#171717]" />
                 <span>{t.showcase.learning}</span>
               </p>
               <p className="font-serif text-sm italic leading-relaxed text-[#171717]">
@@ -390,7 +390,7 @@ const ProjectShowcasePage = React.forwardRef<HTMLDivElement, ProjectShowcasePage
           {showcase.nextHint && (
             <p className="font-comic inline-flex items-center gap-1.5 text-xs font-bold text-[#525252] sm:text-[13px]">
               <span>{showcase.nextHint}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#171717]" />
             </p>
           )}
         </div>

@@ -48,7 +48,7 @@ export default function LanguageSwitcher() {
         aria-haspopup="listbox"
         className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold sm:px-3"
       >
-        <Languages className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+        <Languages className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
         <span data-testid="lang-current-code">{currentOption.shortLabel}</span>
         <ChevronDown
           className={`h-3 w-3 shrink-0 text-[#737373] transition-transform ${
@@ -79,8 +79,8 @@ export default function LanguageSwitcher() {
                 }}
                 className={`flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-left font-sans text-xs transition-colors ${
                   isSelected
-                    ? "bg-[#00FFFF] font-bold text-[#171717]"
-                    : "bg-white font-medium text-[#171717] hover:bg-[#FFFFFF] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
+                    ? "bg-[#171717] font-bold text-[#FFFFFF]"
+                    : "bg-white font-medium text-[#171717] hover:bg-[#FFFFFF] hover:shadow-[inset_0_0_0_1px_#171717]"
                 }`}
               >
                 <span className="flex min-w-0 items-center gap-2">
@@ -95,7 +95,7 @@ export default function LanguageSwitcher() {
                   </span>
                   <span className="truncate">{opt.nativeLabel}</span>
                 </span>
-                {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#171717]" />}
+                {isSelected && <Check className="h-3.5 w-3.5 shrink-0 text-[#FFFFFF]" />}
               </button>
             );
           })}

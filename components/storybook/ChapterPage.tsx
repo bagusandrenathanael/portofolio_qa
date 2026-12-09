@@ -148,10 +148,10 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                 <div className="min-w-0 sm:col-span-7">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                      <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                      <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                       {pageContent.eyebrow || chapter.chapterNumber}
                     </span>
-                    <span className="font-manga rounded-md bg-[#00FFFF] px-2 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+                    <span className="font-manga rounded-md bg-[#171717] px-2 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
                       {visual.mangaStamp}
                     </span>
                   </div>
@@ -207,7 +207,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                         className="h-full w-full object-contain"
                       />
                     ) : (
-                      <GraduationCap className="h-5 w-5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                      <GraduationCap className="h-5 w-5 text-[#171717]" />
                     )}
                   </div>
                   <div className="min-w-0">
@@ -224,7 +224,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
               )}
 
               {pageContent.quote && (
-                <blockquote className="rounded-r-xl border border-[#EEEEEE] border-l-4 border-l-[#00FFFF] bg-white py-3 pl-4 pr-3.5 font-serif text-sm italic leading-relaxed text-[#171717] sm:text-base">
+                <blockquote className="rounded-r-xl border border-[#EEEEEE] border-l-4 border-l-[#171717] bg-white py-3 pl-4 pr-3.5 font-serif text-sm italic leading-relaxed text-[#171717] sm:text-base">
                   “{pageContent.quote}”
                 </blockquote>
               )}
@@ -253,7 +253,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                         key={item}
                         className="font-body flex items-start gap-2 text-[13.5px] text-[#171717]"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -264,7 +264,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
 
             <div className="font-comic flex items-center gap-2 text-xs font-bold text-[#525252] sm:text-[13px]">
               <span>{t.chapter.flipHint}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#171717]" />
             </div>
           </div>
         )}
@@ -274,7 +274,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
           <div className="flex flex-col justify-between gap-4 py-1">
             <div>
               <p className="font-chapter inline-flex items-center gap-2 text-[11px] uppercase text-[#171717]">
-                <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                 {pageContent.eyebrow}
               </p>
               <h3 className="font-manga mt-1.5 text-3xl leading-[1.08] text-[#171717] sm:text-4xl">
@@ -305,7 +305,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                         key={item}
                         className="font-body flex items-start gap-2.5 text-[13.5px] leading-relaxed text-[#171717]"
                       >
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -322,7 +322,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                 {pageContent.nextChapterHint && (
                   <p className="font-comic mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#525252] sm:text-[13px]">
                     <span>{pageContent.nextChapterHint}</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#171717]" />
                   </p>
                 )}
               </div>
@@ -340,7 +340,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                     <span className="font-chapter text-[11px] uppercase text-[#171717]">
                       {pageContent.eyebrow}
                     </span>
-                    <span className="font-manga rounded-md bg-[#00FFFF] px-2 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+                    <span className="font-manga rounded-md bg-[#171717] px-2 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
                       NEXT CHAPTER!
                     </span>
                   </div>
@@ -369,7 +369,7 @@ const ChapterPage = React.forwardRef<HTMLDivElement, ChapterPageProps>(
                   {pageContent.goals.map((goal) => (
                     <div key={goal.title} className="card-3d p-3.5">
                       <div className="flex items-center gap-2">
-                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#171717] text-[#00FFFF]">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#171717] text-[#FFFFFF]">
                           <Compass className="h-3.5 w-3.5" />
                         </span>
                         <h4 className="font-chapter text-[11px] uppercase leading-snug text-[#171717]">

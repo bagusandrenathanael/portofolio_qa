@@ -42,11 +42,11 @@ export default function AnimePresenter({
       {/* Minimalist Cyan Manga Corner Marks */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-[#00FFFF]"
+        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-[#171717]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#00FFFF]"
+        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#171717]"
       />
 
       {/* Character Portrait Frame */}
@@ -63,15 +63,15 @@ export default function AnimePresenter({
             className="h-full w-auto max-w-full object-contain object-bottom transition-transform duration-300 hover:scale-[1.03]"
           />
         </div>
-        <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-[#171717]">
-          <Sparkles className="h-2.5 w-2.5 text-[#171717]" />
+        <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#171717] px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF]">
+          <Sparkles className="h-2.5 w-2.5 text-[#FFFFFF]" />
           <span>{asset.label}</span>
         </span>
       </div>
 
       {/* Speech Bubble Narration */}
       <div className="relative min-w-0 flex-1">
-        <div className="relative rounded-2xl border border-[#EEEEEE] border-l-4 border-l-[#00FFFF] bg-white px-3.5 py-2.5 shadow-xs">
+        <div className="relative rounded-2xl border border-[#EEEEEE] border-l-4 border-l-[#171717] bg-white px-3.5 py-2.5 shadow-xs">
           <p className="font-comic text-[13px] font-bold leading-relaxed text-[#171717] sm:text-[14px]">
             “{speech}”
           </p>

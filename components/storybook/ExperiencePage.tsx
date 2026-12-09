@@ -46,7 +46,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
           {/* Company Identity Header */}
           <div className="flex items-start justify-between gap-3 border-b border-[#EEEEEE] pb-3">
             <div className="min-w-0">
-              <span className="font-manga inline-block rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-sm tracking-[0.08em] text-[#171717]">
+              <span className="font-manga inline-block rounded-md bg-[#171717] px-2.5 py-0.5 text-sm tracking-[0.08em] text-[#FFFFFF]">
                 {chapter.chapterNumber} · EXPERIENCE!
               </span>
               <h3 className="mt-1.5 font-serif text-2xl font-semibold leading-snug text-[#171717]">
@@ -98,7 +98,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
                   key={idx}
                   className="font-body flex items-start gap-2 text-[13.5px] leading-relaxed text-[#171717] sm:text-[14px]"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#171717]" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -114,7 +114,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
               {experience.tools.map((tool) => (
                 <span
                   key={tool}
-                  className="rounded-full border border-[#EEEEEE] bg-white px-2.5 py-1 font-sans text-xs font-medium text-[#171717] shadow-[inset_0_-1px_0_#00FFFF]"
+                  className="rounded-full border border-[#EEEEEE] bg-white px-2.5 py-1 font-sans text-xs font-medium text-[#171717] shadow-[inset_0_-1px_0_#171717]"
                 >
                   {tool}
                 </span>
@@ -133,9 +133,9 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
           )}
 
           {experience.learnings.length > 0 && (
-            <div className="card-3d border-l-4 border-l-[#00FFFF] p-3.5">
+            <div className="card-3d border-l-4 border-l-[#171717] p-3.5">
               <div className="font-chapter mb-1 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <Sparkles className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#171717]" />
                 <span>{t.experience.keyLearning}</span>
               </div>
               <p className="font-serif text-sm italic leading-relaxed text-[#171717]">
@@ -147,7 +147,7 @@ const ExperiencePage = React.forwardRef<HTMLDivElement, ExperiencePageProps>(
           {chapter.pageContent.nextChapterHint && (
             <p className="font-comic inline-flex items-center gap-1.5 text-xs font-bold text-[#525252] sm:text-[13px]">
               <span>{chapter.pageContent.nextChapterHint}</span>
-              <ArrowRight className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <ArrowRight className="h-3.5 w-3.5 text-[#171717]" />
             </p>
           )}
         </div>

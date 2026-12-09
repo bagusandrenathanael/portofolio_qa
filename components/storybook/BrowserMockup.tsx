@@ -74,13 +74,13 @@ export default function BrowserMockup({
             {/* Window Dots */}
             <div className="hidden shrink-0 items-center gap-1 sm:flex" aria-hidden="true">
               <span className="h-2.5 w-2.5 rounded-full border border-[#EEEEEE] bg-[#171717]" />
-              <span className="h-2.5 w-2.5 rounded-full border border-[#EEEEEE] bg-[#00FFFF]" />
+              <span className="h-2.5 w-2.5 rounded-full border border-[#EEEEEE] bg-[#171717]" />
               <span className="h-2.5 w-2.5 rounded-full border border-[#EEEEEE] bg-white" />
             </div>
 
             {/* URL Address Pill */}
             <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-full border border-[#EEEEEE] bg-white px-2.5 py-1">
-              <Lock className="h-3 w-3 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <Lock className="h-3 w-3 shrink-0 text-[#171717]" />
               <span className="truncate font-sans text-[11px] font-medium text-[#525252]">
                 {urlDisplay}
               </span>
@@ -100,7 +100,7 @@ export default function BrowserMockup({
                 }}
                 className="btn-3d-secondary rounded-full px-2.5 py-1 font-sans text-[11px] font-semibold"
               >
-                <Monitor className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <Monitor className="h-3 w-3 text-[#171717]" />
                 <span>{t.showcase.livePreview}</span>
               </button>
             )}
@@ -141,7 +141,7 @@ export default function BrowserMockup({
                 />
                 {badgeLabel && (
                   <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full border border-[#EEEEEE] bg-white/95 px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] shadow-xs">
-                    <ShieldCheck className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <ShieldCheck className="h-3 w-3 text-[#171717]" />
                     {badgeLabel}
                   </span>
                 )}
@@ -163,7 +163,7 @@ export default function BrowserMockup({
           <div className="space-y-3 bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#00FFFF]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#FFFFFF]">
                   <Globe className="h-4 w-4" />
                 </span>
                 <div>
@@ -176,8 +176,8 @@ export default function BrowserMockup({
                 </div>
               </div>
               {badgeLabel && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717]">
-                  <ShieldCheck className="h-3 w-3 text-[#171717]" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#FFFFFF]">
+                  <ShieldCheck className="h-3 w-3 text-[#FFFFFF]" />
                   {badgeLabel}
                 </span>
               )}
@@ -190,7 +190,7 @@ export default function BrowserMockup({
                     key={item}
                     className="font-body flex items-start gap-2 rounded-lg border border-[#EEEEEE] bg-white px-2.5 py-1.5 text-xs text-[#171717]"
                   >
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -224,7 +224,7 @@ export default function BrowserMockup({
             >
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEEEEE] bg-white px-4 py-3">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#00FFFF]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#171717] text-[#FFFFFF]">
                     <Globe className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
@@ -262,7 +262,7 @@ export default function BrowserMockup({
               <div className="relative min-h-0 flex-1 bg-white">
                 {!iframeLoaded && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white px-4 text-center">
-                    <Globe className="h-6 w-6 animate-pulse text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <Globe className="h-6 w-6 animate-pulse text-[#171717]" />
                     <p className="font-sans text-xs font-semibold text-[#171717]">
                       {externalLink.url}...
                     </p>

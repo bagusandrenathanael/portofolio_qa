@@ -34,7 +34,7 @@ export default function ReadingProgress({
             onClick={onBackToPortfolio}
             className="btn-3d-secondary shrink-0 rounded-full px-3 py-1.5 font-sans text-xs font-semibold"
           >
-            <ArrowLeft className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+            <ArrowLeft className="h-3.5 w-3.5 text-[#171717]" />
             <span className="hidden sm:inline">Kembali ke Portofolio</span>
             <span className="sm:hidden">Portofolio</span>
           </button>
@@ -57,7 +57,7 @@ export default function ReadingProgress({
             aria-label="Buka daftar bab"
             className="btn-3d-secondary rounded-full px-3.5 py-1.5 font-sans text-xs font-semibold"
           >
-            <List className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+            <List className="h-3.5 w-3.5 text-[#171717]" />
             <span>Daftar Bab</span>
           </button>
 
@@ -76,7 +76,7 @@ export default function ReadingProgress({
           aria-label="Progres membaca buku karier"
         >
           <div
-            className="h-full rounded-full bg-[#00FFFF] transition-all duration-300"
+            className="h-full rounded-full bg-[#171717] transition-all duration-300"
             style={{ width: `${Math.max(4, progress)}%` }}
           />
         </div>

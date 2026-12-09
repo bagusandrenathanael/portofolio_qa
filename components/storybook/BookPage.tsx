@@ -70,7 +70,7 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
           {/* Editorial Page Header (pr-8 keeps safe clearance from the top-right cyan silk bookmark) */}
           <header className="mb-3.5 flex shrink-0 items-center justify-between gap-2 border-b border-[#EEEEEE] pb-2.5 pr-8">
             <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+              <span className="h-2 w-2 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/15" />
               <span className="font-chapter truncate text-[10px] uppercase tracking-[0.06em] text-[#171717] sm:shrink-0 sm:text-xs">
                 {chapterNumber}
               </span>
@@ -83,7 +83,7 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
                 </>
               )}
             </div>
-            <span className="max-w-[130px] shrink-0 truncate whitespace-nowrap rounded-full border border-[#EEEEEE] bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold text-[#171717] sm:max-w-none sm:px-2.5 sm:text-[11px]">
+            <span className="max-w-[130px] shrink-0 truncate whitespace-nowrap rounded-full border border-[#EEEEEE] bg-[#171717] px-2 py-0.5 font-sans text-[10px] font-bold text-[#FFFFFF] sm:max-w-none sm:px-2.5 sm:text-[11px]">
               {period}
             </span>
           </header>
@@ -110,7 +110,7 @@ const BookPage = React.forwardRef<HTMLDivElement, BookPageProps>(
             </div>
 
             <div className="flex shrink-0 items-center gap-2.5">
-              <span className="hidden h-0.5 w-7 rounded-full bg-[#00FFFF] sm:inline-block" />
+              <span className="hidden h-0.5 w-7 rounded-full bg-[#171717] sm:inline-block" />
               <span className="font-sans text-xs font-medium tabular-nums text-[#737373]">
                 {t.pagination.pageShort} <strong className="font-semibold text-[#171717]">{formattedPage}</strong> / {formattedTotal}
               </span>

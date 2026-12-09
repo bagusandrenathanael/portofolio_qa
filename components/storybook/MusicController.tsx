@@ -120,24 +120,24 @@ export default function MusicController({
             {isAudible ? (
               <>
                 <span
-                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#00FFFF]"
+                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#FFFFFF]"
                   style={{ animationDelay: "0ms" }}
                 />
                 <span
-                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#00FFFF]"
+                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#FFFFFF]"
                   style={{ animationDelay: "180ms" }}
                 />
                 <span
-                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#00FFFF]"
+                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#FFFFFF]"
                   style={{ animationDelay: "360ms" }}
                 />
                 <span
-                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#00FFFF]"
+                  className="bgm-eq-bar h-full w-[3px] rounded-full bg-[#FFFFFF]"
                   style={{ animationDelay: "120ms" }}
                 />
               </>
             ) : (
-              <Music className="h-3.5 w-3.5 text-[#00FFFF]" />
+              <Music className="h-3.5 w-3.5 text-[#FFFFFF]" />
             )}
           </div>
 
@@ -145,7 +145,7 @@ export default function MusicController({
             <div className="flex items-center gap-1.5">
               <span
                 data-testid="bgm-chapter-label"
-                className="shrink-0 whitespace-nowrap rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-[#171717]"
+                className="shrink-0 whitespace-nowrap rounded-full bg-[#171717] px-2 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.06em] text-[#FFFFFF]"
               >
                 {localizedChapterLabel}
               </span>
@@ -178,7 +178,7 @@ export default function MusicController({
             {audioState.isMuted || audioState.volume === 0 ? (
               <VolumeX className="h-3.5 w-3.5 text-[#525252]" />
             ) : (
-              <Volume2 className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <Volume2 className="h-3.5 w-3.5 text-[#171717]" />
             )}
           </button>
 

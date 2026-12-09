@@ -43,7 +43,7 @@ export default function SmartphoneMockup({
     >
       {/* Left: Realistic Smartphone Bezel showcasing official GAOL asset */}
       <div className="flex justify-center sm:col-span-5">
-        <div className="relative w-[195px] rounded-[26px] border-2 border-[#171717] bg-[#171717] p-2 shadow-[0_14px_30px_-14px_rgba(23,23,23,0.3),0_0_0_2px_#00FFFF]">
+        <div className="relative w-[195px] rounded-[26px] border-2 border-[#171717] bg-[#171717] p-2 shadow-[0_14px_30px_-14px_rgba(23,23,23,0.3),0_0_0_2px_#D4D4D4]">
           {/* Phone Top Notch / Speaker */}
           <div className="mx-auto mb-1.5 flex h-2 w-14 items-center justify-center rounded-full bg-[#2b2b2b]" />
 
@@ -55,7 +55,7 @@ export default function SmartphoneMockup({
               onPreviewImage?.(previewImage);
             }}
             aria-label={`${t.showcase.zoom}: ${appName}`}
-            className="group relative block w-full overflow-hidden rounded-[18px] bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00FFFF]"
+            className="group relative block w-full overflow-hidden rounded-[18px] bg-white text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFFFF]"
           >
             <div className="aspect-[4/5] w-full overflow-hidden bg-white">
               <img
@@ -74,7 +74,7 @@ export default function SmartphoneMockup({
           </button>
 
           {/* Bottom Home Indicator */}
-          <div className="mx-auto mt-1.5 h-1 w-12 rounded-full bg-[#00FFFF]/80" />
+          <div className="mx-auto mt-1.5 h-1 w-12 rounded-full bg-[#FFFFFF]/75" />
         </div>
       </div>
 
@@ -91,12 +91,12 @@ export default function SmartphoneMockup({
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold text-[#171717]">
-                <Smartphone className="h-2.5 w-2.5 text-[#171717]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-2 py-0.5 font-sans text-[10px] font-bold text-[#FFFFFF]">
+                <Smartphone className="h-2.5 w-2.5 text-[#FFFFFF]" />
                 Android & iOS
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-[#EEEEEE] bg-white px-2 py-0.5 font-sans text-[10px] font-semibold text-[#525252]">
-                <ShieldCheck className="h-2.5 w-2.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <ShieldCheck className="h-2.5 w-2.5 text-[#171717]" />
                 {regulatorNote}
               </span>
             </div>
@@ -119,7 +119,7 @@ export default function SmartphoneMockup({
                 key={feature}
                 className="font-body flex items-start gap-1.5 text-xs leading-snug text-[#171717]"
               >
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#171717]" />
                 <span>{feature}</span>
               </li>
             ))}

@@ -33,16 +33,16 @@ export default function MangaCharacterPanel({
     <figure className={`card-3d relative overflow-hidden px-3 pb-2 pt-2.5 ${className}`}>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-[#00FFFF]"
+        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-[#171717]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#00FFFF]"
+        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#171717]"
       />
 
       {speech && (
         <div className="mb-1.5 flex justify-center">
-          <span className="font-comic relative inline-block rounded-full border border-[#EEEEEE] bg-[#00FFFF] px-3 py-0.5 text-xs font-bold tracking-wide text-[#171717] shadow-xs">
+          <span className="font-comic relative inline-block rounded-full border border-[#EEEEEE] bg-[#171717] px-3 py-0.5 text-xs font-bold tracking-wide text-[#FFFFFF] shadow-xs">
             “{speech}”
           </span>
         </div>

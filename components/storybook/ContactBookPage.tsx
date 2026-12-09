@@ -93,7 +93,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
           <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
             <div className="min-w-0 sm:col-span-7">
               <p className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                 {t.contact.eyebrow}
               </p>
               <h2 className="mt-1 font-serif text-2xl font-semibold leading-tight text-[#171717] sm:text-[26px]">
@@ -119,10 +119,10 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
             <div className="card-3d flex items-center justify-between px-3.5 py-2.5">
               <a
                 href={`mailto:${profile.email}`}
-                className="min-w-0 flex-1 pr-2 hover:underline hover:decoration-[#00FFFF] hover:decoration-2"
+                className="min-w-0 flex-1 pr-2 hover:underline hover:decoration-[#171717] hover:decoration-2"
               >
                 <p className="flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.12em] text-[#171717]">
-                  <Mail className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                  <Mail className="h-3.5 w-3.5 text-[#171717]" />
                   Email
                 </p>
                 <p className="mt-0.5 truncate font-sans text-xs text-[#525252]">
@@ -167,7 +167,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                   {t.contact.linkedinSub}
                 </p>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#171717]" />
             </a>
 
             <a
@@ -184,7 +184,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                   {t.contact.githubSub}
                 </p>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#171717]" />
             </a>
           </div>
 
@@ -206,7 +206,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                   maxLength={120}
                   autoComplete="name"
                   placeholder={t.contact.namePlaceholder}
-                  className="w-full rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#00FFFF] focus:outline-none focus:ring-2 focus:ring-[#00FFFF]/40"
+                  className="w-full rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717]/20"
                 />
               </div>
 
@@ -225,7 +225,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                   maxLength={320}
                   autoComplete="email"
                   placeholder={t.contact.emailPlaceholder}
-                  className="w-full rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#00FFFF] focus:outline-none focus:ring-2 focus:ring-[#00FFFF]/40"
+                  className="w-full rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717]/20"
                 />
               </div>
             </div>
@@ -245,7 +245,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                 minLength={5}
                 maxLength={2000}
                 placeholder={t.contact.messagePlaceholder}
-                className="w-full resize-none rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#00FFFF] focus:outline-none focus:ring-2 focus:ring-[#00FFFF]/40"
+                className="w-full resize-none rounded-lg border border-[#EEEEEE] bg-white px-3 py-2 font-sans text-xs text-[#171717] placeholder:text-[#737373] focus:border-[#171717] focus:outline-none focus:ring-2 focus:ring-[#171717]/20"
               />
             </div>
 
@@ -263,7 +263,7 @@ const ContactBookPage = React.forwardRef<HTMLDivElement, ContactBookPageProps>(
                 download={profile.cvUrl.endsWith(".pdf") ? "Andre-Nathanael-CV.pdf" : undefined}
                 className="btn-3d-secondary min-h-[40px] rounded-full px-4 py-2 font-sans text-xs font-semibold"
               >
-                <Download className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <Download className="h-3.5 w-3.5 text-[#171717]" />
                 <span>{t.nav.downloadCv}</span>
               </a>
             </div>

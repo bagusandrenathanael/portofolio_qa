@@ -53,10 +53,10 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
           <div className="border-b border-[#EEEEEE] pb-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                 {t.softSkills.eyebrow}
               </span>
-              <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+              <span className="font-manga rounded-md bg-[#171717] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
                 TEAMWORK & MINDSET!
               </span>
             </div>
@@ -86,7 +86,7 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
                 >
                   <div>
                     <div className="flex items-center gap-2.5 border-b border-[#EEEEEE] pb-2">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#00FFFF]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#FFFFFF]">
                         <Icon className="h-4 w-4" strokeWidth={2} />
                       </span>
                       <h3 className="font-sans text-sm font-bold text-[#171717]">
@@ -99,7 +99,7 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
                     </p>
                   </div>
 
-                  <div className="rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#00FFFF] bg-white px-2.5 py-1.5">
+                  <div className="rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#171717] bg-white px-2.5 py-1.5">
                     <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#171717]">
                       {t.softSkills.exampleLabel}
                     </p>

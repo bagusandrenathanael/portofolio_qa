@@ -44,7 +44,7 @@ export default function ProjectImageViewer({
       >
         <div className="flex items-center justify-between border-b border-[#EEEEEE] bg-white px-5 py-3.5">
           <div className="flex items-center gap-2 font-sans text-xs font-semibold text-[#171717]">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#00FFFF]">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#FFFFFF]">
               <ShieldCheck className="h-3.5 w-3.5" />
             </span>
             <span>{t.lightbox.sanitizedHeader}</span>

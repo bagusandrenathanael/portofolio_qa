@@ -74,10 +74,10 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
           <div className="border-b border-[#EEEEEE] pb-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                 {t.hardSkills.eyebrow}
               </span>
-              <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+              <span className="font-manga rounded-md bg-[#171717] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
                 TECH ARSENAL!
               </span>
             </div>
@@ -122,8 +122,8 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
                   }}
                   className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
                     isActive
-                      ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
-                      : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#00FFFF] hover:text-[#171717]"
+                      ? "border-[#171717] bg-[#171717] text-[#FFFFFF]"
+                      : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#171717] hover:text-[#171717]"
                   }`}
                 >
                   {t.hardSkills.filters[key]}{" "}
@@ -159,7 +159,7 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
                             />
                           </div>
                         ) : (
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#00FFFF]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#171717] text-[#FFFFFF]">
                             <FallbackIcon className="h-5 w-5" strokeWidth={1.9} />
                           </div>
                         )}
@@ -179,9 +179,9 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
                       {skill.description}
                     </p>
 
-                    <div className="mt-2 rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#00FFFF] bg-white px-2.5 py-1.5">
+                    <div className="mt-2 rounded-lg border border-[#EEEEEE] border-l-2 border-l-[#171717] bg-white px-2.5 py-1.5">
                       <p className="font-sans text-[10px] font-bold uppercase tracking-[0.08em] text-[#171717] flex items-center gap-1">
-                        <Briefcase className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                        <Briefcase className="h-3 w-3 text-[#171717]" />
                         <span>{t.hardSkills.workExampleLabel}</span>
                       </p>
                       <p className="font-body mt-0.5 text-[12px] leading-snug text-[#525252]">
@@ -192,11 +192,11 @@ const SkillsBookPage = React.forwardRef<HTMLDivElement, SkillsBookPageProps>(
 
                   {skill.relatedProjects.length > 0 && (
                     <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                      <FolderGit2 className="h-3 w-3 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                      <FolderGit2 className="h-3 w-3 shrink-0 text-[#171717]" />
                       {skill.relatedProjects.map((projectName) => (
                         <span
                           key={projectName}
-                          className="rounded-full border border-[#EEEEEE] bg-white px-2 py-0.5 font-sans text-[10px] font-semibold text-[#171717] shadow-[inset_0_-1px_0_#00FFFF]"
+                          className="rounded-full border border-[#EEEEEE] bg-white px-2 py-0.5 font-sans text-[10px] font-semibold text-[#171717] shadow-[inset_0_-1px_0_#171717]"
                         >
                           {projectName}
                         </span>

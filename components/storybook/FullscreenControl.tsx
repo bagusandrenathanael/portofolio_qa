@@ -25,12 +25,12 @@ export default function FullscreenControl({
     >
       {isFullscreen ? (
         <>
-          <Minimize2 className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+          <Minimize2 className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
           <span className="hidden 2xl:inline">{t.nav.exitFullscreen}</span>
         </>
       ) : (
         <>
-          <Maximize2 className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+          <Maximize2 className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
           <span className="hidden 2xl:inline">{t.nav.fullscreen}</span>
         </>
       )}

@@ -48,7 +48,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
             <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
               <div className="min-w-0 sm:col-span-8">
                 <p className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                  <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                  <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                   {project.category}
                 </p>
                 <h3 className="mt-1 font-serif text-2xl font-semibold leading-tight text-[#171717] sm:text-[26px]">
@@ -84,7 +84,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                     key={idx}
                     className="font-body flex items-start gap-2 text-[13.5px] text-[#171717]"
                   >
-                    <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                    <Target className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#171717]" />
                     <span>{obj}</span>
                   </li>
                 ))}
@@ -94,7 +94,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="card-3d p-3.5">
                 <h4 className="font-chapter mb-2 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                  <Layers className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                  <Layers className="h-3.5 w-3.5 text-[#171717]" />
                   <span>Ruang Lingkup & Modul</span>
                 </h4>
                 <ul className="space-y-1.5">
@@ -103,7 +103,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                       key={idx}
                       className="font-body flex items-start gap-1.5 text-[13px] leading-relaxed text-[#525252]"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -120,7 +120,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                       key={idx}
                       className="font-body flex items-start gap-1.5 text-[13px] leading-relaxed text-[#525252]"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -136,7 +136,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                 {project.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-full border border-[#EEEEEE] bg-white px-2.5 py-1 font-sans text-xs font-medium text-[#171717] shadow-[inset_0_-1px_0_#00FFFF]"
+                    className="rounded-full border border-[#EEEEEE] bg-white px-2.5 py-1 font-sans text-xs font-medium text-[#171717] shadow-[inset_0_-1px_0_#171717]"
                   >
                     {tool}
                   </span>
@@ -149,7 +149,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
           <div className="space-y-4">
             <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
               <div className="min-w-0 sm:col-span-8">
-                <span className="font-manga inline-block rounded-md bg-[#00FFFF] px-2 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+                <span className="font-manga inline-block rounded-md bg-[#171717] px-2 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
                   THE BUG HUNTER!
                 </span>
                 <h3 className="mt-1 font-serif text-xl font-semibold text-[#171717] sm:text-2xl">
@@ -184,7 +184,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
                         rel="noreferrer"
                         className="btn-3d-secondary rounded-full px-3.5 py-1 font-sans text-xs font-semibold"
                       >
-                        <GitBranch className="h-3 w-3 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                        <GitBranch className="h-3 w-3 text-[#171717]" />
                         <span>Repositori</span>
                       </a>
                     )}
@@ -213,7 +213,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="card-3d p-3.5">
                 <p className="font-chapter mb-1.5 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[#171717]" />
                   <span>Positive Test Scenario</span>
                 </p>
                 <ul className="space-y-1.5">
@@ -230,7 +230,7 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
 
               <div className="card-3d p-3.5">
                 <p className="font-chapter mb-1.5 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                  <ShieldAlert className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                  <ShieldAlert className="h-3.5 w-3.5 text-[#171717]" />
                   <span>Negative Test Scenario</span>
                 </p>
                 <ul className="space-y-1.5">
@@ -263,9 +263,9 @@ const ProjectPage = React.forwardRef<HTMLDivElement, ProjectPageProps>(
               )}
             </div>
 
-            <div className="card-3d border-l-4 border-l-[#00FFFF] p-3.5">
+            <div className="card-3d border-l-4 border-l-[#171717] p-3.5">
               <p className="font-chapter mb-1 flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                <Sparkles className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#171717]" />
                 <span>Pembelajaran yang Diperoleh</span>
               </p>
               <p className="font-serif text-sm italic leading-relaxed text-[#171717]">

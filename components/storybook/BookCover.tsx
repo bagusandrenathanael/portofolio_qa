@@ -28,7 +28,7 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-4 w-[2px] bg-[#00FFFF]"
+          className="pointer-events-none absolute inset-y-0 left-4 w-[2px] bg-[#171717]"
         />
         <div
           aria-hidden="true"
@@ -41,15 +41,15 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
             {/* Minimalist Cyan Top Accent Bar */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#00FFFF]"
+              className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#171717]"
             />
 
             <div className="flex items-center justify-between border-b border-[#EEEEEE] pb-3 pr-8">
               <span className="font-chapter text-xs uppercase text-[#171717]">
                 The Journey
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#00FFFF] px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#171717]">
-                <BookOpen className="h-3 w-3 text-[#171717]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#171717] px-3 py-1 font-sans text-[11px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF]">
+                <BookOpen className="h-3 w-3 text-[#FFFFFF]" />
                 Career Storybook
               </span>
             </div>
@@ -65,7 +65,7 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
 
               <div className="my-3 flex items-center justify-center gap-3">
                 <span className="h-px w-10 bg-[#EEEEEE]" />
-                <span className="h-2 w-2 rotate-45 bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                <span className="h-2 w-2 rotate-45 bg-[#171717] ring-1 ring-[#171717]/20" />
                 <span className="h-px w-10 bg-[#EEEEEE]" />
               </div>
 

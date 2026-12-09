@@ -37,7 +37,7 @@ export default function ChapterIndex({
       >
         <div className="flex items-center justify-between border-b border-[#EEEEEE] bg-white px-5 py-4">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EEEEEE] bg-[#171717] text-[#00FFFF]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#EEEEEE] bg-[#171717] text-[#FFFFFF]">
               <BookMarked className="h-4 w-4" />
             </span>
             <div>
@@ -77,24 +77,28 @@ export default function ChapterIndex({
                     aria-current={isActive ? "step" : undefined}
                     className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
                       isActive
-                        ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717] shadow-xs"
-                        : "border-[#EEEEEE] bg-white hover:border-[#00FFFF]"
+                        ? "border-[#171717] bg-[#171717] text-[#FFFFFF] shadow-xs"
+                        : "border-[#EEEEEE] bg-white hover:border-[#171717]"
                     }`}
                   >
                     <div className="min-w-0">
                       <span
                         className={`font-chapter text-[10px] uppercase tracking-[0.08em] ${
-                          isActive ? "text-[#171717]" : "text-[#525252]"
+                          isActive ? "text-[#E5E5E5]" : "text-[#525252]"
                         }`}
                       >
                         {entry.chapterNumber}
                       </span>
-                      <p className="mt-0.5 font-serif text-sm font-semibold text-[#171717]">
+                      <p
+                        className={`mt-0.5 font-serif text-sm font-semibold ${
+                          isActive ? "text-[#FFFFFF]" : "text-[#171717]"
+                        }`}
+                      >
                         {entry.title}
                       </p>
                       <p
                         className={`mt-0.5 truncate font-sans text-[11px] ${
-                          isActive ? "text-[#171717]/80" : "text-[#737373]"
+                          isActive ? "text-[#D4D4D4]" : "text-[#737373]"
                         }`}
                       >
                         {entry.period}

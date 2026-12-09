@@ -25,7 +25,7 @@ export default function ConfidentialArchitectureDiagram() {
     <div className="card-3d space-y-3.5 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EEEEEE] pb-2.5">
         <div className="flex items-center gap-2">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#171717] text-[#00FFFF]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#171717] text-[#FFFFFF]">
             <Workflow className="h-4 w-4" />
           </span>
           <div>
@@ -37,8 +37,8 @@ export default function ConfidentialArchitectureDiagram() {
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717]">
-          <Lock className="h-3 w-3 text-[#171717]" />
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#FFFFFF]">
+          <Lock className="h-3 w-3 text-[#FFFFFF]" />
           NDA / Confidential
         </span>
       </div>
@@ -52,7 +52,7 @@ export default function ConfidentialArchitectureDiagram() {
               key={pillar.title}
               className="flex flex-col items-start rounded-xl border border-[#EEEEEE] bg-white p-2.5"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#171717] text-[#00FFFF]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#171717] text-[#FFFFFF]">
                 <Icon className="h-4 w-4" />
               </span>
               <p className="mt-2 font-sans text-xs font-bold text-[#171717]">
@@ -74,7 +74,7 @@ export default function ConfidentialArchitectureDiagram() {
         <div className="grid grid-cols-2 items-center gap-2 sm:flex sm:items-center sm:justify-between">
           {t.showcase.pipeline.map((node, index) => (
             <React.Fragment key={node.step}>
-              <div className="flex flex-1 flex-col rounded-lg border border-[#EEEEEE] bg-white px-2.5 py-2 shadow-[inset_0_-2px_0_#00FFFF]">
+              <div className="flex flex-1 flex-col rounded-lg border border-[#EEEEEE] bg-white px-2.5 py-2 shadow-[inset_0_-2px_0_#171717]">
                 <span className="font-sans text-[10px] font-bold text-[#737373]">
                   {t.showcase.stageLabel} {node.step}
                 </span>
@@ -88,7 +88,7 @@ export default function ConfidentialArchitectureDiagram() {
               {index < t.showcase.pipeline.length - 1 && (
                 <ArrowRight
                   aria-hidden="true"
-                  className="hidden h-4 w-4 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)] sm:block"
+                  className="hidden h-4 w-4 shrink-0 text-[#171717] sm:block"
                 />
               )}
             </React.Fragment>

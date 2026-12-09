@@ -47,7 +47,7 @@ function drawTexture(
   ctx.clip();
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
-  ctx.fillStyle = '#00ffff';
+  ctx.fillStyle = '#171717';
   ctx.fillRect(0, 0, width, 26);
   ctx.fillStyle = '#eeeeee';
   for (let y = 45; y < height; y += 34) {
@@ -91,11 +91,11 @@ function drawTexture(
     } else {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(photoX, photoY, photoW, photoH);
-      ctx.fillStyle = '#00ffff';
+      ctx.fillStyle = '#171717';
       ctx.beginPath();
       ctx.arc(photoX + photoW / 2, photoY + photoH * 0.43, 83, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#171717';
+      ctx.fillStyle = '#ffffff';
       ctx.font = '800 64px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -135,7 +135,7 @@ function drawTexture(
     const locationY = Math.max(680, roleY + 72);
     ctx.save();
     ctx.translate(88, locationY - 8);
-    ctx.strokeStyle = '#00ffff';
+    ctx.strokeStyle = '#171717';
     ctx.lineWidth = 6;
     ctx.beginPath();
     ctx.arc(0, -5, 12, Math.PI * 0.18, Math.PI * 0.82);
@@ -169,15 +169,15 @@ function drawTexture(
 
   if (openToWork) {
     const badgeY = 940;
-    ctx.fillStyle = '#00ffff';
+    ctx.fillStyle = '#171717';
     ctx.beginPath();
     ctx.roundRect(76, badgeY, 360, 48, 24);
     ctx.fill();
-    ctx.fillStyle = '#171717';
+    ctx.fillStyle = '#ffffff';
     ctx.beginPath();
     ctx.arc(101, badgeY + 24, 7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#171717';
+    ctx.fillStyle = '#ffffff';
     ctx.font = '700 18px Arial, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(openLabel.toUpperCase(), 120, badgeY + 30, 300);
@@ -189,16 +189,16 @@ function drawTexture(
   ctx.fillStyle = '#171717';
   ctx.font = 'italic 42px Georgia, serif';
   ctx.fillText(String(new Date().getFullYear()), 78, 838);
-  ctx.fillStyle = '#00ffff';
+  ctx.fillStyle = '#171717';
   ctx.beginPath();
   ctx.ellipse(692, 835, 92, 49, -0.12, 0, Math.PI * 2);
   ctx.fill();
-  ctx.strokeStyle = '#171717';
+  ctx.strokeStyle = '#ffffff';
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.ellipse(692, 835, 78, 36, -0.12, 0, Math.PI * 2);
   ctx.stroke();
-  ctx.fillStyle = '#171717';
+  ctx.fillStyle = '#ffffff';
   ctx.font = 'italic 700 44px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText('QA', 692, 850);
@@ -322,11 +322,11 @@ export default function ProfileIdCard({
     ]);
     const strap = new THREE.Mesh(
       new THREE.TubeGeometry(strapPath, 48, 0.075, 8, false),
-      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.45, metalness: 0.08 }),
+      new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.45, metalness: 0.08 }),
     );
     cardRig.add(strap);
     const cordMaterial = new THREE.MeshStandardMaterial({
-      color: 0x00ffff,
+      color: 0x171717,
       roughness: 0.45,
       metalness: 0.08,
     });
@@ -339,10 +339,10 @@ export default function ProfileIdCard({
 
     const plateGeometry = new THREE.BoxGeometry(width, height, 0.075, 1, 1, 1);
     const plate = new THREE.Mesh(plateGeometry, [
-      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
-      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
-      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
-      new THREE.MeshStandardMaterial({ color: 0x00ffff, roughness: 0.28, metalness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.32, metalness: 0.18 }),
+      new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.32, metalness: 0.18 }),
+      new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.32, metalness: 0.18 }),
+      new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.32, metalness: 0.18 }),
       new THREE.MeshStandardMaterial({ map: texture, roughness: 0.48, metalness: 0.06 }),
       new THREE.MeshStandardMaterial({ color: 0x171717, roughness: 0.42, metalness: 0.14 }),
     ]);

@@ -33,7 +33,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
           <div className="grid min-w-0 items-center gap-4 sm:grid-cols-12">
             <div className="min-w-0 sm:col-span-7">
               <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
-                <span className="h-2.5 w-2.5 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
                 {t.about.eyebrow}
               </p>
               <h2 className="mt-1.5 font-serif text-2xl font-semibold leading-tight text-[#171717] sm:text-[28px]">
@@ -68,17 +68,17 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                   className="h-full w-full object-contain"
                 />
               ) : (
-                <GraduationCap className="h-5 w-5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                <GraduationCap className="h-5 w-5 text-[#171717]" />
               )}
             </div>
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-                  <GraduationCap className="h-3.5 w-3.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                  <GraduationCap className="h-3.5 w-3.5 text-[#171717]" />
                   {t.about.educationBadge}
                 </span>
-                <span className="rounded-full bg-[#00FFFF] px-2.5 py-0.5 font-sans text-[11px] font-bold text-[#171717]">
+                <span className="rounded-full bg-[#171717] px-2.5 py-0.5 font-sans text-[11px] font-bold text-[#FFFFFF]">
                   {t.about.graduated} {education.graduationYear}
                 </span>
               </div>
@@ -95,7 +95,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="card-3d p-4">
               <div className="mb-2.5 flex items-center gap-2 border-b border-[#EEEEEE] pb-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#00FFFF]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#FFFFFF]">
                   <Layers className="h-3.5 w-3.5" />
                 </span>
                 <h3 className="font-chapter text-xs uppercase text-[#171717]">
@@ -108,7 +108,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                     key={item}
                     className="font-body flex items-start gap-2 text-[13.5px] leading-relaxed text-[#171717]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -117,7 +117,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
 
             <div className="card-3d p-4">
               <div className="mb-2.5 flex items-center gap-2 border-b border-[#EEEEEE] pb-2">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#00FFFF]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#171717] text-[#FFFFFF]">
                   <Compass className="h-3.5 w-3.5" />
                 </span>
                 <h3 className="font-chapter text-xs uppercase text-[#171717]">
@@ -130,7 +130,7 @@ const AboutBookPage = React.forwardRef<HTMLDivElement, AboutBookPageProps>(
                     key={item}
                     className="font-body flex items-start gap-2 text-[13.5px] leading-relaxed text-[#525252]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00FFFF] ring-1 ring-[#171717]/20" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#171717] ring-1 ring-[#171717]/20" />
                     <span>{item}</span>
                   </li>
                 ))}

@@ -211,8 +211,8 @@ function NotionFaceAvatar({
         </clipPath>
       </defs>
 
-      {/* Offset Neon Cyan Notion Accent Circle */}
-      <circle cx="146" cy="150" r="112" fill="#00FFFF" opacity="0.92" />
+      {/* Offset Solid Black Ink Notion Accent Circle */}
+      <circle cx="146" cy="150" r="112" fill="#171717" />
 
       {/* Crisp Pure White Hand-Drawn Portrait Frame */}
       <circle
@@ -230,8 +230,8 @@ function NotionFaceAvatar({
         {/* Subtle Notion paper stipple dots inside background */}
         <circle cx="66" cy="96" r="2.2" fill="#171717" opacity="0.22" />
         <circle cx="216" cy="100" r="2.2" fill="#171717" opacity="0.22" />
-        <circle cx="58" cy="176" r="2" fill="#00FFFF" />
-        <circle cx="222" cy="172" r="2.4" fill="#00FFFF" />
+        <circle cx="58" cy="176" r="2" fill="#171717" opacity="0.3" />
+        <circle cx="222" cy="172" r="2.4" fill="#171717" opacity="0.3" />
 
         <g className="notion-face-bob" style={{ transformOrigin: "140px 210px" }}>
           {/* Black Jacket / Hoodie Shoulders */}
@@ -249,10 +249,10 @@ function NotionFaceAvatar({
             stroke="#FFFFFF"
             strokeWidth="2.4"
             strokeLinecap="round"
-            opacity="0.7"
+            opacity="0.75"
           />
-          <circle cx="124" cy="248" r="2.2" fill="#00FFFF" />
-          <circle cx="156" cy="248" r="2.2" fill="#00FFFF" />
+          <circle cx="124" cy="248" r="2.2" fill="#FFFFFF" />
+          <circle cx="156" cy="248" r="2.2" fill="#FFFFFF" />
 
           {/* Neck */}
           <path
@@ -269,10 +269,10 @@ function NotionFaceAvatar({
             opacity="0.14"
           />
 
-          {/* Signature Navy Blue Cozy Scarf with Hand-Drawn Ink Lines & Cyan Accent */}
+          {/* Signature Cozy Scarf in Pure Monochrome Ink with Hand-Drawn White Stitch */}
           <path
             d="M95 206 C106 195 174 195 185 206 C192 214 188 232 176 235 C154 240 124 240 104 234 C92 230 88 214 95 206 Z"
-            fill="#1E3A5F"
+            fill="#262626"
             stroke="#171717"
             strokeWidth="3.5"
             strokeLinejoin="round"
@@ -280,14 +280,14 @@ function NotionFaceAvatar({
           <path
             d="M107 215 C126 221 156 221 175 214"
             fill="none"
-            stroke="#00FFFF"
+            stroke="#FFFFFF"
             strokeWidth="2.4"
             strokeLinecap="round"
             opacity="0.9"
           />
           <path
             d="M148 228 L166 266 L142 266 L132 232 Z"
-            fill="#1E3A5F"
+            fill="#262626"
             stroke="#171717"
             strokeWidth="3.2"
             strokeLinejoin="round"
@@ -332,11 +332,11 @@ function NotionFaceAvatar({
             strokeLinejoin="round"
           />
 
-          {/* Subtle Cyan Cheek Dots (Friendly / Deliver expressions) */}
+          {/* Minimalist Monochrome Ink Hatch Cheek Marks (Friendly / Deliver expressions) */}
           {(expression === "hello" || expression === "deliver") && (
-            <g opacity="0.55">
-              <ellipse cx="104" cy="153" rx="6.5" ry="3.2" fill="#00FFFF" />
-              <ellipse cx="176" cy="153" rx="6.5" ry="3.2" fill="#00FFFF" />
+            <g stroke="#171717" strokeWidth="1.8" strokeLinecap="round" opacity="0.28">
+              <path d="M99 156 L103 151 M104 157 L108 152" />
+              <path d="M172 157 L176 152 M177 156 L181 151" />
             </g>
           )}
 
@@ -444,14 +444,14 @@ function NotionFaceAvatar({
             <circle cx="115" cy="134" r="18" fill="#FFFFFF" fillOpacity="0.18" />
             <circle cx="165" cy="134" r="18" fill="#FFFFFF" fillOpacity="0.18" />
 
-            {/* Animated Cyan Glass Glint */}
+            {/* Animated Subtle Monochrome Glass Glint */}
             <g clipPath="url(#notion-left-lens)" className="notion-glint">
               <line
                 x1="102"
                 y1="149"
                 x2="124"
                 y2="119"
-                stroke="#00FFFF"
+                stroke="#D4D4D4"
                 strokeWidth="4.5"
                 strokeLinecap="round"
               />
@@ -462,7 +462,7 @@ function NotionFaceAvatar({
                 y1="149"
                 x2="174"
                 y2="119"
-                stroke="#00FFFF"
+                stroke="#D4D4D4"
                 strokeWidth="4.5"
                 strokeLinecap="round"
               />
@@ -547,10 +547,10 @@ function NotionFaceAvatar({
         </g>
       </g>
 
-      {/* Hand-Drawn Ink Sparkle Accent Outside Frame */}
+      {/* Hand-Drawn Monochrome Ink Sparkle Accent Outside Frame */}
       <path
         d="M236 52 L240 62 L250 66 L240 70 L236 80 L232 70 L222 66 L232 62 Z"
-        fill="#00FFFF"
+        fill="#171717"
         stroke="#171717"
         strokeWidth="2.2"
         strokeLinejoin="round"
@@ -803,7 +803,7 @@ export default function SplashScreen() {
                 className="absolute inset-0 border-2 border-[#171717]/75"
                 style={{
                   boxShadow: shard.isCyanAccented
-                    ? "inset 0 0 0 3px rgba(0, 255, 255, 0.85)"
+                    ? "inset 0 0 0 3px rgba(23, 23, 23, 0.2)"
                     : "inset 0 0 0 2px rgba(255, 255, 255, 0.92)",
                 }}
               />
@@ -814,7 +814,7 @@ export default function SplashScreen() {
         {inkParticles.map((particle) => (
           <span
             key={particle.id}
-            className="splash-particle-animate absolute rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/40"
+            className="splash-particle-animate absolute rounded-xs bg-[#171717] ring-1 ring-[#FFFFFF]/80"
             style={
               {
                 left: particle.left,
@@ -834,7 +834,7 @@ export default function SplashScreen() {
   }
 
   // =========================================================================
-  // MAIN ANIMATED NOTION FACES SPLASH STAGE (Pure White × Black Ink × Cyan)
+  // MAIN ANIMATED NOTION FACES SPLASH STAGE (Pure Monochrome Black & White)
   // =========================================================================
   const isExiting = exitMode !== "idle";
 
@@ -856,7 +856,7 @@ export default function SplashScreen() {
       {/* Top Minimalist Notion Header Bar + Instant Skip Intro */}
       <header className="relative z-20 mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 px-4 pt-4 sm:px-8 sm:pt-5">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#171717] bg-[#00FFFF] text-[#171717] shadow-[2px_2px_0_#171717]">
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#171717] bg-[#171717] text-[#FFFFFF] shadow-[2px_2px_0_#D4D4D4]">
             <BookOpen className="h-4 w-4" strokeWidth={2.2} />
           </span>
           <div className="leading-tight">
@@ -874,7 +874,7 @@ export default function SplashScreen() {
           data-testid="splash-skip-top-btn"
           disabled={isExiting}
           onClick={handleSkipIntro}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-3.5 py-1 font-sans text-xs font-bold text-[#171717] shadow-[2px_2px_0_#171717] transition-all hover:-translate-y-0.5 hover:bg-[#00FFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] disabled:opacity-50"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-3.5 py-1 font-sans text-xs font-bold text-[#171717] shadow-[2px_2px_0_#171717] transition-all hover:-translate-y-0.5 hover:bg-[#171717] hover:text-[#FFFFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] disabled:opacity-50"
         >
           <span>Skip Intro</span>
           <X className="h-3.5 w-3.5" strokeWidth={2.4} />
@@ -889,7 +889,7 @@ export default function SplashScreen() {
           <div
             aria-hidden="true"
             style={{ "--rot": "-6deg", "--fdur": "3.4s", "--fdelay": "0.1s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -left-28 top-2 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#00FFFF] transition-all duration-500 sm:flex ${
+            className={`notion-doodle-float absolute -left-28 top-2 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
@@ -901,11 +901,11 @@ export default function SplashScreen() {
           <div
             aria-hidden="true"
             style={{ "--rot": "5deg", "--fdur": "3.1s", "--fdelay": "0.35s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -right-32 top-4 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#00FFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
+            className={`notion-doodle-float absolute -right-32 top-4 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#171717] px-3 py-1.5 font-sans text-xs font-bold text-[#FFFFFF] shadow-[3px_3px_0_#D4D4D4] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
-            <Bug className="h-3.5 w-3.5 text-[#171717]" strokeWidth={2.4} />
+            <Bug className="h-3.5 w-3.5 text-[#FFFFFF]" strokeWidth={2.4} />
             <span>Bug Hunting!</span>
           </div>
 
@@ -913,11 +913,11 @@ export default function SplashScreen() {
           <div
             aria-hidden="true"
             style={{ "--rot": "4deg", "--fdur": "3.6s", "--fdelay": "0.2s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -left-32 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
+            className={`notion-doodle-float absolute -left-32 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#171717] px-3 py-1.5 font-sans text-xs font-bold text-[#FFFFFF] shadow-[3px_3px_0_#D4D4D4] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
-            <Code2 className="h-3.5 w-3.5 text-[#171717]" strokeWidth={2.4} />
+            <Code2 className="h-3.5 w-3.5 text-[#FFFFFF]" strokeWidth={2.4} />
             <span>Automation</span>
           </div>
 
@@ -925,7 +925,7 @@ export default function SplashScreen() {
           <div
             aria-hidden="true"
             style={{ "--rot": "-5deg", "--fdur": "3.3s", "--fdelay": "0.45s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -right-32 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#00FFFF] transition-all duration-500 sm:flex ${
+            className={`notion-doodle-float absolute -right-32 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
@@ -948,7 +948,7 @@ export default function SplashScreen() {
             />
 
             {/* Tiny Notion Faces Shuffle Pill */}
-            <span className="absolute -bottom-1 right-2 inline-flex items-center gap-1 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] shadow-[2px_2px_0_#171717] transition-transform group-hover:scale-105 group-hover:bg-[#00FFFF]">
+            <span className="absolute -bottom-1 right-2 inline-flex items-center gap-1 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] shadow-[2px_2px_0_#171717] transition-all group-hover:scale-105 group-hover:bg-[#171717] group-hover:text-[#FFFFFF]">
               <Shuffle className="h-2.5 w-2.5" strokeWidth={2.5} />
               <span>{activeExpression.badge}</span>
             </span>
@@ -957,7 +957,7 @@ export default function SplashScreen() {
 
         {/* Speech Bubble (Morphs with Notion Face Expression) */}
         <div
-          className={`mt-4 max-w-md rounded-2xl border-2 border-[#171717] bg-[#FFFFFF] px-4 py-2 text-center shadow-[3px_3px_0_#00FFFF] transition-all duration-500 ${
+          className={`mt-4 max-w-md rounded-2xl border-2 border-[#171717] bg-[#FFFFFF] px-4 py-2 text-center shadow-[3px_3px_0_#171717] transition-all duration-500 ${
             stage >= 1 ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
@@ -978,7 +978,7 @@ export default function SplashScreen() {
               <span className="relative z-10">Nathanael</span>
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-1 -z-0 h-2.5 bg-[#00FFFF] sm:h-3"
+                className="absolute inset-x-0 bottom-0.5 -z-0 h-2.5 border-b-2 border-[#171717] bg-[#E5E5E5] sm:h-3"
               />
             </span>
           </h1>
@@ -999,7 +999,7 @@ export default function SplashScreen() {
             <span
               key={pillar}
               style={{ transitionDelay: `${idx * 70}ms` }}
-              className="rounded-full border border-[#171717]/20 bg-[#FFFFFF] px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#171717] shadow-[0_1px_0_#00FFFF]"
+              className="rounded-full border border-[#171717]/25 bg-[#FFFFFF] px-2.5 py-0.5 font-sans text-[11px] font-semibold text-[#171717] shadow-[0_1px_0_#171717]"
             >
               ✓ {pillar}
             </span>
@@ -1021,11 +1021,11 @@ export default function SplashScreen() {
             data-testid="splash-open-btn"
             disabled={isExiting}
             onClick={handleOpenPortfolio}
-            className="splash-btn-float group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#171717] bg-[#00FFFF] px-6 py-2.5 font-sans text-xs font-extrabold uppercase tracking-[0.08em] text-[#171717] shadow-[4px_4px_0_#171717] transition-all hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#171717] active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] disabled:opacity-50 sm:w-auto sm:min-w-[230px]"
+            className="splash-btn-float group inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full border-2 border-[#171717] bg-[#171717] px-6 py-2.5 font-sans text-xs font-extrabold uppercase tracking-[0.08em] text-[#FFFFFF] shadow-[4px_4px_0_#A3A3A3] transition-all hover:-translate-y-0.5 hover:bg-[#262626] hover:shadow-[6px_6px_0_#A3A3A3] active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] disabled:opacity-50 sm:w-auto sm:min-w-[230px]"
           >
-            <BookOpen className="h-4 w-4 shrink-0 text-[#171717]" strokeWidth={2.3} />
+            <BookOpen className="h-4 w-4 shrink-0 text-[#FFFFFF]" strokeWidth={2.3} />
             <span>Open My Portfolio</span>
-            <Play className="h-3.5 w-3.5 shrink-0 fill-[#171717] text-[#171717] transition-transform group-hover:translate-x-0.5" />
+            <Play className="h-3.5 w-3.5 shrink-0 fill-[#FFFFFF] text-[#FFFFFF] transition-transform group-hover:translate-x-0.5" />
           </button>
 
           <button
@@ -1033,7 +1033,7 @@ export default function SplashScreen() {
             data-testid="splash-skip-btn"
             disabled={isExiting}
             onClick={handleSkipIntro}
-            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-5 py-2 font-sans text-xs font-extrabold uppercase tracking-[0.08em] text-[#171717] shadow-[4px_4px_0_#171717] transition-all hover:-translate-y-0.5 hover:bg-[#171717] hover:text-[#00FFFF] active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] disabled:opacity-50 sm:w-auto sm:min-w-[148px]"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-5 py-2 font-sans text-xs font-extrabold uppercase tracking-[0.08em] text-[#171717] shadow-[4px_4px_0_#171717] transition-all hover:-translate-y-0.5 hover:bg-[#171717] hover:text-[#FFFFFF] active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] disabled:opacity-50 sm:w-auto sm:min-w-[148px]"
           >
             <span>Skip Intro</span>
           </button>
@@ -1042,7 +1042,7 @@ export default function SplashScreen() {
         {/* 6.0-Second Minimalist Notion Progress Hairline */}
         <div className="mx-auto mt-3.5 h-1.5 w-full max-w-sm overflow-hidden rounded-full border border-[#171717]/80 bg-[#FFFFFF]">
           <div
-            className={`h-full w-full bg-[#00FFFF] ${
+            className={`h-full w-full bg-[#171717] ${
               reducedMotion ? "" : "splash-progress-bar"
             }`}
           />

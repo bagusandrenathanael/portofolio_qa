@@ -81,10 +81,10 @@ const CertificationsBookPage = React.forwardRef<
         <div className="border-b border-[#EEEEEE] pb-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-chapter inline-flex items-center gap-1.5 text-[11px] uppercase text-[#171717]">
-              <span className="h-2 w-2 rounded-xs bg-[#00FFFF] ring-1 ring-[#171717]/15" />
+              <span className="h-2 w-2 rounded-xs bg-[#171717] ring-1 ring-[#171717]/15" />
               {t.certifications.eyebrow}
             </span>
-            <span className="font-manga rounded-md bg-[#00FFFF] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#171717]">
+            <span className="font-manga rounded-md bg-[#171717] px-2.5 py-0.5 text-xs tracking-[0.08em] text-[#FFFFFF]">
               VERIFIED LEARNING!
             </span>
           </div>
@@ -121,8 +121,8 @@ const CertificationsBookPage = React.forwardRef<
             }}
             className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
               activeCategory === "all"
-                ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
-                : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#00FFFF] hover:text-[#171717]"
+                ? "border-[#171717] bg-[#171717] text-[#FFFFFF]"
+                : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#171717] hover:text-[#171717]"
             }`}
           >
             {t.certifications.allFilter} ({certifications.length})
@@ -141,8 +141,8 @@ const CertificationsBookPage = React.forwardRef<
                 }}
                 className={`min-h-[32px] rounded-full border px-3 py-1 font-sans text-[11px] font-semibold transition-all ${
                   isActive
-                    ? "border-[#00FFFF] bg-[#00FFFF] text-[#171717]"
-                    : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#00FFFF] hover:text-[#171717]"
+                    ? "border-[#171717] bg-[#171717] text-[#FFFFFF]"
+                    : "border-[#EEEEEE] bg-white text-[#525252] hover:border-[#171717] hover:text-[#171717]"
                 }`}
               >
                 {group.label} ({group.count})
@@ -183,7 +183,7 @@ const CertificationsBookPage = React.forwardRef<
                     });
                   }}
                   aria-label={`Perbesar gambar sertifikat: ${cert.title}`}
-                  className="group relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5 transition-all hover:border-[#00FFFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                  className="group relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5 transition-all hover:border-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
                 >
                   <img
                     src={logoSrc}
@@ -193,7 +193,7 @@ const CertificationsBookPage = React.forwardRef<
                   />
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#00FFFF] text-[#171717] opacity-0 shadow-xs transition-opacity group-hover:opacity-100"
+                    className="absolute bottom-0.5 right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-[#171717] text-[#FFFFFF] opacity-0 shadow-xs transition-opacity group-hover:opacity-100"
                   >
                     <Maximize2 className="h-2.5 w-2.5" />
                   </span>
@@ -203,13 +203,13 @@ const CertificationsBookPage = React.forwardRef<
                 <div className="flex min-w-0 flex-1 flex-col justify-between gap-1.5">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#00FFFF] px-2 py-0.5 font-sans text-[10px] font-bold text-[#171717]">
-                        <Award className="h-2.5 w-2.5 text-[#171717]" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#171717] px-2 py-0.5 font-sans text-[10px] font-bold text-[#FFFFFF]">
+                        <Award className="h-2.5 w-2.5 text-[#FFFFFF]" />
                         {category}
                       </span>
                       {cert.year && (
                         <span className="inline-flex items-center gap-1 font-sans text-[10px] font-semibold text-[#737373]">
-                          <Calendar className="h-2.5 w-2.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                          <Calendar className="h-2.5 w-2.5 text-[#171717]" />
                           {cert.year}
                         </span>
                       )}
@@ -236,7 +236,7 @@ const CertificationsBookPage = React.forwardRef<
                       }}
                       className="btn-3d-secondary rounded-full px-2.5 py-0.5 font-sans text-[10px] font-semibold"
                     >
-                      <Maximize2 className="h-2.5 w-2.5 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+                      <Maximize2 className="h-2.5 w-2.5 text-[#171717]" />
                       <span>{t.certifications.zoom}</span>
                     </button>
 

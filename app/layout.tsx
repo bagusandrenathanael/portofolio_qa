@@ -28,7 +28,7 @@ export default function RootLayout({
       className="scroll-smooth"
       style={
         {
-          "--site-theme": "#00FFFF",
+          "--site-theme": "#171717",
           "--font-playfair": '"Playfair Display", Georgia, Cambria, serif',
           "--font-bangers": '"Bangers", Impact, "Arial Black", sans-serif',
           "--font-bowlby": '"Bowlby One SC", Impact, "Arial Black", sans-serif',
@@ -52,7 +52,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-[#FFFFFF] text-[#171717] font-sans selection:bg-[#00FFFF] selection:text-[#171717]">
+      <body className="antialiased bg-[#FFFFFF] text-[#171717] font-sans selection:bg-[#171717] selection:text-[#FFFFFF]">
         {children}
       </body>
     </html>

@@ -43,7 +43,7 @@ function BookLoadingFallback() {
   return (
     <div className="book-3d-shell cover-texture mx-auto flex h-[560px] w-full max-w-[780px] flex-col items-center justify-center rounded-r-xl border border-[#EEEEEE] p-8 text-center">
       <p className="font-chapter inline-flex items-center gap-2 text-xs uppercase text-[#171717]">
-        <span className="h-2 w-2 rounded-full bg-[#00FFFF]" />
+        <span className="h-2 w-2 rounded-full bg-[#171717]" />
         The Journey — Pure White Editorial
       </p>
       <p className="mt-2 font-serif text-2xl font-semibold text-[#171717]">
@@ -394,7 +394,7 @@ function StorybookInner({
             onClick={() => handleSelectPage(sectionPages.hero)}
             className="group flex shrink-0 items-center gap-2 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EEEEEE] bg-[#171717] text-[#00FFFF] transition-all group-hover:bg-[#00FFFF] group-hover:text-[#171717]">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#EEEEEE] bg-[#171717] text-[#FFFFFF] transition-all group-hover:bg-[#FFFFFF] group-hover:text-[#171717]">
               <BookOpen className="h-4 w-4" strokeWidth={1.9} />
             </span>
             <span className="flex flex-col leading-none">
@@ -421,14 +421,14 @@ function StorybookInner({
                   data-testid={`nav-${item.id}`}
                   className={`group inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 py-1.5 font-sans text-[11px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] xl:gap-1.5 xl:px-2.5 xl:text-xs ${
                     isActive
-                      ? "bg-[#00FFFF] text-[#171717] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
-                      : "text-[#525252] hover:bg-white hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#00FFFF]"
+                      ? "bg-[#171717] text-[#FFFFFF] shadow-[0_1px_0_0_rgba(23,23,23,0.14)]"
+                      : "text-[#525252] hover:bg-white hover:text-[#171717] hover:shadow-[inset_0_0_0_1px_#171717]"
                   }`}
                 >
                   <NavIcon
                     className={`h-3.5 w-3.5 shrink-0 transition-colors ${
                       isActive
-                        ? "text-[#171717]"
+                        ? "text-[#FFFFFF]"
                         : "text-[#737373] group-hover:text-[#171717]"
                     }`}
                     strokeWidth={2}
@@ -450,7 +450,7 @@ function StorybookInner({
               data-testid="book-toc-btn"
               className="btn-3d-secondary min-h-[36px] shrink-0 whitespace-nowrap rounded-full px-2.5 py-1.5 font-sans text-xs font-semibold sm:px-3"
             >
-              <List className="h-3.5 w-3.5 shrink-0 text-[#00FFFF] drop-shadow-[0_0_1px_rgba(23,23,23,0.45)]" />
+              <List className="h-3.5 w-3.5 shrink-0 text-[#171717]" />
               <span className="hidden sm:inline lg:hidden xl:inline">{t.nav.toc}</span>
             </button>
 
@@ -555,7 +555,7 @@ function StorybookInner({
               <button
                 type="button"
                 onClick={() => handleSelectPage(sectionPages.hero)}
-                className="font-sans font-medium text-[#525252] transition-colors hover:text-[#171717] hover:underline hover:decoration-[#00FFFF] hover:decoration-2 hover:underline-offset-4"
+                className="font-sans font-medium text-[#525252] transition-colors hover:text-[#171717] hover:underline hover:decoration-[#171717] hover:decoration-2 hover:underline-offset-4"
               >
                 {t.nav.backToHome}
               </button>

@@ -710,6 +710,112 @@ body {
   animation: splash-progress-fill 6000ms linear forwards;
 }
 
+/* ==========================================================================
+   ANIMATED NOTION FACES SPLASH — HAND-DRAWN INK AVATAR & MICRO-ANIMATIONS
+   ========================================================================== */
+.notion-dot-paper {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(rgba(23, 23, 23, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(0, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px, 40px 40px;
+  background-position: 0 0, 10px 10px;
+}
+
+@keyframes notion-draw-stroke {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes notion-face-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0.8deg);
+  }
+}
+
+@keyframes notion-eye-blink {
+  0%, 44%, 50%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  47%, 95% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes notion-pop-spring {
+  0% {
+    transform: scale(0.86) rotate(-3deg);
+    opacity: 0.35;
+  }
+  55% {
+    transform: scale(1.045) rotate(1.2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes notion-doodle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(calc(var(--rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes notion-glint-sweep {
+  0%, 74%, 100% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  82% {
+    opacity: 0.9;
+    transform: translateX(0px);
+  }
+  90% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+}
+
+.notion-stroke-draw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: notion-draw-stroke 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.notion-face-bob {
+  animation: notion-face-bob 3.4s ease-in-out infinite;
+}
+
+.notion-eye-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: notion-eye-blink 4.2s ease-in-out infinite;
+}
+
+.notion-pop-spring {
+  animation: notion-pop-spring 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.notion-doodle-float {
+  animation: notion-doodle-float var(--fdur, 3.2s) ease-in-out var(--fdelay, 0s) infinite;
+}
+
+.notion-glint {
+  animation: notion-glint-sweep 3.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -725,7 +831,13 @@ body {
   .splash-halftone-enter,
   .splash-shard-animate,
   .splash-particle-animate,
-  .splash-book-reveal {
+  .splash-book-reveal,
+  .notion-stroke-draw,
+  .notion-face-bob,
+  .notion-eye-blink,
+  .notion-pop-spring,
+  .notion-doodle-float,
+  .notion-glint {
     animation: none !important;
   }
 }

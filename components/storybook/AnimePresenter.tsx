@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Sparkles } from "lucide-react";
-import OpenPeepsIllustration from "@/components/storybook/OpenPeepsIllustration";
+import MangaInkIllustration from "@/components/storybook/MangaInkIllustration";
 import { getPresenterCharacter } from "@/data/characters";
 import type { CharacterPose } from "@/types/portfolio";
 
@@ -17,8 +17,8 @@ interface AnimePresenterProps {
 }
 
 /**
- * Animated Open Peeps Tour Guide Presenter.
- * Menampilkan ilustrasi hand-drawn Open Peeps monokrom dengan pose semantik dan speech bubble
+ * Animated Monochrome Seinen Ink Manga Tour Guide Presenter.
+ * Menampilkan ilustrasi seinen manga tinta hitam-putih dengan pose semantik dan speech bubble
  * yang memandu pengunjung memahami konteks produk, peran QA, tools, dan hasil kerja.
  */
 export default function AnimePresenter({
@@ -48,17 +48,17 @@ export default function AnimePresenter({
         className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#171717]"
       />
 
-      {/* Animated Open Peeps Portrait Frame */}
+      {/* Animated Monochrome Seinen Ink Portrait Frame */}
       <div className="flex shrink-0 flex-col items-center">
         <div
-          className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5 ${
-            compact ? "h-20 w-24 sm:h-24 sm:w-28" : "h-24 w-28 sm:h-28 sm:w-32"
+          className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1 ${
+            compact ? "h-24 w-24 sm:h-28 sm:w-28" : "h-28 w-28 sm:h-32 sm:w-32"
           }`}
         >
-          <OpenPeepsIllustration
+          <MangaInkIllustration
             variant={pose}
             alt={imgAlt}
-            className="h-full w-auto max-w-full transition-transform duration-300 hover:scale-[1.04]"
+            className="h-full w-full transition-transform duration-300 hover:scale-[1.04]"
           />
         </div>
         <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#171717] px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF]">

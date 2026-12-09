@@ -981,6 +981,124 @@ body {
   animation: notion-present-gesture 2.2s ease-in-out infinite;
 }
 
+/* Editorial Seinen Monochrome Ink Manga Animations — Cool, Composed, Content-Matched */
+@keyframes manga-ink-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes manga-ink-breathe {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.022) translate3d(0, -1.5px, 0);
+  }
+}
+
+@keyframes manga-ink-typing {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  25% {
+    transform: translate3d(0, 1px, 0) scale(1.006);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.012);
+  }
+  75% {
+    transform: translate3d(0, 0.8px, 0) scale(1.004);
+  }
+}
+
+@keyframes manga-ink-sway {
+  0%, 100% {
+    transform: rotate(-0.8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(0.9deg) translate3d(0, -2.5px, 0);
+  }
+}
+
+@keyframes manga-ink-present {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2px, -3px, 0) scale(1.018);
+  }
+}
+
+@keyframes manga-ink-inspect {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-2px, -2px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes manga-ink-think {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  45% {
+    transform: rotate(-1.4deg) scale(1.015);
+  }
+  80% {
+    transform: rotate(0.6deg) scale(1.005);
+  }
+}
+
+@keyframes manga-ink-hero {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.032) translate3d(0, -3px, 0);
+  }
+}
+
+.manga-ink-float {
+  animation: manga-ink-float 3.6s ease-in-out infinite;
+}
+
+.manga-ink-breathe {
+  animation: manga-ink-breathe 4.4s ease-in-out infinite;
+}
+
+.manga-ink-typing {
+  animation: manga-ink-typing 2.2s ease-in-out infinite;
+}
+
+.manga-ink-sway {
+  transform-origin: bottom center;
+  animation: manga-ink-sway 4.2s ease-in-out infinite;
+}
+
+.manga-ink-present {
+  animation: manga-ink-present 3.8s ease-in-out infinite;
+}
+
+.manga-ink-inspect {
+  transform-origin: center bottom;
+  animation: manga-ink-inspect 4s ease-in-out infinite;
+}
+
+.manga-ink-think {
+  transform-origin: center bottom;
+  animation: manga-ink-think 4.6s ease-in-out infinite;
+}
+
+.manga-ink-hero {
+  transform-origin: center bottom;
+  animation: manga-ink-hero 4.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1017,7 +1135,15 @@ body {
   .notion-celebrate,
   .notion-twinkle,
   .notion-plane,
-  .notion-present {
+  .notion-present,
+  .manga-ink-float,
+  .manga-ink-breathe,
+  .manga-ink-typing,
+  .manga-ink-sway,
+  .manga-ink-present,
+  .manga-ink-inspect,
+  .manga-ink-think,
+  .manga-ink-hero {
     animation: none !important;
   }
 }

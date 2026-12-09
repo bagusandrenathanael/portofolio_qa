@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import OpenPeepsIllustration, {
-  resolveOpenPeepsVariantFromSrc,
-  type OpenPeepsVariant,
-} from "@/components/storybook/OpenPeepsIllustration";
+import MangaInkIllustration, {
+  resolveMangaInkVariantFromSrc,
+  type MangaInkVariant,
+} from "@/components/storybook/MangaInkIllustration";
 
 interface MangaCharacterPanelProps {
   src: string;
@@ -12,19 +12,19 @@ interface MangaCharacterPanelProps {
   speech?: string;
   caption?: string;
   size?: "sm" | "md" | "lg";
-  variant?: OpenPeepsVariant;
+  variant?: MangaInkVariant;
   className?: string;
 }
 
 const heightClasses = {
-  sm: "h-24 sm:h-28",
-  md: "h-32 sm:h-36",
-  lg: "h-36 sm:h-42",
+  sm: "h-28 sm:h-32",
+  md: "h-36 sm:h-40",
+  lg: "h-40 sm:h-48",
 };
 
 /**
- * Monochrome Black & White Animated Open Peeps Editorial 3D panel.
- * Automatically resolves semantic Open Peeps pose from legacy character paths
+ * Monochrome Black & White Seinen Ink Manga Editorial 3D panel.
+ * Automatically resolves semantic manga ink scene from legacy character paths
  * without changing any page flow or data contract.
  */
 export default function MangaCharacterPanel({
@@ -36,7 +36,7 @@ export default function MangaCharacterPanel({
   variant,
   className = "",
 }: MangaCharacterPanelProps) {
-  const peepVariant = variant || resolveOpenPeepsVariantFromSrc(src);
+  const inkVariant = variant || resolveMangaInkVariantFromSrc(src);
 
   return (
     <figure className={`card-3d relative overflow-hidden px-3 pb-2 pt-2.5 ${className}`}>
@@ -57,9 +57,9 @@ export default function MangaCharacterPanel({
         </div>
       )}
 
-      <div className={`relative flex w-full items-center justify-center bg-white py-1 ${heightClasses[size]}`}>
-        <OpenPeepsIllustration
-          variant={peepVariant}
+      <div className={`relative flex w-full items-center justify-center bg-white py-0.5 ${heightClasses[size]}`}>
+        <MangaInkIllustration
+          variant={inkVariant}
           alt={alt}
           className="h-full w-auto max-w-full"
         />

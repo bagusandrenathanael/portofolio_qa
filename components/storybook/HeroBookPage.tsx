@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, Download, MapPin } from "lucide-react";
 import ProfileIdCard from "@/app/profile-id-card";
 import BookPage from "@/components/storybook/BookPage";
 import { useLanguage } from "@/components/storybook/LanguageContext";
-import OpenPeepsIllustration from "@/components/storybook/OpenPeepsIllustration";
+import MangaInkIllustration from "@/components/storybook/MangaInkIllustration";
 import type { Profile } from "@/types/portfolio";
 
 interface HeroBookPageProps {
@@ -58,13 +58,13 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 {profile.headline}
               </h1>
 
-              {/* Monochrome Editorial Companion Card (Animated Open Peeps — Hero 3D ID Card untouched) */}
+              {/* Monochrome Seinen Ink Companion Card (Hero 3D ID Card untouched) */}
               <div className="card-3d mt-2.5 flex flex-col items-center gap-2.5 p-2.5 sm:flex-row sm:items-center">
-                <div className="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden bg-white p-1 sm:h-24 sm:w-24">
-                  <OpenPeepsIllustration
+                <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden bg-white p-0.5 sm:h-28 sm:w-28">
+                  <MangaInkIllustration
                     variant="hello"
-                    alt={`Animated Open Peeps illustration of ${profile.name}`}
-                    className="h-full w-auto max-w-full"
+                    alt={`Monochrome ink manga illustration of ${profile.name}`}
+                    className="h-full w-full"
                   />
                 </div>
                 <div className="min-w-0 flex-1 sm:border-l sm:border-[#EEEEEE] sm:pl-3">

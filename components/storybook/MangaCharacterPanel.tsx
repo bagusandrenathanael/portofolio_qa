@@ -1,6 +1,10 @@
 "use client";
 
 import React from "react";
+import NotionFaceIllustration, {
+  resolveNotionFaceVariantFromSrc,
+  type NotionFaceVariant,
+} from "@/components/storybook/NotionFaceIllustration";
 
 interface MangaCharacterPanelProps {
   src: string;
@@ -8,6 +12,7 @@ interface MangaCharacterPanelProps {
   speech?: string;
   caption?: string;
   size?: "sm" | "md" | "lg";
+  variant?: NotionFaceVariant;
   className?: string;
 }
 
@@ -18,8 +23,9 @@ const heightClasses = {
 };
 
 /**
- * Pure White × Neon Cyan Japanese Manga Editorial 3D panel for transparent anime PNG illustrations.
- * Preserves aspect ratio (object-contain), prevents face cropping, and uses Comic Neue for speech & captions.
+ * Monochrome Black & White Animated Notion Faces Editorial 3D panel.
+ * Automatically resolves semantic Notion Faces pose from legacy character paths
+ * without changing any page flow or data contract.
  */
 export default function MangaCharacterPanel({
   src,
@@ -27,8 +33,11 @@ export default function MangaCharacterPanel({
   speech,
   caption,
   size = "md",
+  variant,
   className = "",
 }: MangaCharacterPanelProps) {
+  const faceVariant = variant || resolveNotionFaceVariantFromSrc(src);
+
   return (
     <figure className={`card-3d relative overflow-hidden px-3 pb-2 pt-2.5 ${className}`}>
       <span
@@ -48,12 +57,11 @@ export default function MangaCharacterPanel({
         </div>
       )}
 
-      <div className={`relative flex w-full items-end justify-center bg-white ${heightClasses[size]}`}>
-        <img
-          src={src}
+      <div className={`relative flex w-full items-center justify-center bg-white py-1 ${heightClasses[size]}`}>
+        <NotionFaceIllustration
+          variant={faceVariant}
           alt={alt}
-          loading="lazy"
-          className="h-full w-auto max-w-full object-contain object-bottom"
+          className="h-full w-auto max-w-full"
         />
       </div>
 

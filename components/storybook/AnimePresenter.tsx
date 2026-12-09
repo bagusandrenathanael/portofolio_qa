@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Sparkles } from "lucide-react";
+import NotionFaceIllustration from "@/components/storybook/NotionFaceIllustration";
 import { getPresenterCharacter } from "@/data/characters";
 import type { CharacterPose } from "@/types/portfolio";
 
@@ -16,21 +17,19 @@ interface AnimePresenterProps {
 }
 
 /**
- * Anime Character Tour Guide Presenter.
- * Menampilkan karakter anime dengan pose semantik dan speech bubble Comic Neue
+ * Animated Notion Faces Tour Guide Presenter.
+ * Menampilkan karakter Notion Faces monokrom dengan pose semantik dan speech bubble
  * yang memandu pengunjung memahami konteks produk, peran QA, tools, dan hasil kerja.
  */
 export default function AnimePresenter({
   pose,
   speech,
   note,
-  customSrc,
   customAlt,
   compact = false,
   align = "left",
 }: AnimePresenterProps) {
   const asset = getPresenterCharacter(pose);
-  const imgSrc = customSrc || asset.src;
   const imgAlt = customAlt || asset.alt;
 
   return (
@@ -39,7 +38,7 @@ export default function AnimePresenter({
         align === "right" ? "sm:flex-row-reverse" : ""
       }`}
     >
-      {/* Minimalist Cyan Manga Corner Marks */}
+      {/* Minimalist Monochrome Manga Corner Marks */}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l-2 border-t-2 border-[#171717]"
@@ -49,18 +48,17 @@ export default function AnimePresenter({
         className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#171717]"
       />
 
-      {/* Character Portrait Frame */}
+      {/* Animated Notion Faces Portrait Frame */}
       <div className="flex shrink-0 flex-col items-center">
         <div
-          className={`relative flex items-end justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white px-2 pt-1.5 ${
+          className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5 ${
             compact ? "h-20 w-24 sm:h-24 sm:w-28" : "h-24 w-28 sm:h-28 sm:w-32"
           }`}
         >
-          <img
-            src={imgSrc}
+          <NotionFaceIllustration
+            variant={pose}
             alt={imgAlt}
-            loading="lazy"
-            className="h-full w-auto max-w-full object-contain object-bottom transition-transform duration-300 hover:scale-[1.03]"
+            className="h-full w-auto max-w-full transition-transform duration-300 hover:scale-[1.04]"
           />
         </div>
         <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-[#171717] px-2.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF]">

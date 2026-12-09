@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { useLanguage } from "@/components/storybook/LanguageContext";
-import { STORYBOOK_CHARACTERS } from "@/lib/storybook-utils";
+import NotionFaceIllustration from "@/components/storybook/NotionFaceIllustration";
 
 interface BookCoverProps {
   authorName: string;
@@ -73,13 +73,12 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
                 {t.cover.quote}
               </p>
 
-              {/* Editorial Manga Cover Illustration (04_experience_team.png) */}
-              <div className="mt-4 flex h-32 w-full max-w-[260px] items-end justify-center rounded-xl border border-[#EEEEEE] bg-white px-4 pb-1 pt-2 sm:h-36">
-                <img
-                  src={STORYBOOK_CHARACTERS.experienceTeam}
-                  alt="Ilustrasi kolaborasi tim profesional dalam perjalanan karier"
-                  loading="lazy"
-                  className="h-full w-auto max-w-full object-contain object-bottom"
+              {/* Editorial Notion Faces Cover Illustration */}
+              <div className="mt-4 flex h-32 w-full max-w-[260px] items-center justify-center rounded-xl border border-[#EEEEEE] bg-white px-4 py-2 sm:h-36">
+                <NotionFaceIllustration
+                  variant="success"
+                  alt={`Animated Notion Faces cover illustration of ${authorName}`}
+                  className="h-full w-auto max-w-full"
                 />
               </div>
 

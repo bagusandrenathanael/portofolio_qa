@@ -65,11 +65,11 @@ const SoftSkillsBookPage = React.forwardRef<HTMLDivElement, SoftSkillsBookPagePr
             </h2>
           </div>
 
-          {/* Anime Character Presenter collaborating & discussing (04_experience_team.png) */}
+          {/* Animated Notion Faces Presenter collaborating over coffee (introducing pose) */}
           <AnimePresenter
-            pose="explaining"
+            pose="introducing"
             customSrc={STORYBOOK_CHARACTERS.experienceTeam}
-            customAlt="Karakter anime berdiskusi, berkolaborasi, dan menyelesaikan masalah bersama tim engineering"
+            customAlt="Karakter Notion Faces berdiskusi, berkolaborasi, dan menyelesaikan masalah bersama tim engineering"
             speech={t.softSkills.speech}
             compact
           />

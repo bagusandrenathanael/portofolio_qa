@@ -12,6 +12,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import MangaInkIllustration, {
+  type MangaInkVariant,
+} from "@/components/storybook/MangaInkIllustration";
 
 const SPLASH_DURATION_MS = 6000;
 const SHATTER_CLEANUP_MS = 940;
@@ -26,35 +29,45 @@ const QA_PILLARS = [
   "Bug Report",
 ] as const;
 
-type ExpressionId = "hello" | "hunter" | "thinking" | "deliver";
+type SceneId = "hello" | "hunter" | "working" | "deliver";
 type ExitMode = "idle" | "shatter" | "book-reveal" | "reduced-fade" | "done";
 
-interface ExpressionMeta {
-  id: ExpressionId;
+interface SplashSceneMeta {
+  id: SceneId;
+  variant: MangaInkVariant;
   badge: string;
   bubble: string;
+  alt: string;
 }
 
-const EXPRESSIONS: ExpressionMeta[] = [
+const SPLASH_SCENES: SplashSceneMeta[] = [
   {
     id: "hello",
+    variant: "hello",
     badge: "Hi! Welcome",
     bubble: "Hi! I’m Bagus Andre — welcome to The QA Journey.",
+    alt: "Monochrome ink manga portrait of Bagus Andre Nathanael greeting visitors",
   },
   {
     id: "hunter",
+    variant: "pointing",
     badge: "Bug Hunter",
     bubble: "Inspecting edge cases, APIs & real user flows...",
+    alt: "Monochrome ink manga illustration inspecting mobile app UI wireframes",
   },
   {
-    id: "thinking",
+    id: "working",
+    variant: "working",
     badge: "QA Engineering",
     bubble: "Manual precision + Playwright automation + SQL checks.",
+    alt: "Monochrome ink manga illustration typing test automation on a laptop",
   },
   {
     id: "deliver",
+    variant: "success",
     badge: "Ready to Ship",
     bubble: "Ensuring Quality, One Test at a Time.",
+    alt: "Monochrome ink manga cover portrait ready to ship quality software",
   },
 ];
 
@@ -70,7 +83,7 @@ interface ShatterShard {
   delay: string;
   dur: string;
   isDotPaper: boolean;
-  isCyanAccented: boolean;
+  isInkAccented: boolean;
 }
 
 interface InkParticle {
@@ -148,7 +161,7 @@ function buildShatterShards(originX: number, originY: number): ShatterShard[] {
         delay: `${delayMs}ms`,
         dur: `${durMs}ms`,
         isDotPaper: (r + c) % 2 === 0,
-        isCyanAccented: (r * 4 + c) % 3 === 1,
+        isInkAccented: (r * 4 + c) % 3 === 1,
       });
     }
   }
@@ -175,408 +188,30 @@ function buildInkParticles(originX: number, originY: number): InkParticle[] {
 }
 
 /**
- * Hand-drawn Notion Faces SVG Avatar (Bagus Andre Nathanael — QA Engineer).
- * Pure black-and-white Notion ink illustration with round glasses, messy hair,
- * deep-navy scarf, blinking eyes, cyan glass glint, and 4 morphing expressions.
+ * THE QA JOURNEY — Animated Monochrome Seinen Ink Manga Splash Screen
+ * - Appears on initial load & browser refresh; never replays during chapter flips.
+ * - Features 4 auto-cycling & clickable monochrome seinen ink manga scenes with
+ *   subtle pointer parallax tilt, orbiting QA badges, and crisp editorial typography.
+ * - Target duration ~6s, with Open My Portfolio (3D Book Reveal) & Skip Intro (Paper Shatter).
+ * - Zero audio autoplay; respects prefers-reduced-motion; isolated from book routing/state.
  */
-function NotionFaceAvatar({
-  expression,
-  popKey,
-  pupilOffset,
-}: {
-  expression: ExpressionId;
-  popKey: number;
-  pupilOffset: { x: number; y: number };
-}) {
-  const px = expression === "thinking" ? 3.5 : pupilOffset.x;
-  const py = expression === "thinking" ? -3 : pupilOffset.y;
-
-  return (
-    <svg
-      key={popKey}
-      viewBox="0 0 280 280"
-      role="img"
-      aria-label="Notion Faces animated illustration of Bagus Andre Nathanael"
-      className="notion-pop-spring h-full w-full overflow-visible"
-    >
-      <defs>
-        <clipPath id="notion-avatar-circle">
-          <circle cx="140" cy="144" r="114" />
-        </clipPath>
-        <clipPath id="notion-left-lens">
-          <circle cx="115" cy="134" r="18" />
-        </clipPath>
-        <clipPath id="notion-right-lens">
-          <circle cx="165" cy="134" r="18" />
-        </clipPath>
-      </defs>
-
-      {/* Offset Solid Black Ink Notion Accent Circle */}
-      <circle cx="146" cy="150" r="112" fill="#171717" />
-
-      {/* Crisp Pure White Hand-Drawn Portrait Frame */}
-      <circle
-        cx="140"
-        cy="144"
-        r="114"
-        fill="#FFFFFF"
-        stroke="#171717"
-        strokeWidth="4"
-        className="notion-stroke-draw"
-      />
-
-      {/* Clipped Notion Portrait Bust */}
-      <g clipPath="url(#notion-avatar-circle)">
-        {/* Subtle Notion paper stipple dots inside background */}
-        <circle cx="66" cy="96" r="2.2" fill="#171717" opacity="0.22" />
-        <circle cx="216" cy="100" r="2.2" fill="#171717" opacity="0.22" />
-        <circle cx="58" cy="176" r="2" fill="#171717" opacity="0.3" />
-        <circle cx="222" cy="172" r="2.4" fill="#171717" opacity="0.3" />
-
-        <g className="notion-face-bob" style={{ transformOrigin: "140px 210px" }}>
-          {/* Black Jacket / Hoodie Shoulders */}
-          <path
-            d="M52 276 C58 228 88 206 140 206 C192 206 222 228 228 276 Z"
-            fill="#171717"
-            stroke="#171717"
-            strokeWidth="3.6"
-            strokeLinejoin="round"
-          />
-          {/* Minimalist white hoodie lapel lines */}
-          <path
-            d="M114 218 L124 268 M166 218 L156 268"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            opacity="0.75"
-          />
-          <circle cx="124" cy="248" r="2.2" fill="#FFFFFF" />
-          <circle cx="156" cy="248" r="2.2" fill="#FFFFFF" />
-
-          {/* Neck */}
-          <path
-            d="M125 184 L125 212 C125 220 155 220 155 212 L155 184 Z"
-            fill="#FFFFFF"
-            stroke="#171717"
-            strokeWidth="3.4"
-            strokeLinejoin="round"
-          />
-          {/* Soft ink chin shadow */}
-          <path
-            d="M126 192 C133 198 147 198 154 192 L154 200 C147 205 133 205 126 200 Z"
-            fill="#171717"
-            opacity="0.14"
-          />
-
-          {/* Signature Cozy Scarf in Pure Monochrome Ink with Hand-Drawn White Stitch */}
-          <path
-            d="M95 206 C106 195 174 195 185 206 C192 214 188 232 176 235 C154 240 124 240 104 234 C92 230 88 214 95 206 Z"
-            fill="#262626"
-            stroke="#171717"
-            strokeWidth="3.5"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M107 215 C126 221 156 221 175 214"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            opacity="0.9"
-          />
-          <path
-            d="M148 228 L166 266 L142 266 L132 232 Z"
-            fill="#262626"
-            stroke="#171717"
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-          />
-
-          {/* Ears */}
-          <path
-            d="M89 128 C78 128 77 148 89 151"
-            fill="#FFFFFF"
-            stroke="#171717"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M85 135 C82 138 83 144 87 145"
-            fill="none"
-            stroke="#171717"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M191 128 C202 128 203 148 191 151"
-            fill="#FFFFFF"
-            stroke="#171717"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M195 135 C198 138 197 144 193 145"
-            fill="none"
-            stroke="#171717"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-
-          {/* Face Shape (Clean Notion Hand-Drawn Oval) */}
-          <path
-            d="M89 122 C89 85 110 70 140 70 C170 70 191 85 191 122 C191 163 171 193 140 195 C109 193 89 163 89 122 Z"
-            fill="#FFFFFF"
-            stroke="#171717"
-            strokeWidth="3.6"
-            strokeLinejoin="round"
-          />
-
-          {/* Minimalist Monochrome Ink Hatch Cheek Marks (Friendly / Deliver expressions) */}
-          {(expression === "hello" || expression === "deliver") && (
-            <g stroke="#171717" strokeWidth="1.8" strokeLinecap="round" opacity="0.28">
-              <path d="M99 156 L103 151 M104 157 L108 152" />
-              <path d="M172 157 L176 152 M177 156 L181 151" />
-            </g>
-          )}
-
-          {/* Back / Side Hair Volume */}
-          <path
-            d="M82 128 C74 102 82 68 112 56 C132 48 164 49 182 62 C202 76 206 105 196 130 C193 116 189 102 183 94 C166 86 116 86 98 94 C91 102 87 116 82 128 Z"
-            fill="#171717"
-            stroke="#171717"
-            strokeWidth="3"
-            strokeLinejoin="round"
-          />
-
-          {/* Front Messy Ink Bangs (Iconic Notion Faces Bold Ink Fill) */}
-          <path
-            d="M84 114 C86 78 106 54 140 53 C172 52 195 74 196 114 C188 102 182 96 176 92 C173 102 167 109 158 113 C158 103 155 95 149 90 C143 102 134 111 122 115 C124 105 123 96 119 91 C111 101 102 109 92 114 Z"
-            fill="#171717"
-            stroke="#171717"
-            strokeWidth="2.8"
-            strokeLinejoin="round"
-          />
-          {/* Playful Stray Ink Tufts on Top */}
-          <path
-            d="M126 55 C122 44 134 40 144 47 M156 56 C164 46 175 49 172 59"
-            fill="none"
-            stroke="#171717"
-            strokeWidth="3.4"
-            strokeLinecap="round"
-          />
-          {/* Minimalist White Ink Shine Strokes in Hair */}
-          <path
-            d="M112 72 C122 66 135 64 146 66 M158 69 C165 71 171 75 175 80"
-            fill="none"
-            stroke="#FFFFFF"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            opacity="0.85"
-          />
-
-          {/* Expressive Eyebrows */}
-          {expression === "hello" && (
-            <g stroke="#171717" strokeWidth="3.2" strokeLinecap="round" fill="none">
-              <path d="M103 111 Q115 106 126 110" />
-              <path d="M154 110 Q165 106 177 111" />
-            </g>
-          )}
-          {expression === "hunter" && (
-            <g stroke="#171717" strokeWidth="3.4" strokeLinecap="round" fill="none">
-              <path d="M103 111 Q115 108 127 114" />
-              <path d="M153 112 Q165 103 178 108" />
-            </g>
-          )}
-          {expression === "thinking" && (
-            <g stroke="#171717" strokeWidth="3.2" strokeLinecap="round" fill="none">
-              <path d="M103 113 Q115 111 126 113" />
-              <path d="M154 108 Q165 103 177 107" />
-            </g>
-          )}
-          {expression === "deliver" && (
-            <g stroke="#171717" strokeWidth="3.2" strokeLinecap="round" fill="none">
-              <path d="M103 109 Q115 103 126 108" />
-              <path d="M154 108 Q165 103 177 109" />
-            </g>
-          )}
-
-          {/* Eyes (Animated Blinking + Dynamic Expression) */}
-          <g>
-            {/* Left Eye */}
-            <g className="notion-eye-blink">
-              <ellipse
-                cx={115 + px}
-                cy={134 + py}
-                rx={expression === "hunter" ? 4.4 : 4.2}
-                ry={expression === "hunter" ? 4.4 : 5.2}
-                fill="#171717"
-              />
-              <circle cx={113.5 + px} cy={131.8 + py} r="1.5" fill="#FFFFFF" />
-            </g>
-
-            {/* Right Eye (Happy Wink on 'deliver'!) */}
-            {expression === "deliver" ? (
-              <path
-                d="M157 135 Q165 127 173 135"
-                fill="none"
-                stroke="#171717"
-                strokeWidth="3.5"
-                strokeLinecap="round"
-              />
-            ) : (
-              <g className="notion-eye-blink">
-                <ellipse
-                  cx={165 + px}
-                  cy={134 + py}
-                  rx={expression === "hunter" ? 4.4 : 4.2}
-                  ry={expression === "hunter" ? 4.4 : 5.2}
-                  fill="#171717"
-                />
-                <circle cx={163.5 + px} cy={131.8 + py} r="1.5" fill="#FFFFFF" />
-              </g>
-            )}
-          </g>
-
-          {/* Iconic Round Glasses + Subtle Cyan Lens Glint */}
-          <g>
-            {/* Lens fill subtle glass tint */}
-            <circle cx="115" cy="134" r="18" fill="#FFFFFF" fillOpacity="0.18" />
-            <circle cx="165" cy="134" r="18" fill="#FFFFFF" fillOpacity="0.18" />
-
-            {/* Animated Subtle Monochrome Glass Glint */}
-            <g clipPath="url(#notion-left-lens)" className="notion-glint">
-              <line
-                x1="102"
-                y1="149"
-                x2="124"
-                y2="119"
-                stroke="#D4D4D4"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-              />
-            </g>
-            <g clipPath="url(#notion-right-lens)" className="notion-glint">
-              <line
-                x1="152"
-                y1="149"
-                x2="174"
-                y2="119"
-                stroke="#D4D4D4"
-                strokeWidth="4.5"
-                strokeLinecap="round"
-              />
-            </g>
-
-            {/* Crisp Round Black-Ink Frames */}
-            <circle
-              cx="115"
-              cy="134"
-              r="18"
-              fill="none"
-              stroke="#171717"
-              strokeWidth="3.3"
-            />
-            <circle
-              cx="165"
-              cy="134"
-              r="18"
-              fill="none"
-              stroke="#171717"
-              strokeWidth="3.3"
-            />
-            {/* Nose Bridge & Temple Arms */}
-            <path
-              d="M133 133 Q140 128 147 133 M97 132 L89 130 M183 132 L191 130"
-              fill="none"
-              stroke="#171717"
-              strokeWidth="3.1"
-              strokeLinecap="round"
-            />
-          </g>
-
-          {/* Minimalist Hand-Drawn Notion Nose */}
-          <path
-            d="M140 138 C143 145 143 150 137 152"
-            fill="none"
-            stroke="#171717"
-            strokeWidth="2.8"
-            strokeLinecap="round"
-          />
-
-          {/* Morphing Notion Mouth */}
-          {expression === "hello" && (
-            <path
-              d="M126 165 Q140 177 154 165"
-              fill="none"
-              stroke="#171717"
-              strokeWidth="3.3"
-              strokeLinecap="round"
-            />
-          )}
-          {expression === "hunter" && (
-            <path
-              d="M129 167 Q143 172 155 163"
-              fill="none"
-              stroke="#171717"
-              strokeWidth="3.3"
-              strokeLinecap="round"
-            />
-          )}
-          {expression === "thinking" && (
-            <path
-              d="M132 168 Q140 165 149 169"
-              fill="none"
-              stroke="#171717"
-              strokeWidth="3.2"
-              strokeLinecap="round"
-            />
-          )}
-          {expression === "deliver" && (
-            <path
-              d="M124 163 Q140 181 156 163 Z"
-              fill="#171717"
-              stroke="#171717"
-              strokeWidth="2.5"
-              strokeLinejoin="round"
-            />
-          )}
-          {expression === "deliver" && (
-            <path d="M130 165 L150 165" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" />
-          )}
-        </g>
-      </g>
-
-      {/* Hand-Drawn Monochrome Ink Sparkle Accent Outside Frame */}
-      <path
-        d="M236 52 L240 62 L250 66 L240 70 L236 80 L232 70 L222 66 L232 62 Z"
-        fill="#171717"
-        stroke="#171717"
-        strokeWidth="2.2"
-        strokeLinejoin="round"
-      />
-      <circle cx="46" cy="70" r="5" fill="#FFFFFF" stroke="#171717" strokeWidth="2.5" />
-    </svg>
-  );
-}
-
 export default function SplashScreen() {
-  // Timeline stages: 0 (0.0-0.8s), 1 (0.8-2.0s), 2 (2.0-3.5s), 3 (3.5-4.5s), 4 (4.5-6.0s)
-  const [stage, setStage] = useState<0 | 1 | 2 | 3 | 4>(0);
-  const [expressionIdx, setExpressionIdx] = useState(0);
+  const [stage, setStage] = useState(0);
+  const [exitMode, setExitMode] = useState<ExitMode>("idle");
+  const [pageReady, setPageReady] = useState(false);
+  const [durationElapsed, setDurationElapsed] = useState(false);
+  const [shatterOrigin, setShatterOrigin] = useState({ x: 50, y: 50 });
+  const [sceneIdx, setSceneIdx] = useState(0);
   const [manualShuffled, setManualShuffled] = useState(false);
   const [popKey, setPopKey] = useState(0);
-  const [exitMode, setExitMode] = useState<ExitMode>("idle");
-  const [shatterOrigin, setShatterOrigin] = useState({ x: 50, y: 50 });
-  const [durationElapsed, setDurationElapsed] = useState(false);
-  const [pageReady, setPageReady] = useState(false);
-  const [pupilOffset, setPupilOffset] = useState({ x: 0, y: 0 });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
   const hasExitedRef = useRef(false);
   const timersRef = useRef<number[]>([]);
 
   const reducedMotion = useSyncExternalStore(
     (onStoreChange) => {
+      if (typeof window === "undefined") return () => {};
       const media = window.matchMedia("(prefers-reduced-motion: reduce)");
       media.addEventListener("change", onStoreChange);
       return () => media.removeEventListener("change", onStoreChange);
@@ -606,7 +241,7 @@ export default function SplashScreen() {
         "qa-journey-splash-session",
         JSON.stringify({
           shownAt: Date.now(),
-          theme: "notion-faces",
+          theme: "seinen-manga-ink",
           navigationType: navEntry?.type ?? "navigate",
         }),
       );
@@ -636,7 +271,7 @@ export default function SplashScreen() {
     };
   }, [exitMode]);
 
-  // 0.0s -> 6.0s staged Notion Faces timeline
+  // 0.0s -> 6.0s staged Seinen Ink Manga timeline
   useEffect(() => {
     if (reducedMotion) {
       schedule(() => setStage(4), 120);
@@ -653,9 +288,9 @@ export default function SplashScreen() {
     return clearAllTimers;
   }, [reducedMotion, schedule, clearAllTimers]);
 
-  // Auto-cycle Notion Face expression across timeline unless user manually shuffled it
-  const activeExpressionIndex = manualShuffled
-    ? expressionIdx
+  // Auto-cycle seinen ink manga scene across timeline unless user manually clicked to switch
+  const activeSceneIndex = manualShuffled
+    ? sceneIdx
     : stage <= 1
       ? 0
       : stage === 2
@@ -664,12 +299,12 @@ export default function SplashScreen() {
           ? 2
           : 3;
 
-  const activeExpression = EXPRESSIONS[activeExpressionIndex] || EXPRESSIONS[0];
+  const activeScene = SPLASH_SCENES[activeSceneIndex] || SPLASH_SCENES[0];
 
-  const handleShuffleFace = useCallback(() => {
+  const handleShuffleScene = useCallback(() => {
     if (hasExitedRef.current) return;
     setManualShuffled(true);
-    setExpressionIdx((prev) => (prev + 1) % EXPRESSIONS.length);
+    setSceneIdx((prev) => (prev + 1) % SPLASH_SCENES.length);
     setPopKey((prev) => prev + 1);
   }, []);
 
@@ -735,16 +370,16 @@ export default function SplashScreen() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [exitMode, handleSkipIntro]);
 
-  // Subtle eye-tracking towards cursor on desktop!
+  // Subtle 3D editorial card parallax toward pointer on desktop
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
       if (reducedMotion || exitMode !== "idle" || event.pointerType === "touch") return;
       const rect = event.currentTarget.getBoundingClientRect();
       const nx = (event.clientX - rect.left) / rect.width - 0.5;
       const ny = (event.clientY - rect.top) / rect.height - 0.5;
-      setPupilOffset({
-        x: Math.max(-3.5, Math.min(3.5, nx * 7)),
-        y: Math.max(-2.5, Math.min(2.5, ny * 5)),
+      setTilt({
+        rx: Math.max(-6, Math.min(6, -ny * 11)),
+        ry: Math.max(-6, Math.min(6, nx * 11)),
       });
     },
     [reducedMotion, exitMode],
@@ -763,7 +398,7 @@ export default function SplashScreen() {
   if (exitMode === "done") return null;
 
   // =========================================================================
-  // SKIP INTRO — 16-SHARD 3D PAPER SHATTER ANIMATION (Notion Dot-Paper Theme)
+  // SKIP INTRO — 16-SHARD 3D PAPER SHATTER ANIMATION (Monochrome Manga Theme)
   // =========================================================================
   if (exitMode === "shatter") {
     return (
@@ -802,7 +437,7 @@ export default function SplashScreen() {
               <div
                 className="absolute inset-0 border-2 border-[#171717]/75"
                 style={{
-                  boxShadow: shard.isCyanAccented
+                  boxShadow: shard.isInkAccented
                     ? "inset 0 0 0 3px rgba(23, 23, 23, 0.2)"
                     : "inset 0 0 0 2px rgba(255, 255, 255, 0.92)",
                 }}
@@ -834,7 +469,7 @@ export default function SplashScreen() {
   }
 
   // =========================================================================
-  // MAIN ANIMATED NOTION FACES SPLASH STAGE (Pure Monochrome Black & White)
+  // MAIN ANIMATED SEINEN MONOCHROME INK MANGA SPLASH STAGE
   // =========================================================================
   const isExiting = exitMode !== "idle";
 
@@ -842,7 +477,7 @@ export default function SplashScreen() {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="THE QA JOURNEY — Notion Faces Portfolio Opening"
+      aria-label="THE QA JOURNEY — Monochrome Ink Manga Portfolio Opening"
       data-testid="manga-splash-screen"
       onPointerMove={handlePointerMove}
       className={`notion-dot-paper fixed inset-0 z-[100] flex h-[100dvh] w-full flex-col overflow-hidden text-[#171717] select-none ${
@@ -853,7 +488,7 @@ export default function SplashScreen() {
             : ""
       }`}
     >
-      {/* Top Minimalist Notion Header Bar + Instant Skip Intro */}
+      {/* Top Minimalist Editorial Header Bar + Instant Skip Intro */}
       <header className="relative z-20 mx-auto flex w-full max-w-5xl shrink-0 items-center justify-between gap-2 px-4 pt-4 sm:px-8 sm:pt-5">
         <div className="flex items-center gap-2">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#171717] bg-[#171717] text-[#FFFFFF] shadow-[2px_2px_0_#D4D4D4]">
@@ -864,7 +499,7 @@ export default function SplashScreen() {
               The QA Journey
             </p>
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-[#737373]">
-              Notion Faces · Opening
+              Monochrome Ink · Opening
             </p>
           </div>
         </div>
@@ -881,15 +516,14 @@ export default function SplashScreen() {
         </button>
       </header>
 
-      {/* Center Stage: Animated Notion Face + Floating QA Doodles + Editorial Copy */}
+      {/* Center Stage: Framed Seinen Ink Manga Panel + Orbiting QA Badges + Editorial Copy */}
       <main className="relative z-10 mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 py-2 sm:px-6">
-        {/* Interactive Notion Face Avatar + Orbiting Hand-Drawn QA Doodles */}
-        <div className="relative flex items-center justify-center">
-          {/* Floating Doodle 1: Test Case (Top Left, sm+) */}
+        <div className="relative flex items-center justify-center" style={{ perspective: "900px" }}>
+          {/* Floating Badge 1: Test Case (Top Left, sm+) */}
           <div
             aria-hidden="true"
-            style={{ "--rot": "-6deg", "--fdur": "3.4s", "--fdelay": "0.1s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -left-28 top-2 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
+            style={{ "--rot": "-5deg", "--fdur": "3.4s", "--fdelay": "0.1s" } as React.CSSProperties}
+            className={`notion-doodle-float absolute -left-32 top-2 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
@@ -897,11 +531,11 @@ export default function SplashScreen() {
             <span>Test Case</span>
           </div>
 
-          {/* Floating Doodle 2: Bug Hunter (Top Right, sm+) */}
+          {/* Floating Badge 2: Bug Hunter (Top Right, sm+) */}
           <div
             aria-hidden="true"
-            style={{ "--rot": "5deg", "--fdur": "3.1s", "--fdelay": "0.35s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -right-32 top-4 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#171717] px-3 py-1.5 font-sans text-xs font-bold text-[#FFFFFF] shadow-[3px_3px_0_#D4D4D4] transition-all duration-500 sm:flex ${
+            style={{ "--rot": "4deg", "--fdur": "3.1s", "--fdelay": "0.35s" } as React.CSSProperties}
+            className={`notion-doodle-float absolute -right-36 top-4 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#171717] px-3 py-1.5 font-sans text-xs font-bold text-[#FFFFFF] shadow-[3px_3px_0_#D4D4D4] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
@@ -909,11 +543,11 @@ export default function SplashScreen() {
             <span>Bug Hunting!</span>
           </div>
 
-          {/* Floating Doodle 3: Automation (Bottom Left, sm+) */}
+          {/* Floating Badge 3: Automation (Bottom Left, sm+) */}
           <div
             aria-hidden="true"
-            style={{ "--rot": "4deg", "--fdur": "3.6s", "--fdelay": "0.2s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -left-32 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#171717] px-3 py-1.5 font-sans text-xs font-bold text-[#FFFFFF] shadow-[3px_3px_0_#D4D4D4] transition-all duration-500 sm:flex ${
+            style={{ "--rot": "3.5deg", "--fdur": "3.6s", "--fdelay": "0.2s" } as React.CSSProperties}
+            className={`notion-doodle-float absolute -left-36 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#171717] px-3 py-1.5 font-sans text-xs font-bold text-[#FFFFFF] shadow-[3px_3px_0_#D4D4D4] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
@@ -921,11 +555,11 @@ export default function SplashScreen() {
             <span>Automation</span>
           </div>
 
-          {/* Floating Doodle 4: API & Perf (Bottom Right, sm+) */}
+          {/* Floating Badge 4: API & Perf (Bottom Right, sm+) */}
           <div
             aria-hidden="true"
-            style={{ "--rot": "-5deg", "--fdur": "3.3s", "--fdelay": "0.45s" } as React.CSSProperties}
-            className={`notion-doodle-float absolute -right-32 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
+            style={{ "--rot": "-4.5deg", "--fdur": "3.3s", "--fdelay": "0.45s" } as React.CSSProperties}
+            className={`notion-doodle-float absolute -right-36 bottom-6 hidden items-center gap-1.5 rounded-xl border-2 border-[#171717] bg-[#FFFFFF] px-3 py-1.5 font-sans text-xs font-bold text-[#171717] shadow-[3px_3px_0_#171717] transition-all duration-500 sm:flex ${
               stage >= 2 ? "scale-100 opacity-100" : "scale-75 opacity-0"
             }`}
           >
@@ -933,40 +567,59 @@ export default function SplashScreen() {
             <span>API & Perf</span>
           </div>
 
-          {/* Clickable Notion Face Portrait (Click to shuffle expression like Notion Faces!) */}
+          {/* Clickable Monochrome Seinen Manga Panel (Click to switch scene + subtle 3D tilt) */}
           <button
             type="button"
-            data-testid="notion-face-avatar-btn"
-            onClick={handleShuffleFace}
-            title="Click to switch Notion Face expression"
-            className="group relative h-[196px] w-[196px] shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] sm:h-[238px] sm:w-[238px]"
+            data-testid="splash-manga-avatar-btn"
+            onClick={handleShuffleScene}
+            title="Click to switch manga scene"
+            style={{
+              transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              transition: "transform 180ms ease-out",
+            }}
+            className="group relative h-[204px] w-[204px] shrink-0 cursor-pointer rounded-2xl border-[2.5px] border-[#171717] bg-[#FFFFFF] p-2 shadow-[6px_6px_0_#171717] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717] sm:h-[246px] sm:w-[246px]"
           >
-            <NotionFaceAvatar
-              expression={activeExpression.id}
-              popKey={popKey + activeExpressionIndex * 10}
-              pupilOffset={pupilOffset}
+            {/* Editorial Manga Panel Crop Marks */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-2 top-2 z-10 h-3 w-3 border-l-2 border-t-2 border-[#171717]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-2 right-2 z-10 h-3 w-3 border-b-2 border-r-2 border-[#171717]"
             />
 
-            {/* Tiny Notion Faces Shuffle Pill */}
-            <span className="absolute -bottom-1 right-2 inline-flex items-center gap-1 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] shadow-[2px_2px_0_#171717] transition-all group-hover:scale-105 group-hover:bg-[#171717] group-hover:text-[#FFFFFF]">
+            <div
+              key={popKey + activeSceneIndex * 10}
+              className="notion-pop-spring h-full w-full overflow-hidden rounded-xl bg-white"
+            >
+              <MangaInkIllustration
+                variant={activeScene.variant}
+                alt={activeScene.alt}
+                className="h-full w-full"
+              />
+            </div>
+
+            {/* Minimalist Scene Switcher Pill */}
+            <span className="absolute -bottom-3 right-3 z-20 inline-flex items-center gap-1 rounded-full border-2 border-[#171717] bg-[#FFFFFF] px-2.5 py-0.5 font-sans text-[10px] font-bold text-[#171717] shadow-[2px_2px_0_#171717] transition-all group-hover:scale-105 group-hover:bg-[#171717] group-hover:text-[#FFFFFF]">
               <Shuffle className="h-2.5 w-2.5" strokeWidth={2.5} />
-              <span>{activeExpression.badge}</span>
+              <span>{activeScene.badge}</span>
             </span>
           </button>
         </div>
 
-        {/* Speech Bubble (Morphs with Notion Face Expression) */}
+        {/* Speech Bubble Narration (Morphs with Active Manga Scene) */}
         <div
-          className={`mt-4 max-w-md rounded-2xl border-2 border-[#171717] bg-[#FFFFFF] px-4 py-2 text-center shadow-[3px_3px_0_#171717] transition-all duration-500 ${
+          className={`mt-5 max-w-md rounded-2xl border-2 border-[#171717] bg-[#FFFFFF] px-4 py-2 text-center shadow-[3px_3px_0_#171717] transition-all duration-500 ${
             stage >= 1 ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
           }`}
         >
           <p className="font-sans text-xs font-semibold text-[#171717] sm:text-[13px]">
-            “{activeExpression.bubble}”
+            “{activeScene.bubble}”
           </p>
         </div>
 
-        {/* Identity Block: Name, Profession & Tagline (Reveals crisply at Stage 2/3) */}
+        {/* Identity Block: Name, Profession & Tagline */}
         <div
           className={`mt-4 text-center transition-all duration-500 ${
             stage >= 2 ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
@@ -989,7 +642,7 @@ export default function SplashScreen() {
           </p>
         </div>
 
-        {/* Minimalist Notion QA Pillar Tags (Stage 2+, always legible on Mobile & Desktop) */}
+        {/* Minimalist QA Pillar Tags */}
         <div
           className={`mt-3.5 flex max-w-lg flex-wrap items-center justify-center gap-1.5 transition-all duration-500 ${
             stage >= 2 ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
@@ -1007,7 +660,7 @@ export default function SplashScreen() {
         </div>
       </main>
 
-      {/* Bottom Interactive Notion Action Dock + 6s Progress Hairline */}
+      {/* Bottom Interactive Action Dock + 6s Progress Hairline */}
       <footer className="relative z-20 mx-auto w-full max-w-xl shrink-0 px-4 pb-5 pt-2 sm:px-6 sm:pb-6">
         <div
           className={`flex flex-col items-center justify-center gap-2.5 transition-all duration-500 sm:flex-row sm:gap-3.5 ${
@@ -1039,7 +692,7 @@ export default function SplashScreen() {
           </button>
         </div>
 
-        {/* 6.0-Second Minimalist Notion Progress Hairline */}
+        {/* 6.0-Second Minimalist Progress Hairline */}
         <div className="mx-auto mt-3.5 h-1.5 w-full max-w-sm overflow-hidden rounded-full border border-[#171717]/80 bg-[#FFFFFF]">
           <div
             className={`h-full w-full bg-[#171717] ${

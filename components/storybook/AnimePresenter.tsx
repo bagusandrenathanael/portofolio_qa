@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Sparkles } from "lucide-react";
-import NotionFaceIllustration from "@/components/storybook/NotionFaceIllustration";
+import OpenPeepsIllustration from "@/components/storybook/OpenPeepsIllustration";
 import { getPresenterCharacter } from "@/data/characters";
 import type { CharacterPose } from "@/types/portfolio";
 
@@ -17,8 +17,8 @@ interface AnimePresenterProps {
 }
 
 /**
- * Animated Notion Faces Tour Guide Presenter.
- * Menampilkan karakter Notion Faces monokrom dengan pose semantik dan speech bubble
+ * Animated Open Peeps Tour Guide Presenter.
+ * Menampilkan ilustrasi hand-drawn Open Peeps monokrom dengan pose semantik dan speech bubble
  * yang memandu pengunjung memahami konteks produk, peran QA, tools, dan hasil kerja.
  */
 export default function AnimePresenter({
@@ -48,14 +48,14 @@ export default function AnimePresenter({
         className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b-2 border-r-2 border-[#171717]"
       />
 
-      {/* Animated Notion Faces Portrait Frame */}
+      {/* Animated Open Peeps Portrait Frame */}
       <div className="flex shrink-0 flex-col items-center">
         <div
           className={`relative flex items-center justify-center overflow-hidden rounded-xl border border-[#EEEEEE] bg-white p-1.5 ${
             compact ? "h-20 w-24 sm:h-24 sm:w-28" : "h-24 w-28 sm:h-28 sm:w-32"
           }`}
         >
-          <NotionFaceIllustration
+          <OpenPeepsIllustration
             variant={pose}
             alt={imgAlt}
             className="h-full w-auto max-w-full transition-transform duration-300 hover:scale-[1.04]"

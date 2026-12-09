@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, Download, MapPin } from "lucide-react";
 import ProfileIdCard from "@/app/profile-id-card";
 import BookPage from "@/components/storybook/BookPage";
 import { useLanguage } from "@/components/storybook/LanguageContext";
-import NotionFaceIllustration from "@/components/storybook/NotionFaceIllustration";
+import OpenPeepsIllustration from "@/components/storybook/OpenPeepsIllustration";
 import type { Profile } from "@/types/portfolio";
 
 interface HeroBookPageProps {
@@ -58,12 +58,12 @@ const HeroBookPage = React.forwardRef<HTMLDivElement, HeroBookPageProps>(
                 {profile.headline}
               </h1>
 
-              {/* Monochrome Editorial Companion Card (Animated Notion Faces — Hero 3D ID Card untouched) */}
+              {/* Monochrome Editorial Companion Card (Animated Open Peeps — Hero 3D ID Card untouched) */}
               <div className="card-3d mt-2.5 flex flex-col items-center gap-2.5 p-2.5 sm:flex-row sm:items-center">
                 <div className="flex h-20 w-24 shrink-0 items-center justify-center overflow-hidden bg-white p-1 sm:h-24 sm:w-24">
-                  <NotionFaceIllustration
+                  <OpenPeepsIllustration
                     variant="hello"
-                    alt={`Animated Notion Faces illustration of ${profile.name}`}
+                    alt={`Animated Open Peeps illustration of ${profile.name}`}
                     className="h-full w-auto max-w-full"
                   />
                 </div>

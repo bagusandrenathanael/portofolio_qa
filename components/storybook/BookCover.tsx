@@ -3,7 +3,7 @@
 import React from "react";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { useLanguage } from "@/components/storybook/LanguageContext";
-import NotionFaceIllustration from "@/components/storybook/NotionFaceIllustration";
+import OpenPeepsIllustration from "@/components/storybook/OpenPeepsIllustration";
 
 interface BookCoverProps {
   authorName: string;
@@ -73,11 +73,11 @@ const BookCover = React.forwardRef<HTMLDivElement, BookCoverProps>(
                 {t.cover.quote}
               </p>
 
-              {/* Editorial Notion Faces Cover Illustration */}
+              {/* Editorial Open Peeps Cover Illustration */}
               <div className="mt-4 flex h-32 w-full max-w-[260px] items-center justify-center rounded-xl border border-[#EEEEEE] bg-white px-4 py-2 sm:h-36">
-                <NotionFaceIllustration
+                <OpenPeepsIllustration
                   variant="success"
-                  alt={`Animated Notion Faces cover illustration of ${authorName}`}
+                  alt={`Animated Open Peeps cover illustration of ${authorName}`}
                   className="h-full w-auto max-w-full"
                 />
               </div>

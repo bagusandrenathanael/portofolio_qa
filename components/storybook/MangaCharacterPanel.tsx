@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
-import NotionFaceIllustration, {
-  resolveNotionFaceVariantFromSrc,
-  type NotionFaceVariant,
-} from "@/components/storybook/NotionFaceIllustration";
+import OpenPeepsIllustration, {
+  resolveOpenPeepsVariantFromSrc,
+  type OpenPeepsVariant,
+} from "@/components/storybook/OpenPeepsIllustration";
 
 interface MangaCharacterPanelProps {
   src: string;
@@ -12,7 +12,7 @@ interface MangaCharacterPanelProps {
   speech?: string;
   caption?: string;
   size?: "sm" | "md" | "lg";
-  variant?: NotionFaceVariant;
+  variant?: OpenPeepsVariant;
   className?: string;
 }
 
@@ -23,8 +23,8 @@ const heightClasses = {
 };
 
 /**
- * Monochrome Black & White Animated Notion Faces Editorial 3D panel.
- * Automatically resolves semantic Notion Faces pose from legacy character paths
+ * Monochrome Black & White Animated Open Peeps Editorial 3D panel.
+ * Automatically resolves semantic Open Peeps pose from legacy character paths
  * without changing any page flow or data contract.
  */
 export default function MangaCharacterPanel({
@@ -36,7 +36,7 @@ export default function MangaCharacterPanel({
   variant,
   className = "",
 }: MangaCharacterPanelProps) {
-  const faceVariant = variant || resolveNotionFaceVariantFromSrc(src);
+  const peepVariant = variant || resolveOpenPeepsVariantFromSrc(src);
 
   return (
     <figure className={`card-3d relative overflow-hidden px-3 pb-2 pt-2.5 ${className}`}>
@@ -58,8 +58,8 @@ export default function MangaCharacterPanel({
       )}
 
       <div className={`relative flex w-full items-center justify-center bg-white py-1 ${heightClasses[size]}`}>
-        <NotionFaceIllustration
-          variant={faceVariant}
+        <OpenPeepsIllustration
+          variant={peepVariant}
           alt={alt}
           className="h-full w-auto max-w-full"
         />

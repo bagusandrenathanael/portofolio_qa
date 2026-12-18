@@ -42,9 +42,9 @@ export const experiencesData: Experience[] = [
     company: "PT Idea Kolaborasi Utama (Ideaco) – BNI",
     companyLogo: "/ideaco-logo.png",
     position: "QA & Data Engineering (Bootcamp)",
-    startDate: "Desember 2023",
+    startDate: "April 2024",
     endDate: "Juli 2024",
-    periodLabel: "Desember 2023 – Juli 2024",
+    periodLabel: "April 2024 – Juli 2024",
     location: "Proyek BNI, Indonesia",
     companyIntro:
       "Kolaborasi pengembangan dan penjaminan kualitas sistem data operasional pada lingkungan perbankan Bank Negara Indonesia (BNI).",

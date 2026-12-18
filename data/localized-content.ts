@@ -341,7 +341,7 @@ const EXPERIENCE_LOCALE: Record<
         "My professional journey began at Metrodata Group in Oracle Exadata infrastructure—building discipline in system reliability and incident documentation.",
     },
     ideaco: {
-      periodLabel: "December 2023 – July 2024",
+      periodLabel: "April 2024 – July 2024",
       description:
         "This chapter marked my transition into dedicated Quality Assurance. Within a high-precision banking environment, I created test plans, executed functional and integration scenarios, and verified source-to-target ETL data accuracy on the Maverick Operational Data Store.",
       responsibilities: [
@@ -407,7 +407,7 @@ const EXPERIENCE_LOCALE: Record<
       presenterSpeech: "我的职业生涯从 Metrodata Group 的 Oracle Exadata 基础设施起步，培养了严谨的系统稳定性与事件记录习惯。",
     },
     ideaco: {
-      periodLabel: "2023年12月 – 2024年7月",
+      periodLabel: "2024年4月 – 2024年7月",
       description: "这一阶段成为我迈向专业 QA 领域的重要桥梁。在高精度的银行环境中，我编写测试计划并执行功能与集成验证，同时使用 SQL 核对 Maverick ODS 的跨平台 ETL 数据准确性。",
       responsibilities: [
         "根据业务需求和数据流架构制定测试计划与测试场景。",
@@ -457,7 +457,7 @@ const EXPERIENCE_LOCALE: Record<
       presenterSpeech: "Metrodata GroupでのOracle Exadata基盤運用からキャリアを始め、安定運用と障害記録の規律を学びました。",
     },
     ideaco: {
-      periodLabel: "2023年12月 – 2024年7月",
+      periodLabel: "2024年4月 – 2024年7月",
       description: "高い正確性が求められる銀行環境でQAエンジニアとしての専門性を確立しました。Maverick ODSのバックエンド検証およびSQLによるETLデータ照合を担当しました。",
       responsibilities: [
         "業務要件およびデータフロー構成に基づきテスト計画・シナリオを策定。",
@@ -507,7 +507,7 @@ const EXPERIENCE_LOCALE: Record<
       presenterSpeech: "Metrodata Group의 Oracle Exadata 인프라에서 커리어를 시작해 시스템 안정성과 장애 문서화 역량을 다졌습니다.",
     },
     ideaco: {
-      periodLabel: "2023년 12월 – 2024년 7월",
+      periodLabel: "2024년 4월 – 2024년 7월",
       description: "높은 정확성이 요구되는 은행 환경에서 전문 QA로 도약한 시기입니다. Maverick ODS의 백엔드 테스트와 SQL 기반 ETL 데이터 정합성 검증을 수행했습니다.",
       responsibilities: [
         "비즈니스 요구사항과 데이터 흐름 아키텍처에 맞춘 테스트 계획 및 시나리오 수립.",
@@ -732,7 +732,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-story": {
       sectionName: "Confidential Case Study",
-      period: "December 2023 – July 2024",
+      period: "April 2024 – July 2024",
       subtitle: "Confidential Case Study — Maverick Operational Data Store (ODS)",
       presenterSpeech:
         "Because this project took place in BNI's banking environment, zero internal screenshots or customer data are shown. Instead, this generic process diagram illustrates my QA and Data Engineering workflow.",
@@ -764,7 +764,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-validation": {
       sectionName: "Data Validation & Learnings",
-      period: "December 2023 – July 2024",
+      period: "April 2024 – July 2024",
       title: "Data Validation Process, Tools & Learnings",
       subtitle: "Source-to-Target ETL Reconciliation & Backend Quality Assurance",
       presenterSpeech:
@@ -862,7 +862,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-story": {
       sectionName: "保密案例研究",
-      period: "2023年12月 – 2024年7月",
+      period: "2024年4月 – 2024年7月",
       subtitle: "保密案例研究 — Maverick 运营数据存储（ODS）",
       presenterSpeech: "由于该项目位于 BNI 银行核心数据环境，严禁展示内部截图或客户数据。我通过通用架构与流程图来说明 QA 与数据工程实践。",
       disclaimer: "保密案例研究：不包含任何内部系统截图、客户数据、交易明细、内部链接、凭据或数据库结构。",
@@ -875,7 +875,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-validation": {
       sectionName: "数据校验与收获",
-      period: "2023年12月 – 2024年7月",
+      period: "2024年4月 – 2024年7月",
       title: "数据校验流程、工具与专业收获",
       subtitle: "源到目标 ETL 对账与后端质量保障",
       presenterSpeech: "银行项目让我深刻体会到：真正的软件质量同样由数据库里每一条准确可靠的数据来定义。",
@@ -940,7 +940,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-story": {
       sectionName: "機密ケーススタディ",
-      period: "2023年12月 – 2024年7月",
+      period: "2024年4月 – 2024年7月",
       subtitle: "機密ケーススタディ — Maverick Operational Data Store (ODS)",
       presenterSpeech: "BNI銀行環境での案件のため、社内画面や顧客データは一切掲載していません。代わりに汎用プロセス図でQAとデータエンジニアリングの取り組みを解説します。",
       disclaimer: "機密ケーススタディ：社内スクリーンショット、顧客データ、取引情報、社内URL、認証情報、DBスキーマは一切含みません。",
@@ -953,7 +953,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-validation": {
       sectionName: "データ検証と学び",
-      period: "2023年12月 – 2024年7月",
+      period: "2024年4月 – 2024年7月",
       title: "データ検証プロセス・使用ツール・学び",
       subtitle: "ソース・ターゲットETL照合とバックエンド品質保証",
       presenterSpeech: "銀行プロジェクトを通じて、真のソフトウェア品質はデータベース内の1レコードごとの正確さでも測られることを学びました。",
@@ -1018,7 +1018,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-story": {
       sectionName: "기밀 사례 연구",
-      period: "2023년 12월 – 2024년 7월",
+      period: "2024년 4월 – 2024년 7월",
       subtitle: "Confidential Case Study — Maverick Operational Data Store (ODS)",
       presenterSpeech: "BNI 은행 환경의 프로젝트이므로 내부 스크린샷이나 고객 데이터는 전혀 표시하지 않습니다. 대신 일반 프로세스 다이어그램으로 QA 및 데이터 엔지니어링 흐름을 설명합니다.",
       disclaimer: "기밀 사례 연구: 내부 앱 화면, 고객 데이터, 거래 내역, 내부 URL, 계정 정보 및 DB 스키마를 일절 공개하지 않습니다.",
@@ -1031,7 +1031,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "bni-confidential-validation": {
       sectionName: "데이터 검증 및 배움",
-      period: "2023년 12월 – 2024년 7월",
+      period: "2024년 4월 – 2024년 7월",
       title: "데이터 검증 프로세스, 도구 및 배움",
       subtitle: "소스-타겟 ETL 대조 및 백엔드 품질 보증",
       presenterSpeech: "은행 환경에서의 경험은 진정한 소프트웨어 품질이 데이터베이스의 모든 행의 정확성으로도 증명된다는 원칙을 가르쳐 주었습니다.",
@@ -1110,7 +1110,7 @@ const CHAPTER_TEXT: Record<
       chapterNumber: "CH 03",
       title: "QA & Data Engineering",
       subtitle: "Testing Precision in Banking",
-      period: "Dec 2023 – Jul 2024",
+      period: "Apr 2024 – Jul 2024",
       sectionName: "Chapter Opener",
       quote: "In banking, a single data discrepancy matters. This is where true Quality Assurance discipline was forged.",
       paragraphs: [
@@ -1118,7 +1118,7 @@ const CHAPTER_TEXT: Record<
         "As a Quality Assurance & Data Engineer, I safeguarded backend quality and end-to-end ETL data accuracy.",
       ],
     },
-    "bab-03-detail": { chapterNumber: "CH 03", period: "Dec 2023 – Jul 2024", sectionName: "Data & QA", nextChapterHint: "Continue to Chapter 04 — Software Quality Assurance" },
+    "bab-03-detail": { chapterNumber: "CH 03", period: "Apr 2024 – Jul 2024", sectionName: "Data & QA", nextChapterHint: "Continue to Chapter 04 — Software Quality Assurance" },
     "bab-04-opener": {
       chapterNumber: "CH 04",
       title: "Software Quality Assurance",
@@ -1231,8 +1231,8 @@ const CHAPTER_TEXT: Record<
     "bab-01-transition": { chapterNumber: "第01章", title: "大学からプロの世界へ", subtitle: "学びとキャリアの転換点", sectionName: "転換点" },
     "bab-02-opener": { chapterNumber: "第02章", title: "初のキャリア経験", subtitle: "エンタープライズ基盤の安定運用", period: "2023年6月–12月", sectionName: "章の導入" },
     "bab-02-detail": { chapterNumber: "第02章", period: "2023年6月–12月", sectionName: "業務詳細" },
-    "bab-03-opener": { chapterNumber: "第03章", title: "QA＆データエンジニアリング", subtitle: "銀行環境での緻密な品質検証", period: "2023年12月–2024年7月", sectionName: "章の導入" },
-    "bab-03-detail": { chapterNumber: "第03章", period: "2023年12月–2024年7月", sectionName: "業務詳細" },
+    "bab-03-opener": { chapterNumber: "第03章", title: "QA＆データエンジニアリング", subtitle: "銀行環境での緻密な品質検証", period: "2024年4月–2024年7月", sectionName: "章の導入" },
+    "bab-03-detail": { chapterNumber: "第03章", period: "2024年4月–2024年7月", sectionName: "業務詳細" },
     "bab-04-opener": { chapterNumber: "第04章", title: "ソフトウェア品質保証", subtitle: "業務アプリケーションの包括的テスト", period: "2023年12月–2025年4月", sectionName: "章の導入" },
     "bab-04-detail": { chapterNumber: "第04章", period: "2023年12月–2025年4月", sectionName: "業務詳細" },
     "bab-05-opener": { chapterNumber: "第05章", title: "エンタープライズ品質工学", subtitle: "Web・Android/iOS・API・モダン自動化", period: "2025年4月–現在", sectionName: "章の導入" },

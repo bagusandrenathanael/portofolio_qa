@@ -114,7 +114,7 @@ export const baseChapters: Chapter[] = [
     chapterLabel: "Quality Assurance & Data Engineering",
     title: "Quality Assurance dan Data Engineering",
     subtitle: "Presisi Pengujian di Lingkungan Perbankan",
-    period: "Desember 2023 – Juli 2024",
+    period: "April 2024 – Juli 2024",
     type: "chapter-opener",
     experienceId: "ideaco",
     pageContent: {
@@ -135,7 +135,7 @@ export const baseChapters: Chapter[] = [
     chapterLabel: "Quality Assurance & Data Engineering",
     title: "Quality Assurance & Data Engineer",
     subtitle: "PT Idea Kolaborasi Utama (Ideaco) – BNI",
-    period: "Desember 2023 – Juli 2024",
+    period: "April 2024 – Juli 2024",
     type: "experience-detail",
     experienceId: "ideaco",
     pageContent: {

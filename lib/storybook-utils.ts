@@ -181,7 +181,15 @@ export function buildStorybookBundle(): ResolvedStorybookBundle {
     softSkills: findPage((c) => c.type === "soft-skills", 3),
     certifications: findPage((c) => c.type === "certifications", 4),
     experience: findPage((c) => c.type === "cover", 5),
+    experienceDetail: findPage(
+      (c) => c.type === "experience-detail" && c.experienceId === "pgi",
+      findPage((c) => c.type === "experience-detail", 5),
+    ),
     projects: findPage((c) => c.id === "bab-06-opener", 12),
+    projectDetail: findPage(
+      (c) => c.type === "project-showcase" && c.showcaseId === "pgi-internal-qa",
+      findPage((c) => c.id === "bab-06-opener", 12),
+    ),
     contact: findPage((c) => c.type === "contact", chapters.length - 1),
   };
 

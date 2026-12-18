@@ -93,7 +93,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
     responsibilities: [
       "Menjalankan pengujian manual functional, regression, integration, UAT, dan E2E pada platform Android & iOS.",
       "Memvalidasi kontrak endpoint REST API (status code, header, payload JSON) menggunakan Postman.",
-      "Melakukan pengamatan performa layanan pendukung dengan Apache JMeter serta uji kompatibilitas perangkat via BrowserStack.",
+      "Melakukan pengujian performa layanan dengan Apache JMeter dan mencatat 100+ defect menggunakan Jam.dev.",
     ],
     nextHint: "Lanjut ke QA Documentation GAOL Mobile (Skenario & Tools)",
   },
@@ -148,18 +148,18 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
         category: "performance",
       },
       {
-        name: "BrowserStack",
-        usage: "Verifikasi kompatibilitas tampilan dan perilaku lintas model perangkat.",
-        category: "testing",
+        name: "ClickUp",
+        usage: "Pelaporan dan verifikasi defect dengan klasifikasi severity dan priority.",
+        category: "tracking",
       },
       {
-        name: "ClickUp",
-        usage: "Pelaporan temuan defect, lampiran bukti reproduksi, dan pelacakan re-testing.",
+        name: "Jam.dev",
+        usage: "Dokumentasi dan pelacakan 100+ defect dengan bukti pengujian.",
         category: "tracking",
       },
     ],
     defectPolicy:
-      "Detail temuan bug dan tiket perbaikan dikelola secara internal di ClickUp perusahaan untuk menjaga kerahasiaan sistem dan keamanan layanan.",
+      "Defect dilacak dan diverifikasi di ClickUp berdasarkan severity dan priority; 100+ defect didokumentasikan menggunakan Jam.dev.",
     results:
       "Hasil eksekusi skenario mobile, validasi kontrak API, serta observasi performa JMeter terdokumentasi secara terstruktur sebagai acuan kesiapan rilis lintas tim.",
     learnings:
@@ -231,7 +231,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
       },
     ],
     defectPolicy:
-      "Seluruh catatan defect internal dicatat pada board ClickUp perusahaan lengkap dengan bukti reproduksi untuk proses perbaikan dan re-testing.",
+      "Defect dilacak di ClickUp berdasarkan severity dan priority, serta didokumentasikan menggunakan Jam.dev untuk verifikasi dan re-testing.",
     results:
       "Test scenario dan skrip otomasi Playwright POM terdokumentasi rapi, mempercepat verifikasi regression pada siklus pembaruan fitur berikutnya.",
     learnings:
@@ -251,7 +251,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
     companyName: "PT Paramadaksa Teknologi Nusantara (nexSoft)",
     companyLogo: "/nexsoft-logo.png",
     position: "Software Quality Assurance Engineer",
-    period: "Agustus 2024 – April 2025",
+    period: "Desember 2023 – April 2025",
     title: "Enterprise Distribution Management System",
     subtitle: "ND6 & NexDist — Penjaminan Mutu Aplikasi Distribusi Enterprise",
     presenterPose: "pointing",
@@ -276,6 +276,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
         "ND6 nexSOFT Distribution Management System — Tampilan layar login resmi tanpa kredensial ataupun data klien.",
     },
     responsibilities: [
+      "Mengeksekusi 300+ test case manual dan otomatis untuk pengujian functional, regression, dan UAT.",
       "Menerjemahkan dokumen FSD dan Change Request menjadi test scenario functional, regression, dan dukungan UAT.",
       "Melakukan validasi API menggunakan Postman serta memastikan konsistensi data transaksi di database melalui SQL / SQLYog.",
       "Memantau log aplikasi pada server JBoss untuk membantu mengisolasi akar masalah defect secara akurat.",
@@ -296,7 +297,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
     companyName: "PT Paramadaksa Teknologi Nusantara (nexSoft)",
     companyLogo: "/nexsoft-logo.png",
     position: "Software Quality Assurance Engineer",
-    period: "Agustus 2024 – April 2025",
+    period: "Desember 2023 – April 2025",
     title: "ND6 & Nexchief — Testing Documentation & Learnings",
     subtitle: "Traceability FSD, Validasi SQL, Log JBoss & Otomasi",
     presenterPose: "explaining",
@@ -347,7 +348,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
     defectPolicy:
       "Seluruh temuan defect didokumentasikan pada Redmine internal lengkap dengan bukti log dan verifikasi tanpa mengekspos data klien.",
     results:
-      "Test case manual dan otomatis dijalankan secara konsisten untuk mendukung proses UAT serta evaluasi kesiapan rilis produk enterprise.",
+      "300+ test case manual dan otomatis mendukung pengujian functional, regression, UAT, serta evaluasi kesiapan rilis produk enterprise.",
     learnings:
       "Membaca spesifikasi FSD secara menyeluruh lalu memvalidasi langsung hingga lapisan database SQL membuat laporan QA jauh lebih tajam dan langsung membantu tim developer.",
     nextHint: "Lanjut ke Studi Kasus Rahasia — Ideaco – BNI (Confidential Case Study)",
@@ -386,7 +387,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
         step: "02",
         title: "Ruang Lingkup QA",
         description:
-          "Menyusun test plan dan test scenario berdasarkan kebutuhan bisnis, lalu menjalankan functional, integration, performance, security, dan data validation pada layanan backend.",
+          "Menyusun test plan dan test scenario lalu mengeksekusi 500+ test case functional, integration, performance, security, dan data validation pada layanan backend.",
       },
       {
         step: "03",
@@ -463,7 +464,7 @@ export const projectShowcasesData: ProjectShowcaseData[] = [
       },
     ],
     results:
-      "Rangkaian validasi fungsional, integrasi, performa, keamanan, serta rekonsiliasi ETL berhasil dijalankan secara terstruktur demi menjaga konsistensi data operasional.",
+      "500+ test case untuk validasi functional, integration, performance, security, dan data dijalankan terstruktur demi menjaga konsistensi data operasional.",
     learnings:
       "Presisi pada lapisan data adalah fondasi kepercayaan sistem keuangan; pengujian berbasis SQL memberi bukti kualitas yang jelas dan terukur.",
     nextHint: "Berlanjut ke Bab 07 — Langkah Selanjutnya (Epilogue)",

@@ -133,6 +133,7 @@ function StorybookInner({
   const flipBookRef = useRef<FlipBookHandle | null>(null);
   const flipTimeoutRef = useRef<number | null>(null);
   const currentPageRef = useRef(0);
+  const nativeFsActiveRef = useRef(false);
 
   const [currentPage, setCurrentPage] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
@@ -157,10 +158,11 @@ function StorybookInner({
     () => false,
   );
 
-  // Responsive single-page dimensions across Desktop (1920..1280), Tablet (1024..768), and Mobile (430..360)
+  // Responsive single-page dimensions across Desktop, Tablet, Mobile, Fullscreen & Browser Zoom (50%–250%)
   useEffect(() => {
     const computeDimensions = () => {
-      const vw = window.innerWidth;
+      const vv = window.visualViewport;
+      const vw = Math.round(vv ? Math.min(window.innerWidth, vv.width * vv.scale) : window.innerWidth);
       const vh = window.innerHeight;
       const stageWidth = stageRef.current?.clientWidth || vw - 24;
 
@@ -168,24 +170,31 @@ function StorybookInner({
       let height: number;
 
       if (vw < 640) {
-        // Mobile (360–430+): single full-width comfortable reading page, leaves room for 3D spine + stack
-        width = Math.max(280, Math.min(stageWidth - 26, 420));
-        height = Math.max(500, Math.min(vh - (isFullscreen ? 140 : 195), 620));
+        // Mobile (360–430+) & heavily zoomed viewports
+        const maxMobileW = isFullscreen ? 480 : 420;
+        const padX = isFullscreen ? 16 : 26;
+        const chromeY = isFullscreen ? 125 : 190;
+        width = Math.max(260, Math.min(stageWidth - padX, maxMobileW));
+        height = Math.max(360, Math.min(vh - chromeY, isFullscreen ? 740 : 620));
       } else if (vw < 1024) {
-        // Tablet (768–1023): well-proportioned single editorial page
-        width = Math.max(520, Math.min(stageWidth - 44, 700));
-        height = Math.max(540, Math.min(vh - (isFullscreen ? 140 : 195), 720));
+        // Tablet (640–1023) & desktop 150%–200% browser zoom
+        const maxTabletW = isFullscreen ? Math.min(vw - 32, 920) : 700;
+        const padX = isFullscreen ? 24 : 44;
+        const chromeY = isFullscreen ? 135 : 195;
+        width = Math.max(460, Math.min(stageWidth - padX, maxTabletW));
+        height = Math.max(360, Math.min(vh - chromeY, isFullscreen ? 800 : 700));
       } else {
-        // Desktop (1280x720, 1366x768, 1440x900, 1600x900, 1920x1080)
-        const maxBookW = isFullscreen ? 860 : 820;
-        width = Math.max(660, Math.min(stageWidth - 48, maxBookW));
-        const verticalChrome = isFullscreen ? 196 : 254;
-        height = Math.max(480, Math.min(vh - verticalChrome, isFullscreen ? 720 : 640));
+        // Desktop (1024–1920+) — Fullscreen genuinely expands the book to fill screen comfortably
+        const maxBookW = isFullscreen ? Math.min(vw - 56, 1140) : 820;
+        const padX = isFullscreen ? 28 : 48;
+        width = Math.max(640, Math.min(stageWidth - padX, maxBookW));
+        const verticalChrome = isFullscreen ? 156 : 254;
+        height = Math.max(380, Math.min(vh - verticalChrome, isFullscreen ? 820 : 640));
       }
 
       setBookSize((prev) =>
-        Math.abs(prev.width - Math.round(width)) > 10 ||
-        Math.abs(prev.height - Math.round(height)) > 10
+        Math.abs(prev.width - Math.round(width)) > 8 ||
+        Math.abs(prev.height - Math.round(height)) > 8
           ? {
               width: Math.round(width),
               height: Math.round(height),
@@ -196,23 +205,46 @@ function StorybookInner({
     };
 
     computeDimensions();
+    const settleTimer = window.setTimeout(computeDimensions, 140);
     const observer = new ResizeObserver(computeDimensions);
     if (stageRef.current) observer.observe(stageRef.current);
     window.addEventListener("resize", computeDimensions);
+    window.visualViewport?.addEventListener("resize", computeDimensions);
+    document.addEventListener("fullscreenchange", computeDimensions);
+    document.addEventListener("webkitfullscreenchange", computeDimensions);
     return () => {
+      window.clearTimeout(settleTimer);
       observer.disconnect();
       window.removeEventListener("resize", computeDimensions);
+      window.visualViewport?.removeEventListener("resize", computeDimensions);
+      document.removeEventListener("fullscreenchange", computeDimensions);
+      document.removeEventListener("webkitfullscreenchange", computeDimensions);
     };
   }, [isFullscreen]);
 
   useEffect(() => {
+    const getFsElement = () =>
+      document.fullscreenElement ||
+      (document as Document & { webkitFullscreenElement?: Element | null })
+        .webkitFullscreenElement ||
+      null;
+
     const handleFsChange = () => {
-      if (!document.fullscreenElement) {
+      const fsEl = getFsElement();
+      if (fsEl) {
+        nativeFsActiveRef.current = true;
+        setIsFullscreen(true);
+      } else if (nativeFsActiveRef.current) {
+        nativeFsActiveRef.current = false;
         setIsFullscreen(false);
       }
     };
     document.addEventListener("fullscreenchange", handleFsChange);
-    return () => document.removeEventListener("fullscreenchange", handleFsChange);
+    document.addEventListener("webkitfullscreenchange", handleFsChange);
+    return () => {
+      document.removeEventListener("fullscreenchange", handleFsChange);
+      document.removeEventListener("webkitfullscreenchange", handleFsChange);
+    };
   }, []);
 
   const clearFlipLock = useCallback(() => {
@@ -271,20 +303,36 @@ function StorybookInner({
   );
 
   const handleToggleFullscreen = useCallback(async () => {
+    const doc = document as Document & {
+      webkitFullscreenElement?: Element | null;
+      webkitExitFullscreen?: () => Promise<void> | void;
+    };
+    const rootEl = (document.documentElement || containerRef.current) as
+      | (HTMLElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+      | null;
+
     if (!isFullscreen) {
       setIsFullscreen(true);
       try {
-        if (containerRef.current?.requestFullscreen) {
-          await containerRef.current.requestFullscreen();
+        if (rootEl?.requestFullscreen) {
+          await rootEl.requestFullscreen();
+          nativeFsActiveRef.current = true;
+        } else if (rootEl?.webkitRequestFullscreen) {
+          await rootEl.webkitRequestFullscreen();
+          nativeFsActiveRef.current = true;
         }
       } catch {
-        // Graceful CSS full-viewport overlay remains active
+        // Graceful CSS full-viewport expand mode remains active on iOS / embedded browsers
+        nativeFsActiveRef.current = false;
       }
     } else {
+      nativeFsActiveRef.current = false;
       setIsFullscreen(false);
       try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
+        if (doc.fullscreenElement && doc.exitFullscreen) {
+          await doc.exitFullscreen();
+        } else if (doc.webkitFullscreenElement && doc.webkitExitFullscreen) {
+          await doc.webkitExitFullscreen();
         }
       } catch {
         // Ignore
@@ -347,8 +395,8 @@ function StorybookInner({
       { id: "about", label: t.nav.about, page: sectionPages.about, Icon: User },
       { id: "skills", label: t.nav.skills, page: sectionPages.skills, Icon: Code2 },
       { id: "certifications", label: t.nav.certifications, page: sectionPages.certifications, Icon: Award },
-      { id: "experience", label: t.nav.experience, page: sectionPages.experience, Icon: Briefcase },
-      { id: "projects", label: t.nav.projects, page: sectionPages.projects, Icon: FolderKanban },
+      { id: "experience", label: t.nav.experience, page: sectionPages.experienceDetail, Icon: Briefcase },
+      { id: "projects", label: t.nav.projects, page: sectionPages.projectDetail, Icon: FolderKanban },
       { id: "contact", label: t.nav.contact, page: sectionPages.contact, Icon: Mail },
     ],
     [sectionPages, t],
@@ -482,7 +530,13 @@ function StorybookInner({
       </header>
 
       {/* Main Full-Book Reading Desk */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-3 py-3 sm:px-6 sm:py-4">
+      <main
+        className={`mx-auto flex w-full flex-1 flex-col items-center justify-center transition-[max-width,padding] duration-300 ${
+          isFullscreen
+            ? "max-w-7xl px-2 py-2 sm:px-4 sm:py-2.5"
+            : "max-w-5xl px-3 py-3 sm:px-6 sm:py-4"
+        }`}
+      >
         {/* Global Chapter BGM Controller — immediately visible above the book */}
         <div className="relative z-30 w-full" style={{ maxWidth: Math.max(bookSize.width + 14, 300) }}>
           <MusicController

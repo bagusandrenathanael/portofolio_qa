@@ -153,7 +153,7 @@ export const baseChapters: Chapter[] = [
     chapterLabel: "Software Quality Assurance",
     title: "Software Quality Assurance",
     subtitle: "Pengujian Menyeluruh pada Aplikasi Enterprise",
-    period: "Agustus 2024 – April 2025",
+    period: "Desember 2023 – April 2025",
     type: "chapter-opener",
     experienceId: "nexsoft",
     pageContent: {
@@ -174,7 +174,7 @@ export const baseChapters: Chapter[] = [
     chapterLabel: "Software Quality Assurance",
     title: "Software Quality Assurance Engineer",
     subtitle: "PT Paramadaksa Teknologi Nusantara (nexSoft)",
-    period: "Agustus 2024 – April 2025",
+    period: "Desember 2023 – April 2025",
     type: "experience-detail",
     experienceId: "nexsoft",
     pageContent: {

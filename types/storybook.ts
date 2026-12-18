@@ -60,6 +60,8 @@ export interface BookSectionPages {
   softSkills: number;
   certifications: number;
   experience: number;
+  experienceDetail: number;
   projects: number;
+  projectDetail: number;
   contact: number;
 }

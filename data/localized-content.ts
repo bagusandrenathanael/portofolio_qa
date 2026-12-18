@@ -345,6 +345,7 @@ const EXPERIENCE_LOCALE: Record<
       description:
         "This chapter marked my transition into dedicated Quality Assurance. Within a high-precision banking environment, I created test plans, executed functional and integration scenarios, and verified source-to-target ETL data accuracy on the Maverick Operational Data Store.",
       responsibilities: [
+        "Prepared test plans and scenarios and executed 500+ test cases for the Maverick ODS bootcamp project.",
         "Prepared test plans and scenarios aligned with business requirements and data flow architecture.",
         "Executed functional, integration, performance, security, and data validation checks on backend services and DB queries.",
         "Validated cross-platform banking ETL processes using SQL to ensure data consistency.",
@@ -357,14 +358,16 @@ const EXPERIENCE_LOCALE: Record<
         "In BNI's banking environment via Ideaco, I focused on backend testing and SQL ETL validation. For confidentiality, no internal screenshots are shown.",
     },
     nexsoft: {
-      periodLabel: "August 2024 – April 2025",
+      periodLabel: "December 2023 – April 2025",
       description:
         "At nexSoft, I worked full-time as a Software Quality Assurance Engineer—translating Functional Specification Documents (FSD) and Change Requests into structured test scenarios for ND6 and Nexchief, combining API, JBoss log, SQL validation, and test automation.",
       responsibilities: [
+        "Performed 300+ manual and automated test cases covering functional, regression, and UAT for ND6 and Nexchief.",
         "Translated FSD and Change Requests into traceable functional, regression, and UAT test scenarios.",
         "Validated APIs with Postman and checked relational data integrity using SQL / SQLYog.",
         "Monitored JBoss application logs to help pinpoint defect root causes accurately.",
-        "Automated selected scenarios with Katalon Studio & Selenium and tracked defects in Redmine.",
+        "Developed and executed automated scripts using Katalon Studio (Groovy) and Selenium.",
+        "Managed defects in Redmine with Customer Service, Business Analysts, and Developers; participated in UAT and prepared QA reports for deployment readiness.",
       ],
       learnings: [
         "Clear traceability from FSD to test cases and defect reports speeds up collaboration across QA, dev, and business teams.",
@@ -378,15 +381,16 @@ const EXPERIENCE_LOCALE: Record<
         "In this Enterprise Quality Engineering phase, my scope expanded across operational web and Android/iOS mobile applications—blending test planning, exploratory manual QA, API & performance testing, and Playwright TypeScript Page Object Model (POM) automation.",
       responsibilities: [
         "Planned and executed web and Android/iOS mobile testing (functional, regression, integration, UAT, E2E).",
-        "Built and maintained automated tests using Playwright (TypeScript, POM), Selenium, Katalon Studio, and Cucumber BDD.",
+        "Developed and maintained test cases, executed scenarios, documented results, and automated checks using Playwright POM.",
         "Performed REST API testing with Postman, performance checks with Apache JMeter, and HTTP/JSON inspection via Chrome DevTools.",
-        "Verified cross-device compatibility with BrowserStack and managed defect tracking in ClickUp.",
+        "Tracked and verified ClickUp defects by severity and priority; documented 100+ defects using Jam.dev.",
+        "Used Chrome DevTools to inspect HTTP requests/responses, headers, payloads, and JSON while troubleshooting frontend/API issues; collaborated in Agile/Scrum teams.",
       ],
       learnings: [
         "Playwright automation with a clean Page Object Model keeps cross-platform regression fast, reliable, and maintainable.",
       ],
       presenterSpeech:
-        "At Pusat Gadai Indonesia, I safeguard quality across web (Pugindo) and Android/iOS mobile (GAOL) using Playwright POM, Postman, and JMeter.",
+        "At Pusat Gadai Indonesia's head office in AKR Tower, West Jakarta, I safeguard Pugindo Web and GAOL Android/iOS with Playwright POM, Postman, JMeter, ClickUp, and Jam.dev.",
     },
   },
   zh: {
@@ -415,7 +419,7 @@ const EXPERIENCE_LOCALE: Record<
       presenterSpeech: "通过 Ideaco 派驻 BNI 银行项目期间，我专注于后端测试与 SQL ETL 校验。出于保密要求，本页不展示内部截图。",
     },
     nexsoft: {
-      periodLabel: "2024年8月 – 2025年4月",
+      periodLabel: "2023年12月 – 2025年4月",
       description: "在 nexSoft 期间我专职担任 QA 工程师，将 FSD 功能规格书与变更请求转化为 ND6 和 Nexchief 的完整测试场景，并结合 Postman 接口、JBoss 日志、SQL 校验与自动化测试。",
       responsibilities: [
         "将 FSD 与变更请求拆解为可追溯的功能、回归及 UAT 测试用例。",
@@ -433,7 +437,7 @@ const EXPERIENCE_LOCALE: Record<
         "规划并执行 Web 与 Android/iOS 应用的功能、回归、集成、UAT 与端到端测试。",
         "使用 Playwright（TypeScript POM）、Selenium、Katalon Studio 与 Cucumber BDD 编写和维护自动化脚本。",
         "通过 Postman 进行 REST API 测试、Apache JMeter 进行性能验证、Chrome DevTools 排查 HTTP/JSON。",
-        "使用 BrowserStack 进行多设备兼容性测试，并在 ClickUp 中管理缺陷流转。",
+        "在 ClickUp 中按严重程度和优先级跟踪、验证缺陷，并使用 Jam.dev 记录 100 多个缺陷。",
       ],
       learnings: ["采用 Page Object Model 的 Playwright 自动化让跨平台回归校验更稳健、更易维护。"],
       presenterSpeech: "在 Pusat Gadai Indonesia，我负责 Pugindo Web 与 GAOL 移动端跨平台质量保障，结合 Playwright POM、Postman 与 JMeter。",
@@ -465,7 +469,7 @@ const EXPERIENCE_LOCALE: Record<
       presenterSpeech: "Ideaco経由で参画したBNI銀行環境では、バックエンド試験とSQL ETL検証を担当。機密保護のため社内画面は非公開です。",
     },
     nexsoft: {
-      periodLabel: "2024年8月 – 2025年4月",
+      periodLabel: "2023年12月 – 2025年4月",
       description: "nexSoftでは専任QAエンジニアとして、FSD仕様書と変更要求からND6およびNexchiefのテストシナリオを作成。PostmanによるAPI検証、JBossログ解析、SQL確認、自動化を推進しました。",
       responsibilities: [
         "FSDと変更要求から機能・回帰・UATのテストシナリオを体系的に設計。",
@@ -483,7 +487,7 @@ const EXPERIENCE_LOCALE: Record<
         "WebおよびAndroid/iOSアプリの機能・回帰・結合・UAT・E2Eテストを計画・実行。",
         "Playwright（TypeScript POM）、Selenium、Katalon Studio、Cucumber BDDで自動化を構築・保守。",
         "PostmanによるAPI試験、JMeterによる性能検証、Chrome DevToolsでのHTTP/JSON解析を実施。",
-        "BrowserStackで端末互換性を検証し、ClickUpで不具合を管理。",
+        "ClickUpで重要度・優先度別に不具合を管理し、Jam.devで100件以上を記録。",
       ],
       learnings: ["POM設計のPlaywright自動化により、回帰テストの安定性と保守性が大きく向上しました。"],
       presenterSpeech: "Pusat Gadai IndonesiaではPugindo WebとGAOLモバイルを横断して、Playwright POM・Postman・JMeterで品質を守っています。",
@@ -515,7 +519,7 @@ const EXPERIENCE_LOCALE: Record<
       presenterSpeech: "Ideaco를 통해 참여한 BNI 은행 프로젝트에서는 백엔드 테스트와 SQL ETL 검증에 집중했습니다. 보안상 내부 화면은 공개하지 않습니다.",
     },
     nexsoft: {
-      periodLabel: "2024년 8월 – 2025년 4월",
+      periodLabel: "2023년 12월 – 2025년 4월",
       description: "nexSoft에서 전담 QA 엔지니어로 근무하며 FSD 명세서와 변경 요청을 ND6·Nexchief 테스트 시나리오로 전환하고 Postman API, JBoss 로그, SQL 검증 및 자동화를 수행했습니다.",
       responsibilities: [
         "FSD와 변경 요청을 추적 가능한 기능·회귀·UAT 테스트 시나리오로 도출.",
@@ -533,7 +537,7 @@ const EXPERIENCE_LOCALE: Record<
         "웹 및 Android/iOS 앱의 기능·회귀·통합·UAT·E2E 테스트 계획 및 실행.",
         "Playwright(TypeScript POM), Selenium, Katalon Studio, Cucumber BDD 자동화 구축·유지보수.",
         "Postman API 테스트, Apache JMeter 성능 점검, Chrome DevTools HTTP/JSON 분석 수행.",
-        "BrowserStack 크로스 디바이스 호환성 검증 및 ClickUp 결함 추적 관리.",
+        "ClickUp에서 심각도·우선순위별 결함을 추적하고 Jam.dev로 100건 이상 기록.",
       ],
       learnings: ["Page Object Model 기반 Playwright 자동화로 크로스플랫폼 회귀 테스트를 안정적이고 효율적으로 유지합니다."],
       presenterSpeech: "Pusat Gadai Indonesia에서 Playwright POM, Postman, JMeter를 활용해 Pugindo 웹과 GAOL 모바일 품질을 관리합니다.",
@@ -612,7 +616,7 @@ const SHOWCASE_LOCALE: Record<
       responsibilities: [
         "Executed manual functional, regression, integration, UAT, and E2E testing on Android & iOS.",
         "Validated REST API endpoints (status codes, headers, JSON payloads) using Postman.",
-        "Observed service performance with Apache JMeter and cross-device behavior via BrowserStack.",
+        "Observed service performance with Apache JMeter and documented 100+ defects using Jam.dev.",
       ],
       nextHint: "Continue to GAOL Mobile QA Testing & Verification",
     },
@@ -638,9 +642,9 @@ const SHOWCASE_LOCALE: Record<
         "Invalid user input triggers clear, helpful validation messages.",
       ],
       defectPolicy:
-        "Detailed internal defect tickets are managed privately in the company's ClickUp workspace to protect system confidentiality.",
+        "Defects are tracked and verified in ClickUp by severity and priority; 100+ defects are documented with Jam.dev.",
       results:
-        "Mobile test execution, API contract verification, and JMeter observations were documented cleanly to support cross-team release readiness.",
+        "Mobile test execution, API contract verification, JMeter observations, and 100+ Jam.dev defect records support release-readiness reviews.",
       learnings:
         "Thorough mobile QA pairs cross-OS UI verification with backend API contract and resilience checks.",
       nextHint: "Continue to Part 3/3 — Internal Application Quality Assurance (Pugindo)",
@@ -669,16 +673,16 @@ const SHOWCASE_LOCALE: Record<
         "Unauthorized access or expired sessions are handled securely without exposing internal data.",
       ],
       defectPolicy:
-        "Internal defects are logged in company ClickUp boards with reproduction steps and verified during regression re-testing.",
+        "Defects are tracked and verified in ClickUp by severity and priority; more than 100 are documented with Jam.dev.",
       results:
-        "Structured test scenarios and reusable Playwright POM scripts accelerated regression verification for upcoming releases.",
+        "Structured scenarios and reusable Playwright POM scripts support regression verification; more than 100 defects are documented with Jam.dev.",
       learnings:
         "Combining manual exploratory sharpness with clean Playwright POM architecture delivers faster, more dependable QA feedback.",
       nextHint: "Continue to Next Company Showcase — nexSoft (Enterprise DMS)",
     },
     "nexsoft-dms": {
       sectionName: "Enterprise DMS Showcase",
-      period: "August 2024 – April 2025",
+      period: "December 2023 – April 2025",
       subtitle: "ND6 & NexDist — Enterprise Distribution Management System QA",
       presenterSpeech:
         "This is nexSoft's enterprise distribution portal (NexDist / ND6). Because it leads to a login portal with X-Frame-Options: SAMEORIGIN, it is presented in a safe browser mockup with an external link.",
@@ -699,7 +703,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-qa": {
       sectionName: "ND6 & Nexchief · QA Detail",
-      period: "August 2024 – April 2025",
+      period: "December 2023 – April 2025",
       subtitle: "FSD Traceability, SQL Validation, JBoss Logs & Automation",
       presenterSpeech:
         "Effective enterprise QA at nexSoft relied on clear traceability from FSD specs to test cases—verified all the way down to JBoss logs and SQL tables.",
@@ -721,7 +725,7 @@ const SHOWCASE_LOCALE: Record<
       defectPolicy:
         "Defects were tracked in internal Redmine tickets with logs and verification evidence without exposing client data.",
       results:
-        "Manual and automated test cases ran systematically to support UAT follow-up and enterprise release readiness.",
+        "More than 300 manual and automated test cases supported functional, regression, UAT, and enterprise release-readiness reviews.",
       learnings:
         "Reading functional specs deeply and validating directly at the SQL layer elevates the value of QA findings for developers.",
       nextHint: "Continue to Confidential Case Study — Ideaco · BNI",
@@ -747,7 +751,7 @@ const SHOWCASE_LOCALE: Record<
           step: "02",
           title: "QA Scope",
           description:
-            "Designed test plans and executed functional, integration, performance, security, and data validation scenarios on backend services.",
+          "Prepared test plans and scenarios and executed 500+ functional, integration, performance, security, and data validation test cases on backend services.",
         },
         {
           step: "03",
@@ -790,7 +794,7 @@ const SHOWCASE_LOCALE: Record<
         "ETL mapping anomalies are documented with objective evidence before downstream stages.",
       ],
       results:
-        "Functional, integration, performance, security, and ETL reconciliation checks were executed systematically to safeguard operational data consistency.",
+        "More than 500 test cases covered functional, integration, performance, security, data validation, and ETL reconciliation to safeguard operational data consistency.",
       learnings:
         "Precision at the data layer builds trust in financial systems; SQL-based testing delivers clear, indisputable quality evidence.",
       nextHint: "Continue to Chapter 07 — Next Chapter (Epilogue)",
@@ -820,7 +824,7 @@ const SHOWCASE_LOCALE: Record<
       responsibilities: [
         "在 Android 与 iOS 平台执行手工功能、回归、集成、UAT 与端到端测试。",
         "使用 Postman 验证 REST API 状态码、请求头与 JSON 报文契约。",
-        "使用 Apache JMeter 观测接口性能，并借助 BrowserStack 验证设备兼容性。",
+        "使用 Apache JMeter 观测服务性能，并通过 Jam.dev 记录 100 多个缺陷。",
       ],
       nextHint: "继续查看 GAOL Mobile QA 测试文档",
     },
@@ -842,7 +846,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-dms": {
       sectionName: "企业级 DMS 展示",
-      period: "2024年8月 – 2025年4月",
+      period: "2023年12月 – 2025年4月",
       subtitle: "ND6 & NexDist — 企业分销管理系统质量保障",
       presenterSpeech: "这是 nexSoft 的企业分销系统入口（NexDist / ND6）。由于页面指向登录门户且受 X-Frame-Options 限制，这里以安全浏览器模型与官方外链展示。",
       disclaimer: "NexDist 指向身份认证登录门户（X-Frame-Options: SAMEORIGIN），仅作系统外部参考，不含任何凭据或内部数据。",
@@ -851,7 +855,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-qa": {
       sectionName: "ND6 & Nexchief · QA 详情",
-      period: "2024年8月 – 2025年4月",
+      period: "2023年12月 – 2025年4月",
       subtitle: "FSD 追溯、SQL 校验、JBoss 日志与自动化",
       presenterSpeech: "在 nexSoft 做好企业级 QA 的关键，是从 FSD 规格书清晰追溯到测试用例，并一路验证至 JBoss 日志与 SQL 数据表。",
       nextHint: "继续查看保密案例研究 — Ideaco · BNI",
@@ -920,7 +924,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-dms": {
       sectionName: "エンタープライズDMS紹介",
-      period: "2024年8月 – 2025年4月",
+      period: "2023年12月 – 2025年4月",
       subtitle: "ND6 & NexDist — 流通管理システムの品質保証",
       presenterSpeech: "こちらはnexSoftの流通管理ポータル（NexDist / ND6）です。ログイン画面かつX-Frame-Options保護のため、安全なブラウザモックアップと外部リンクで紹介しています。",
       disclaimer: "NexDistは認証ログイン画面（X-Frame-Options: SAMEORIGIN）のため、認証情報や社内データを一切含まない外部参照として掲載しています。",
@@ -929,7 +933,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-qa": {
       sectionName: "ND6 & Nexchief · QA詳細",
-      period: "2024年8月 – 2025年4月",
+      period: "2023年12月 – 2025年4月",
       subtitle: "FSD追跡性・SQL整合性・JBossログ解析・自動化",
       presenterSpeech: "nexSoftでのQAの要は、FSD仕様書からテストケースへの明確なトレーサビリティと、JBossログ・SQL層までの徹底検証でした。",
       nextHint: "機密ケーススタディ — Ideaco・BNIへ",
@@ -998,7 +1002,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-dms": {
       sectionName: "엔터프라이즈 DMS 쇼케이스",
-      period: "2024년 8월 – 2025년 4월",
+      period: "2023년 12월 – 2025년 4월",
       subtitle: "ND6 & NexDist — 엔터프라이즈 유통 관리 시스템 QA",
       presenterSpeech: "nexSoft의 엔터프라이즈 유통 포털(NexDist / ND6)입니다. 로그인 화면이며 X-Frame-Options 정책이 적용되어 있어 안전한 브라우저 목업과 외부 링크로 소개합니다.",
       disclaimer: "NexDist는 인증 로그인 포털(X-Frame-Options: SAMEORIGIN)이며, 계정 정보나 내부 데이터 없이 시스템 참고 링크만 제공합니다.",
@@ -1007,7 +1011,7 @@ const SHOWCASE_LOCALE: Record<
     },
     "nexsoft-qa": {
       sectionName: "ND6 & Nexchief · QA 상세",
-      period: "2024년 8월 – 2025년 4월",
+      period: "2023년 12월 – 2025년 4월",
       subtitle: "FSD 추적성, SQL 검증, JBoss 로그 분석 및 자동화",
       presenterSpeech: "nexSoft 엔터프라이즈 QA의 핵심은 FSD 명세서에서 테스트 케이스까지의 명확한 추적성과 JBoss 로그·SQL 테이블 단계까지의 검증이었습니다.",
       nextHint: "기밀 사례 연구 — Ideaco · BNI로 이동",
@@ -1119,7 +1123,7 @@ const CHAPTER_TEXT: Record<
       chapterNumber: "CH 04",
       title: "Software Quality Assurance",
       subtitle: "End-to-End Enterprise Application Testing",
-      period: "Aug 2024 – Apr 2025",
+      period: "Dec 2023 – Apr 2025",
       sectionName: "Chapter Opener",
       quote: "Turning complex specifications into clear, traceable test scenarios is the craft of product quality.",
       paragraphs: [
@@ -1127,7 +1131,7 @@ const CHAPTER_TEXT: Record<
         "My focus was balancing manual precision, API/SQL technical checks, and targeted automation for enterprise Distribution Management Systems.",
       ],
     },
-    "bab-04-detail": { chapterNumber: "CH 04", period: "Aug 2024 – Apr 2025", sectionName: "QA & Automation", nextChapterHint: "Continue to Chapter 05 — Enterprise Quality Engineering" },
+    "bab-04-detail": { chapterNumber: "CH 04", period: "Dec 2023 – Apr 2025", sectionName: "QA & Automation", nextChapterHint: "Continue to Chapter 05 — Enterprise Quality Engineering" },
     "bab-05-opener": {
       chapterNumber: "CH 05",
       title: "Enterprise Quality Engineering",
@@ -1229,8 +1233,8 @@ const CHAPTER_TEXT: Record<
     "bab-02-detail": { chapterNumber: "第02章", period: "2023年6月–12月", sectionName: "業務詳細" },
     "bab-03-opener": { chapterNumber: "第03章", title: "QA＆データエンジニアリング", subtitle: "銀行環境での緻密な品質検証", period: "2023年12月–2024年7月", sectionName: "章の導入" },
     "bab-03-detail": { chapterNumber: "第03章", period: "2023年12月–2024年7月", sectionName: "業務詳細" },
-    "bab-04-opener": { chapterNumber: "第04章", title: "ソフトウェア品質保証", subtitle: "業務アプリケーションの包括的テスト", period: "2024年8月–2025年4月", sectionName: "章の導入" },
-    "bab-04-detail": { chapterNumber: "第04章", period: "2024年8月–2025年4月", sectionName: "業務詳細" },
+    "bab-04-opener": { chapterNumber: "第04章", title: "ソフトウェア品質保証", subtitle: "業務アプリケーションの包括的テスト", period: "2023年12月–2025年4月", sectionName: "章の導入" },
+    "bab-04-detail": { chapterNumber: "第04章", period: "2023年12月–2025年4月", sectionName: "業務詳細" },
     "bab-05-opener": { chapterNumber: "第05章", title: "エンタープライズ品質工学", subtitle: "Web・Android/iOS・API・モダン自動化", period: "2025年4月–現在", sectionName: "章の導入" },
     "bab-05-detail": { chapterNumber: "第05章", period: "2025年4月–現在", sectionName: "業務詳細" },
     "bab-06-opener": {

@@ -97,9 +97,15 @@ export default function FlipBookCanvas({
 }: FlipBookCanvasProps) {
   const internalRef = useRef<FlipBookInstanceRef | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const isPinchingRef = useRef(false);
   const totalPages = chapters.length;
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length > 1) {
+      isPinchingRef.current = true;
+      touchStartRef.current = null;
+      return;
+    }
     const target = event.target as Element | null;
     if (
       target?.closest(
@@ -111,11 +117,26 @@ export default function FlipBookCanvas({
     }
     const touch = event.touches[0];
     if (touch) {
+      isPinchingRef.current = false;
       touchStartRef.current = { x: touch.clientX, y: touch.clientY };
     }
   };
 
+  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length > 1) {
+      isPinchingRef.current = true;
+      touchStartRef.current = null;
+    }
+  };
+
   const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (isPinchingRef.current) {
+      if (event.touches.length === 0) {
+        isPinchingRef.current = false;
+      }
+      touchStartRef.current = null;
+      return;
+    }
     const start = touchStartRef.current;
     touchStartRef.current = null;
     if (!start) return;
@@ -193,6 +214,7 @@ export default function FlipBookCanvas({
         className="book-3d-shell relative ml-[12px]"
         style={{ width, height }}
         onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
         {/* 3D Left Hardcover Spine */}

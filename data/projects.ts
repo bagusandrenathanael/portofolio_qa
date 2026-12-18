@@ -48,8 +48,8 @@ export const projectsData: Project[] = [
       "TypeScript",
       "Manual Testing",
       "Chrome DevTools",
-      "BrowserStack",
       "ClickUp",
+      "Jam.dev",
     ],
     images: [
       {
@@ -59,7 +59,7 @@ export const projectsData: Project[] = [
       },
     ],
     results:
-      "Seluruh skenario pengujian dan hasil eksekusi terdokumentasi secara terstruktur. Defect yang ditemukan dilaporkan beserta langkah reproduksi dan bukti visual melalui ClickUp, lalu diverifikasi ulang pada tahap regression.",
+      "Skenario dan hasil uji terdokumentasi. Defect dilacak dan diverifikasi di ClickUp berdasarkan severity dan priority; lebih dari 100 defect didokumentasikan dengan Jam.dev.",
     defectsFound:
       "Temuan defect bersifat internal perusahaan dan dicatat pada board pelacakan internal (ClickUp) untuk proses perbaikan dan re-testing.",
     improvements:
@@ -87,7 +87,7 @@ export const projectsData: Project[] = [
       "Pengujian aplikasi Android dan iOS (Functional, Regression, Integration, UAT, E2E)",
       "REST API Testing menggunakan Postman",
       "Pengamatan performa layanan dengan Apache JMeter",
-      "Pengujian kompatibilitas perangkat",
+      "Pengujian aplikasi pada Android dan iOS",
     ],
     modules: [
       "Alur pengguna inti pada aplikasi Android dan iOS",
@@ -112,8 +112,8 @@ export const projectsData: Project[] = [
       "Postman",
       "REST API Testing",
       "Apache JMeter",
-      "BrowserStack",
       "ClickUp",
+      "Jam.dev",
     ],
     images: [
       {
@@ -123,7 +123,7 @@ export const projectsData: Project[] = [
       },
     ],
     results:
-      "Hasil eksekusi skenario mobile, verifikasi kontrak API, serta observasi performa JMeter terdokumentasi sebagai bahan evaluasi kesiapan rilis lintas tim.",
+      "Skenario dan hasil uji mobile, verifikasi API, serta observasi JMeter terdokumentasi sebagai bahan evaluasi kesiapan rilis. Lebih dari 100 defect dicatat menggunakan Jam.dev.",
     defectsFound:
       "Detail temuan bug dan tiket perbaikan disimpan pada sistem pelacakan internal perusahaan demi menjaga kerahasiaan sistem.",
     improvements:
@@ -213,6 +213,7 @@ export const projectsData: Project[] = [
       "Memverifikasi fungsi layanan backend, integrasi, performa, dan keamanan query data.",
     ],
     scope: [
+      "500+ test case untuk validasi functional, integration, performance, security, dan data",
       "Test Planning dan penyusunan skenario pengujian data",
       "Functional, Integration, Performance, Security, & Data Validation",
       "Rekonsiliasi source-to-target ETL menggunakan SQL",
@@ -245,7 +246,7 @@ export const projectsData: Project[] = [
     ],
     images: [],
     results:
-      "Rangkaian skenario validasi fungsional, integrasi, performa, keamanan, serta rekonsiliasi ETL berhasil dijalankan untuk memastikan konsistensi data lintas platform perbankan.",
+      "500+ test case untuk validasi functional, integration, performance, security, dan data dieksekusi untuk memeriksa konsistensi alur ETL lintas platform perbankan.",
     defectsFound:
       "Seluruh catatan ketidaksesuaian data dan temuan teknis dikelola secara internal dengan menjaga kerahasiaan penuh terhadap data perbankan.",
     improvements:

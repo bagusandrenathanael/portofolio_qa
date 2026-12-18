@@ -357,7 +357,7 @@ body {
 }
 
 .stf__block {
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
 }
 
 .stf__outerShadow,
